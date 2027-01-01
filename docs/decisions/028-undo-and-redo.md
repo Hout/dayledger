@@ -20,6 +20,7 @@ A wrong save, status change or bulk operation could only be repaired by hand, an
 - A row that no longer matches its image was changed outside dayledger: the whole step is refused.
 - Rows that undo removes, todos and history events included, are physically deleted. This is the one exception to ADR-005. Their entry and todo IDs go to `reserved_ids` and are never given out again.
 - Each step sets a new `change_meta.epoch`, so that every view reads everything again.
+- The browser page has Undo and Redo buttons (`GET /api/v1/history`, `POST /api/v1/undo` and `/redo`). They send the ID of the action they showed, and `Store.Step` refuses if it is no longer next.
 - Config, the trust list, backups, exports and unsaved editor text are not part of the journal state. The browser page keeps typed text; keeping text whose entry was removed adds it as a new entry (`day.AsNew`).
 
 ## Alternatives Considered

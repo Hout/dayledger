@@ -207,9 +207,49 @@ async function save(extra = {}) {
   }
 }
 
+const offered = { undo: null, redo: null };
+
+// showHistory says on the buttons what they would do.
+async function showHistory() {
+  Object.assign(offered, await api("GET", "/history"));
+  for (const [direction, label] of [
+    ["undo", "Undo"],
+    ["redo", "Redo"],
+  ]) {
+    const action = offered[direction];
+    const button = $(direction);
+    button.disabled = !action;
+    button.title = action ? `${label}: ${describe(action)}` : "";
+  }
+}
+
+function describe(action) {
+  const names = [...action.entries.map((id) => "#" + id), ...action.todos];
+  return `${action.label} (${names.join(", ")})`;
+}
+
+// step undoes or redoes a stored change. What is typed and not saved stays, and
+// the change reaches the text the way any outside change does.
+async function step(direction) {
+  const shown = offered[direction];
+  if (!shown) return;
+  try {
+    const answer = await api("POST", "/" + direction, { expected: shown.id });
+    // A save sent again after this is a new save.
+    state.key = null;
+    clearBanner();
+    const done = direction === "undo" ? "undid" : "redid";
+    say(`${done}: ${describe(answer.action)}`);
+  } catch (error) {
+    say(error.message);
+  }
+  await showHistory().catch(() => {});
+}
+
 // The board lists the open todos; what is done with one shows in the day text
 // through the same changes that every other command makes.
 async function showBoard() {
+  showHistory().catch(() => {});
   const view = await api("GET", "/board");
   const board = $("board");
   board.replaceChildren();
@@ -469,6 +509,8 @@ $("find").addEventListener("click", toggleSearch);
 $("searchForm").addEventListener("submit", search);
 $("plan").addEventListener("click", showPlan);
 $("backup").addEventListener("click", makeBackup);
+$("undo").addEventListener("click", () => exclusive(() => step("undo")));
+$("redo").addEventListener("click", () => exclusive(() => step("redo")));
 $("save").addEventListener("click", () => exclusive(() => save()));
 addEventListener("beforeunload", (event) => {
   if (state.editor && dirty()) event.preventDefault();
