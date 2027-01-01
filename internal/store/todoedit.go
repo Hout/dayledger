@@ -337,7 +337,7 @@ func (s *Store) EditTodo(cfg config.Config, id string, edit TodoEdit) (changed b
 	if edit.Now.IsZero() {
 		edit.Now = clock.Now()
 	}
-	err = s.transaction(true, func() error {
+	err = s.write("todo edit "+id, func() error {
 		keyword := closingKeyword[edit.Status]
 		if keyword != "" {
 			row, err := s.Todo(id, false)

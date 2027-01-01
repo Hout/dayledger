@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted. Amended by [ADR-028](028-undo-and-redo.md): undo removes the rows of the action it reverts.
 
 ## Date
 

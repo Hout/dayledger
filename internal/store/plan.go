@@ -135,7 +135,7 @@ func (s *Store) Reschedule(cfg config.Config, today civil.Date, o RescheduleOpti
 	if !o.Apply {
 		return plan, propose()
 	}
-	err = s.transaction(true, func() error {
+	err = s.write("plan --apply", func() error {
 		if err := propose(); err != nil {
 			return err
 		}
@@ -215,7 +215,7 @@ func (s *Store) target(cfg config.Config, row Todo, old civil.Date, p Postpone) 
 // PostponeTodo moves a todo's planned day and returns the old planned or due date
 // (zero without one) and the new planned date.
 func (s *Store) PostponeTodo(cfg config.Config, id string, p Postpone) (old, to civil.Date, err error) {
-	err = s.transaction(true, func() error {
+	err = s.write("postpone "+id, func() error {
 		row, err := s.Todo(id, false)
 		if err != nil {
 			return err
