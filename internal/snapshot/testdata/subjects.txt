@@ -139,7 +139,7 @@ no changes
 
 === step 18 ["day"]: exit 0
 --- stdout
-added #5; updated #2
+added #5; updated #4
 
 --- stderr
 
@@ -147,11 +147,11 @@ added #5; updated #2
 --- stdout
 
 --- stderr
-error: Line 19: damaged header '## 14:00 #tag'; use '## HH:MM #ID', or start the line with '\' to keep it as text; your text was saved to $WORK/tmp/journal-X.md
+error: Line 23: damaged header '## 14:00 Garage'; use '## HH:MM #ID', or start the line with '\' to keep it as text; your text was saved to $WORK/tmp/journal-X.md
 
 === step 20 ["undo"]: exit 0
 --- stdout
-undid: 2026-12-28 12:00 Europe/Amsterdam  day 2026-12-28  (#2, #5)
+undid: 2026-12-28 12:00 Europe/Amsterdam  day 2026-12-28  (#4, #5)
 
 --- stderr
 
@@ -267,9 +267,9 @@ data/dayledger.db -rw-------
 "5entry4insert"
 "6entry2updatesubject"
 "7entry3updatesubject"
-"8entry2updatesubject"
+"8entry4updatesubject"
 "9entry5insert"
-"10entry2updatesubject"
+"10entry4updatesubject"
 > SELECT one, length(epoch), pruned_through FROM change_meta
 "1 16 0"
 state drwxr-xr-x

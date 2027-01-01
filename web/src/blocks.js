@@ -1,7 +1,9 @@
-// A day text is a header and entries; each entry starts at a "## " line. The
-// server keeps entries in time order, which can move the one just typed.
+// A day text has a date heading, "## Subject" headings and entries; each starts
+// a block. An entry is "## HH:MM #ID", or "### HH:MM #ID" under a subject
+// heading. The server keeps entries in time order and in groups, which can move
+// the one just typed.
 
-const isHeader = (line) => /^#{1,2} /.test(line);
+const isHeader = (line) => /^(#{1,2} |### \d{1,2}:\d{2})/.test(line);
 
 export function blocksOf(text) {
   const lines = text.replace(/\n$/, "").split("\n");
@@ -16,23 +18,25 @@ export function blocksOf(text) {
   });
 }
 
-// An entry header is "## HH:MM", then its #ID once it has one, then its subject.
-const ENTRY = /^## \d{1,2}:\d{2}(?: #(\d+))?(?:[ \t]+(\S.*?))?[ \t]*$/;
+const ENTRY = /^#{2,3} (\d{1,2}:\d{2})(?: #(\d+))?[ \t]*$/;
 const firstLine = (block) => block.split("\n")[0];
 
-const idOf = (block) => ENTRY.exec(firstLine(block))?.[1] ?? null;
+const idOf = (block) => ENTRY.exec(firstLine(block))?.[2] ?? null;
+// The key of a header is what stays when the server numbers an entry and puts
+// it at its place: the time, without the ID and the level.
 const keyOf = (block) =>
   firstLine(block)
-    .replace(/^(## \d{1,2}:\d{2}) #\d+(?=\s|$)/, "$1")
+    .replace(/^#{2,3} (\d{1,2}:\d{2}) #\d+(?=\s|$)/, "## $1")
+    .replace(/^### (\d{1,2}:\d{2})/, "## $1")
     .trimEnd();
 
-// subjectOfLine is the subject on an entry header, "" when it has none, and null
-// for any other line.
+// subjectOfLine is the subject a "## Subject" heading names, and null for any
+// other line. A "#" or a time after "## " is no subject: the server calls such
+// a line a damaged header.
 export function subjectOfLine(line) {
-  const found = ENTRY.exec(line);
-  // A "#" start is no subject: the server calls such a header damaged.
-  if (!found || found[2]?.startsWith("#")) return null;
-  return found[2] ?? "";
+  const found = /^## +(\S.*?)[ \t]*$/.exec(line);
+  if (!found || /^(#|\d{1,2}:\d{2})/.test(found[1])) return null;
+  return found[1];
 }
 
 // ranges are the blocks of a text with where they start and end.

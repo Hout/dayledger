@@ -34,7 +34,7 @@ Type, save, wait for the IDs, type on. Messages and questions appear above the t
 | Add entry           | `add "..."`                          | `## HH:MM` header, text   |
 | Backdate entry      | `add --at`                           | header; `day <date>`      |
 | Read and search     | `list`, `search`                     | Search button             |
-| Group by subject    | `add --subject`, `list --by-subject` | subject on the header     |
+| Group by subject    | `add --subject`, `list --by-subject` | `## Subject` headings     |
 | Edit entry          | `entry edit`                         | edit the section          |
 | Delete entry        | `entry delete`                       | remove the section        |
 | Undo, redo          | `undo`, `redo`                       | Undo, Redo                |

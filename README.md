@@ -159,7 +159,7 @@ TODO: Book MOT #car due:fri
 DONE[261228-1]: booked
 ```
 
-A header may end with a subject (`## 14:30 #2 Garage`, or `## 14:30 Garage` for a new entry). See [Subjects](#subjects).
+Entries can be grouped under `## Subject` headings, with `### HH:MM #ID` headers below them. See [Subjects](#subjects).
 
 Each `## HH:MM #N` section is an entry, under a `# YYYY-MM-DD` heading for its day. Daily routine: [docs/day-workflow.md](docs/day-workflow.md); the browser page: [docs/web.md](docs/web.md). On save:
 
@@ -209,20 +209,24 @@ dayledger list --by-subject                  # grouped; subjects A-Z, those with
 dayledger subjects                           # names, entry counts, last day
 ```
 
-An entry has at most one subject: one line, up to 100 characters, not starting with `#`. It is stored with the spelling of the first entry that has it, so `garage` joins `Garage`. In day text it follows the time and ID on the header:
+An entry has at most one subject: one line, up to 100 characters, not starting with `#`. It is stored with the spelling of the first entry that has it, so `garage` joins `Garage`. In day text it is a `## Subject` heading; the entries under it have `###` headers:
 
 ```
-## 09:15 #1 Garage
-Called about the #car.
-
 ## 10:00 #2
 Standup.
 
-## 14:00 #3 Garage
+## Garage
+
+### 09:15 #1
+Called about the #car.
+
+### 14:00 #3
 Quote received.
 ```
 
-Saving groups each day: entries without a subject first, then each subject at its earliest entry, in time order inside a group. A new entry typed at the bottom moves into its group when saved, and removing the subject from the header removes it from the entry. `list --by-subject` takes the entries `--limit` selects, and not `--json`, whose entries have a `subject` field. `export` adds ` - Subject` to an entry's heading.
+A `## HH:MM` entry ends the group above it and has no subject. To give an entry a subject, move it under a heading (or type `### HH:MM` there); to remove it, make it `## HH:MM`. Renaming a heading renames the subject of the entries under it, on that day only. A line in an entry's text that starts with `## ` is shown with a `\` before it, like a line that looks like a header.
+
+Saving groups each day: entries without a subject first, then each subject at its earliest entry, in time order inside a group. A new entry typed at the bottom moves into its group when saved, and a heading with the same name twice becomes one. `list --by-subject` takes the entries `--limit` selects, and not `--json`, whose entries have a `subject` field. `export` adds ` - Subject` to an entry's heading.
 
 ### Rename or merge tags
 

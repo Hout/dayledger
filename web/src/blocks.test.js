@@ -70,37 +70,45 @@ test("entries gone from the stored text stay as typed", () => {
   assert.equal(arrange(mine, "# d\n"), join("# d", entry("09:00", 1, "a")));
 });
 
-const withSubject = (time, id, subject, body) =>
-  `## ${time}${id ? " #" + id : ""}${subject ? " " + subject : ""}\n${body}`;
+// An entry under a "## Subject" heading is written with three #.
+const under = (time, id, body) => `### ${time}${id ? " #" + id : ""}\n${body}`;
 
-test("a header with a subject keeps its ID and key", () => {
+test("a typed entry under a heading is matched by its time, and takes its ID", () => {
   const mine = join(
     "# d",
-    withSubject("09:00", 1, "Home", "a"),
-    withSubject("10:00", 0, "Work #5", "b"),
+    "## Home",
+    under("09:00", 1, "a"),
+    under("10:00", 0, "b"),
   );
   const stored = join(
     "# d",
-    withSubject("10:00", 2, "Work #5", "b"),
-    withSubject("09:00", 1, "Home", "a"),
+    "## Home",
+    under("10:00", 2, "b"),
+    under("09:00", 1, "a"),
   );
-  // The typed entry is matched by its header, and takes the stored ID.
   assert.equal(
     arrange(mine, stored),
-    join(
-      "# d",
-      withSubject("09:00", 1, "Home", "a"),
-      withSubject("10:00", 2, "Work #5", "b"),
-    ),
+    join("# d", "## Home", under("09:00", 1, "a"), under("10:00", 2, "b")),
   );
 });
 
-test("subjects of header lines", () => {
-  assert.equal(subjectOfLine("## 09:00 #3 Home office"), "Home office");
-  assert.equal(subjectOfLine("## 09:00 Home"), "Home");
-  assert.equal(subjectOfLine("## 09:00 #3"), "");
-  assert.equal(subjectOfLine("## 09:00"), "");
-  assert.equal(subjectOfLine("## 09:00 #tag"), null);
+test("the server may move a typed entry to the top level", () => {
+  // Typed under no heading, a "###" entry is stored as "##".
+  const typed = join("# d", under("15:10", 0, "new"));
+  const stored = join("# d", entry("15:10", 7, "new"));
+  const where = locate(typed, typed.indexOf("new") + 3);
+  const at = resolve(stored, where);
+  assert.equal(stored.slice(at - 3, at), "new");
+  assert.equal(arrange(typed, stored), stored);
+});
+
+test("subjects of heading lines", () => {
+  assert.equal(subjectOfLine("## Home office"), "Home office");
+  assert.equal(subjectOfLine("##   Home  "), "Home");
+  assert.equal(subjectOfLine("## 09:00 #3"), null);
+  assert.equal(subjectOfLine("## 09:00 Home"), null);
+  assert.equal(subjectOfLine("## #3"), null);
+  assert.equal(subjectOfLine("### Notes"), null);
   assert.equal(subjectOfLine("# 2027-01-01"), null);
   assert.equal(subjectOfLine("text"), null);
 });
@@ -108,13 +116,15 @@ test("subjects of header lines", () => {
 test("a cursor follows its entry when the entry moves", () => {
   const before = join(
     "# d",
-    withSubject("09:00", 1, "A", "one\ntwo"),
-    withSubject("10:00", 2, "", "three\nfour"),
+    "## A",
+    under("09:00", 1, "one\ntwo"),
+    entry("10:00", 2, "three\nfour"),
   );
   const after = join(
     "# d",
-    withSubject("10:00", 2, "", "three\nfour"),
-    withSubject("09:00", 1, "A", "one\ntwo"),
+    entry("10:00", 2, "three\nfour"),
+    "## A",
+    under("09:00", 1, "one\ntwo"),
   );
   const pos = before.indexOf("two") + 2; // inside "two"
   const where = locate(before, pos);
@@ -127,9 +137,9 @@ test("a cursor follows its entry when the entry moves", () => {
 });
 
 test("a typed entry is found again once it has its ID", () => {
-  const typed = join("# d", withSubject("15:10", 0, "A", "new"));
+  const typed = join("# d", "## A", under("15:10", 0, "new"));
   const where = locate(typed, typed.indexOf("new") + 3);
-  const stored = join("# d", withSubject("15:10", 7, "A", "new"));
+  const stored = join("# d", "## A", under("15:10", 7, "new"));
   const at = resolve(stored, where);
   assert.equal(stored.slice(at - 3, at), "new");
   // At the end of the header, the cursor stays at the end of it.
@@ -137,4 +147,11 @@ test("a typed entry is found again once it has its ID", () => {
   assert.ok(header.atEnd);
   assert.equal(resolve(stored, header), stored.indexOf("\nnew"));
   assert.equal(resolve("# d\n", where), null);
+});
+
+test("a ### line in a body is no block", () => {
+  assert.equal(
+    blocksOf(join("# d", entry("09:00", 1, "### Notes\nx"))).length,
+    2,
+  );
 });

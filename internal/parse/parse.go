@@ -163,14 +163,20 @@ func Tags(text string) []string {
 // MaxSubject is the longest subject, in characters.
 const MaxSubject = 100
 
+// timeStart is the start of an entry header, which no subject may look like.
+var timeStart = regexp.MustCompile(`^[0-9]{1,2}:[0-9]{2}`)
+
 // NormalizeSubject is a subject as stored: without spaces around it. It refuses
-// one that starts with "#" (a mistyped entry ID or tag), a long one and control
+// one that starts with "#" (a mistyped entry ID or tag) or with a time, a long one and control
 // characters, which include line breaks. "" is no subject.
 func NormalizeSubject(name string) (string, error) {
 	subject := pytext.Strip(name)
 	switch {
 	case strings.HasPrefix(subject, "#"):
 		return "", errs.Inputf("%s", "Invalid subject "+pytext.Repr(name)+": it cannot start with '#'")
+	case timeStart.MatchString(subject):
+		// "## 10:00 x" is an entry header, so it cannot be a subject heading.
+		return "", errs.Inputf("%s", "Invalid subject "+pytext.Repr(name)+": it cannot start with a time")
 	case utf8.RuneCountInString(subject) > MaxSubject:
 		return "", errs.Inputf("Subject is longer than %d characters", MaxSubject)
 	case strings.ContainsFunc(subject, unicode.IsControl):

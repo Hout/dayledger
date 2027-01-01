@@ -181,26 +181,6 @@ main {
   color: #c53030;
 }
 .cm-line.cm-subject {
-  position: relative;
-  padding-top: 2.4rem;
-}
-.cm-subject::before {
-  content: attr(data-subject);
-  position: absolute;
-  top: 0.6rem;
-  left: 0;
-  right: 0;
-  padding-bottom: 0.15rem;
-  border-bottom: 1px solid var(--line);
   font-weight: 600;
   font-family: system-ui, sans-serif;
-  line-height: 1.4;
-  pointer-events: none;
-  user-select: none;
-}
-.cm-subject.cm-none::before {
-  content: "no subject";
-  font-weight: normal;
-  font-style: italic;
-  opacity: 0.6;
 }

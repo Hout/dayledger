@@ -75,7 +75,7 @@ Wait for the IDs to appear before typing on. The tokens at the end of a `TODO` l
 | Drop a todo                    | Add `CANCELLED[id]: reason`                                                                                                                                  |
 | Record a blocker               | Add `BLOCKED[id]: reason`; `UNBLOCKED[id]` when it clears                                                                                                    |
 | Reopen a todo                  | `dayledger todo edit <id> --status open` (removing the `DONE` line does nothing)                                                                             |
-| Give an entry a subject        | Write it after the time (and `#ID`) on the header: `## 11:00 #2 Garage`; delete it there to remove it                                                        |
+| Give an entry a subject        | Put it under a `## Garage` heading, with the header `### 11:00 #2`; make the header `## 11:00 #2` to remove the subject                                      |
 | Change an entry's time         | Edit the header time                                                                                                                                         |
 | Delete an entry                | Remove its whole section, save, answer `y` in the terminal                                                                                                   |
 | A line like `## 10:00` as text | Write `\## 10:00`                                                                                                                                            |

@@ -17,7 +17,7 @@ The page is served on `127.0.0.1` only.
 
 - **Save** with ⌘S (Ctrl-S) or the button. New entries get their `#ID` in the text.
 - **Questions** appear in a banner above the text: removing an entry asks for confirmation, and a change made here and elsewhere shows both versions. Nothing is stored until you answer.
-- **Subjects**: write a subject after the time (`## 14:00 Garage`). Entries of a subject are shown under a heading, drawn by the page and not part of the text. A new entry moves into its group when you save, and the cursor stays in it. Entries without a subject come first.
+- **Subjects**: entries of a subject are under a `## Subject` heading, with `### HH:MM` headers; type one of each to add an entry to a subject. A new entry moves into its group when you save, and the cursor stays in it. Entries without a subject come first.
 - **Closing lines**: typing `DONE[` or `CANCELLED[` (also `CLOSE[`, `CANCEL[`) offers the open todos; Enter fills in the ID.
 - **Other changes** (from the CLI, or the buttons on the right) arrive within a second, merged beside what you typed and have not saved.
 - **Drafts**: unsaved text is kept and comes back after a closed tab or a restart.

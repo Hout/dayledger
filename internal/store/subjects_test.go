@@ -18,14 +18,22 @@ func (j journal) addSubject(subject, text string) int64 {
 	return must(j.AddEntry(j.cfg, entry, now, today, nil))(j.t).EntryID
 }
 
-var headers = regexp.MustCompile(`(?m)^## .*$`)
+var entryLine = regexp.MustCompile(`^##+ [0-9]{1,2}:[0-9]{2}(?: (#[0-9]+))?$`)
 
-// order is the headers of a day text, each without its time.
+// order is the entries of a day text as "#ID Subject", the subject being the
+// heading an entry is under.
 func order(text string) []string {
 	var out []string
-	for _, line := range headers.FindAllString(text, -1) {
-		_, rest, _ := strings.Cut(strings.TrimPrefix(line, "## "), " ")
-		out = append(out, rest)
+	subject := ""
+	for _, line := range strings.Split(text, "\n") {
+		if found := entryLine.FindStringSubmatch(line); found != nil {
+			if strings.HasPrefix(line, "## ") {
+				subject = ""
+			}
+			out = append(out, strings.TrimSpace(found[1]+" "+subject))
+		} else if name, ok := strings.CutPrefix(line, "## "); ok {
+			subject = name
+		}
 	}
 	return out
 }
@@ -67,13 +75,13 @@ func TestSubjectInDayText(t *testing.T) {
 		base = must(j.DayText(j.cfg, today, 0))(t)
 	}
 	j.roundTrip("set in day text", func() {
-		save(strings.Replace(base, "#2\n", "#2 subject a\n", 1))
+		save(strings.Replace(base, "## 11:00 #2\n", "## subject a\n\n### 11:00 #2\n", 1))
 	})
 	if got := order(base); !slices.Equal(got, []string{"#1 Subject A", "#2 Subject A"}) {
 		t.Errorf("order = %q", got)
 	}
 	// A new section takes a subject, and one that loses it is without.
-	save(strings.Replace(base, "#1 Subject A\n", "#1\n", 1) + "\n## 13:00 Subject C\nthree\n")
+	save(strings.Replace(base, "## Subject A\n\n### 11:00 #1\none\n\n", "## 11:00 #1\none\n\n## Subject A\n\n", 1) + "\n## Subject C\n\n### 13:00\nthree\n")
 	if got := order(base); !slices.Equal(got, []string{"#1", "#2 Subject A", "#3 Subject C"}) {
 		t.Errorf("order = %q", got)
 	}

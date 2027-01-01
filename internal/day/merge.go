@@ -296,7 +296,11 @@ func Conflicts(base, mine, current string, date civil.Date) ([]Conflict, error) 
 		if !ok {
 			return ""
 		}
-		return renderSection(Section{Time: c.time, EntryID: id, Subject: c.subject, Body: c.body, Day: c.day})
+		section := renderSection(Section{Time: c.time, EntryID: id, Subject: c.subject, Body: c.body, Day: c.day})
+		if c.subject != "" {
+			return subjectHeading(c.subject) + "\n" + section
+		}
+		return section
 	}
 	var conflicts []Conflict
 	for _, id := range v.base.ids {
