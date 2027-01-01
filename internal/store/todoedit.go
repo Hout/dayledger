@@ -354,14 +354,23 @@ func (s *Store) EditTodo(cfg config.Config, id string, edit TodoEdit) (changed b
 	return changed, logged, err
 }
 
-// insertDoneEntry writes the entry a typed closing line would make; the status is
-// already set.
+// insertDoneEntry writes the entry a typed closing line would make, with the note
+// or else the todo text; the status is already set.
 func (s *Store) insertDoneEntry(cfg config.Config, id string, note *string, now time.Time) (int64, error) {
-	body := "DONE[" + id + "]"
+	row, err := s.Todo(id, false)
+	if err != nil {
+		return 0, err
+	}
+	// Without a note the title tells what was done.
+	text := oneLine(row.Text)
 	if note != nil {
-		if text := oneLine(*note); text != "" {
-			body += ": " + text
+		if given := oneLine(*note); given != "" {
+			text = given
 		}
+	}
+	body := "DONE[" + id + "]"
+	if text != "" {
+		body += ": " + text
 	}
 	entryID, err := s.insertBody(config.UTCISO(now), cfg.TZName, civil.Of(now.In(cfg.Zone)).String(), body)
 	if err != nil {

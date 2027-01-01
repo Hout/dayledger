@@ -77,6 +77,7 @@ var scenarios = []scenario{
 		cmd("todos", "--completed"),
 		cmd("todos", "--status", "cancelled"),
 		cmd("todos", "--completed", "--from", "2026-12-28", "--to", "2026-12-28", "--json"),
+		cmd("todo", "edit", "261228-3", "--status", "done"),
 		cmd("list"),
 	}},
 	{name: "status-lines", steps: []step{

@@ -689,3 +689,39 @@ func TestReadsWhileAnotherWrites(t *testing.T) {
 		t.Error(got)
 	}
 }
+
+func TestDoneEntryTitle(t *testing.T) {
+	j := open(t)
+	j.add("TODO: Book MOT #car")
+	ok(t, j.edit("261228-1", store.TodoEdit{Status: "done"}))
+	if got := j.entry(2).Body; got != "DONE[261228-1]: Book MOT #car" {
+		t.Error(got)
+	}
+	if got := must(j.ListEntries(store.EntryQuery{Match: store.Match{Tags: []string{"car"}}}))(t); len(got) != 2 {
+		t.Error("title tag not on the DONE entry", got)
+	}
+	for _, event := range must(j.History("261228-1"))(t) {
+		if event.Action == "note" {
+			t.Error("the title became a note", event)
+		}
+	}
+	ok(t, j.edit("261228-1", store.TodoEdit{Status: "open"}))
+	ok(t, j.edit("261228-1", store.TodoEdit{Status: "done", Text: text("Book APK")}))
+	if got := j.entry(3).Body; got != "DONE[261228-1]: Book APK" {
+		t.Error("new title not used:", got)
+	}
+	ok(t, j.edit("261228-1", store.TodoEdit{Text: text("renamed")}))
+	if got := j.entry(3).Body; got != "DONE[261228-1]: Book APK" {
+		t.Error("DONE line changed:", got)
+	}
+
+	// Saving the generated entry again does not close the reopened todo.
+	ok(t, j.edit("261228-1", store.TodoEdit{Status: "open"}))
+	body := j.entry(3).Body
+	shown := must(store.EditorBody(j.cfg, body, nil))(t)
+	changed := body + "\nmore"
+	must(j.EditEntry(j.cfg, 3, store.EntryEdit{Text: &changed, EditorBase: &shown, Now: now, Today: today}))(t)
+	if got := j.todo("261228-1"); got.Status != "open" {
+		t.Error("the DONE line acted again:", got.Status)
+	}
+}
