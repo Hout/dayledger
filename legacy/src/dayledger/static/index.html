@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>dayledger</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <header>
+      <h1>dayledger</h1>
+      <nav id="tabs" aria-label="Views">
+        <button type="button" data-view="journal">Journal</button>
+        <button type="button" data-view="todos">Todos</button>
+        <button type="button" data-view="trash">Trash</button>
+      </nav>
+      <p id="today"></p>
+      <search>
+        <input
+          id="search"
+          type="search"
+          aria-label="Search"
+          placeholder="Search…  /"
+          autocomplete="off"
+        />
+      </search>
+    </header>
+
+    <form id="auth" hidden>
+      <label for="token"
+        >This page needs the current token. Paste the URL printed by
+        <code>journal serve</code>.</label
+      >
+      <input id="token" type="password" autocomplete="off" required />
+      <button type="submit">Connect</button>
+    </form>
+
+    <div id="notice" role="status" aria-live="polite"></div>
+
+    <dialog id="leave" aria-labelledby="leave-title">
+      <form method="dialog">
+        <p id="leave-title"></p>
+        <div class="actions">
+          <button value="save" autofocus>Save</button>
+          <button value="discard">Discard</button>
+          <button value="">Keep editing</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="plan" aria-labelledby="plan-title">
+      <form id="plan-form">
+        <h2 id="plan-title"></h2>
+        <div id="plan-body"></div>
+        <p id="plan-summary" role="status"></p>
+        <div class="actions">
+          <button type="button" id="plan-cancel">Cancel</button>
+          <button type="submit" id="plan-apply">Apply</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="rename" aria-labelledby="rename-title">
+      <form id="rename-form">
+        <h2 id="rename-title"></h2>
+        <label
+          >New name
+          <input id="rename-new" type="text" autocomplete="off" required
+        /></label>
+        <p id="rename-summary" role="status"></p>
+        <div class="actions">
+          <button type="button" id="rename-cancel">Cancel</button>
+          <button type="submit" id="rename-submit">Preview</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="layout">
+      <aside>
+        <details id="sidebar" open>
+          <summary>Filters and tools</summary>
+          <div id="journal-filters">
+            <fieldset>
+              <legend>Date</legend>
+              <label>From <input id="from" type="date" /></label>
+              <label>To <input id="to" type="date" /></label>
+            </fieldset>
+          </div>
+          <nav id="tag-filters" aria-label="Tags">
+            <h2>Tags</h2>
+            <ul id="tags"></ul>
+            <button type="button" id="rename-tag" hidden></button>
+          </nav>
+          <button type="button" id="export">Export Markdown</button>
+          <button type="button" id="backup">Backup</button>
+        </details>
+      </aside>
+
+      <main>
+        <div id="filter-summary" hidden>
+          <span id="filter-text" role="status"></span>
+          <button type="button" id="search-all" hidden>
+            Search everything
+          </button>
+          <button type="button" id="clear">Clear filters</button>
+        </div>
+
+        <section id="view-journal" aria-label="Journal">
+          <form id="new">
+            <label for="new-text" class="visually-hidden">New entry</label>
+            <textarea
+              id="new-text"
+              rows="4"
+              placeholder="What happened? TODO: lines become todos (end with plan:tue due:fri prio:high), DONE[id]/CLOSE[id] or CANCELLED[id]/CANCEL[id] closes one"
+            ></textarea>
+            <div class="actions">
+              <span class="hint">⌘/Ctrl+↵ to add</span>
+              <button type="submit">Add</button>
+            </div>
+          </form>
+          <div class="periods">
+            <div id="period-choice" role="group" aria-label="Period">
+              <button type="button" data-period="" aria-pressed="true">
+                All
+              </button>
+              <button type="button" data-period="day">Day</button>
+              <button type="button" data-period="week">Week</button>
+              <button type="button" data-period="month">Month</button>
+            </div>
+            <div id="period-nav" hidden>
+              <button
+                type="button"
+                id="prev-period"
+                aria-label="Previous period"
+                title="Previous  ["
+              >
+                ‹
+              </button>
+              <strong id="period-label" aria-live="polite"></strong>
+              <button
+                type="button"
+                id="next-period"
+                aria-label="Next period"
+                title="Next  ]"
+              >
+                ›
+              </button>
+              <button type="button" id="this-period" title="Today  t">
+                Today
+              </button>
+            </div>
+            <span id="period-custom" class="hint" hidden>Custom range</span>
+          </div>
+          <div id="overview"></div>
+          <div id="entries"></div>
+          <p id="empty" hidden>No entries.</p>
+          <button type="button" id="more" hidden>Load more</button>
+        </section>
+
+        <section id="view-todos" aria-label="Todos" hidden>
+          <div class="filters">
+            <label
+              >Status
+              <select id="status">
+                <option value="open">Open</option>
+                <option value="done">Done</option>
+                <option value="cancelled">Cancelled</option>
+                <option value="">All</option>
+              </select>
+            </label>
+            <label
+              >Priority
+              <select id="priority">
+                <option value="">Any</option>
+                <option value="high">High</option>
+                <option value="normal">Normal</option>
+                <option value="low">Low</option>
+              </select>
+            </label>
+            <label
+              >Due
+              <select id="due">
+                <option value="">Any</option>
+                <option value="overdue">Overdue</option>
+                <option value="slipped">Slipped</option>
+                <option value="blocked">Blocked</option>
+                <option value="no_due">No due date</option>
+                <option value="due_before">Before…</option>
+                <option value="due_after">After…</option>
+              </select>
+            </label>
+            <input
+              id="due-date"
+              type="date"
+              aria-label="Due date to compare with"
+              hidden
+            />
+            <div id="completed-range" hidden>
+              <label
+                >Completed from <input id="completed-from" type="date"
+              /></label>
+              <label>to <input id="completed-to" type="date" /></label>
+            </div>
+          </div>
+          <div id="unsaved"></div>
+          <div class="split">
+            <div>
+              <ul id="todos"></ul>
+              <p id="no-todos" hidden>No todos.</p>
+              <button type="button" id="more-todos" hidden>Load more</button>
+            </div>
+            <div id="detail"></div>
+          </div>
+        </section>
+
+        <section id="view-trash" aria-label="Trash" hidden>
+          <div id="trash"></div>
+          <p id="no-trash" hidden>Trash is empty.</p>
+          <button type="button" id="more-trash" hidden>Load more</button>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

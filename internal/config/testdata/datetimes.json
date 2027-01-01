@@ -1,0 +1,450 @@
+[
+  {
+    "zone": "Europe/Amsterdam",
+    "text": "2026-03-29 02:30",
+    "error": "Nonexistent local time in Europe/Amsterdam: 2026-03-29 02:30:00+01:00"
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "text": "2026-03-29 03:00",
+    "ok": "2026-03-29T01:00:00Z"
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "text": "2026-10-25 02:30",
+    "ok": "2026-10-25T00:30:00Z"
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "text": "2026-10-25T02:30:00",
+    "ok": "2026-10-25T00:30:00Z"
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "text": "2026-03-08 00:30",
+    "ok": "2026-03-07T23:30:00Z"
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "text": "2026-10-04 02:15",
+    "ok": "2026-10-04T00:15:00Z"
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "text": "2026-04-05 01:45",
+    "ok": "2026-04-04T23:45:00Z"
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "text": "2026-12-28",
+    "ok": "2026-12-27T23:00:00Z"
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "text": "2026-12-28T09:15:00+05:00",
+    "ok": "2026-12-28T04:15:00Z"
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "text": "2026-12-28T09:15:00.5Z",
+    "ok": "2026-12-28T09:15:00Z"
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "text": "2026-12-28 09:15:59-0930",
+    "ok": "2026-12-28T18:45:59Z"
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "text": "0001-01-01 00:00",
+    "error": "Datetime out of range: '0001-01-01 00:00'"
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "text": "0001-01-02T00:00:00Z",
+    "ok": "0001-01-02T00:00:00Z"
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "text": "9999-12-31T23:00:00",
+    "error": "Datetime out of range: '9999-12-31T23:00:00'"
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "text": "28-12-2026",
+    "error": "Invalid datetime '28-12-2026'; expected ISO 8601 with offset or %Y-%m-%d %H:%M"
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "text": "2026-12-28 09:15 Europe/Amsterdam",
+    "ok": "2026-12-28T08:15:00Z"
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "text": "2026-02-30 10:00",
+    "error": "Invalid datetime '2026-02-30 10:00'; expected ISO 8601 with offset or %Y-%m-%d %H:%M"
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "text": "2026-12-28T25:00",
+    "error": "Invalid datetime '2026-12-28T25:00'; expected ISO 8601 with offset or %Y-%m-%d %H:%M"
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "day": "2026-03-08",
+    "bounds": ["2026-03-07T23:00:00Z", "2026-03-08T23:00:00Z"]
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "day": "2026-03-29",
+    "bounds": ["2026-03-28T23:00:00Z", "2026-03-29T22:00:00Z"]
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "day": "2026-09-06",
+    "bounds": ["2026-09-05T22:00:00Z", "2026-09-06T22:00:00Z"]
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "day": "2026-10-25",
+    "bounds": ["2026-10-24T22:00:00Z", "2026-10-25T23:00:00Z"]
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "day": "0001-01-01",
+    "bounds": ["", "0001-01-01T23:42:30Z"]
+  },
+  {
+    "zone": "Europe/Amsterdam",
+    "day": "9999-12-31",
+    "bounds": ["9999-12-30T23:00:00Z", ""]
+  },
+  {
+    "zone": "America/Havana",
+    "text": "2026-03-29 02:30",
+    "ok": "2026-03-29T06:30:00Z"
+  },
+  {
+    "zone": "America/Havana",
+    "text": "2026-03-29 03:00",
+    "ok": "2026-03-29T07:00:00Z"
+  },
+  {
+    "zone": "America/Havana",
+    "text": "2026-10-25 02:30",
+    "ok": "2026-10-25T06:30:00Z"
+  },
+  {
+    "zone": "America/Havana",
+    "text": "2026-10-25T02:30:00",
+    "ok": "2026-10-25T06:30:00Z"
+  },
+  {
+    "zone": "America/Havana",
+    "text": "2026-03-08 00:30",
+    "error": "Nonexistent local time in America/Havana: 2026-03-08 00:30:00-05:00"
+  },
+  {
+    "zone": "America/Havana",
+    "text": "2026-10-04 02:15",
+    "ok": "2026-10-04T06:15:00Z"
+  },
+  {
+    "zone": "America/Havana",
+    "text": "2026-04-05 01:45",
+    "ok": "2026-04-05T05:45:00Z"
+  },
+  {
+    "zone": "America/Havana",
+    "text": "2026-12-28",
+    "ok": "2026-12-28T04:00:00Z"
+  },
+  {
+    "zone": "America/Havana",
+    "text": "2026-12-28T09:15:00+05:00",
+    "ok": "2026-12-28T04:15:00Z"
+  },
+  {
+    "zone": "America/Havana",
+    "text": "2026-12-28T09:15:00.5Z",
+    "ok": "2026-12-28T09:15:00Z"
+  },
+  {
+    "zone": "America/Havana",
+    "text": "2026-12-28 09:15:59-0930",
+    "ok": "2026-12-28T18:45:59Z"
+  },
+  {
+    "zone": "America/Havana",
+    "text": "0001-01-01 00:00",
+    "error": "Datetime out of range: '0001-01-01 00:00'"
+  },
+  {
+    "zone": "America/Havana",
+    "text": "0001-01-02T00:00:00Z",
+    "ok": "0001-01-02T00:00:00Z"
+  },
+  {
+    "zone": "America/Havana",
+    "text": "9999-12-31T23:00:00",
+    "error": "Datetime out of range: '9999-12-31T23:00:00'"
+  },
+  {
+    "zone": "America/Havana",
+    "text": "28-12-2026",
+    "error": "Invalid datetime '28-12-2026'; expected ISO 8601 with offset or %Y-%m-%d %H:%M"
+  },
+  {
+    "zone": "America/Havana",
+    "text": "2026-12-28 09:15 America/Havana",
+    "ok": "2026-12-28T13:15:00Z"
+  },
+  {
+    "zone": "America/Havana",
+    "text": "2026-02-30 10:00",
+    "error": "Invalid datetime '2026-02-30 10:00'; expected ISO 8601 with offset or %Y-%m-%d %H:%M"
+  },
+  {
+    "zone": "America/Havana",
+    "text": "2026-12-28T25:00",
+    "error": "Invalid datetime '2026-12-28T25:00'; expected ISO 8601 with offset or %Y-%m-%d %H:%M"
+  },
+  {
+    "zone": "America/Havana",
+    "day": "2026-03-08",
+    "bounds": ["2026-03-08T05:00:00Z", "2026-03-09T04:00:00Z"]
+  },
+  {
+    "zone": "America/Havana",
+    "day": "2026-03-29",
+    "bounds": ["2026-03-29T04:00:00Z", "2026-03-30T04:00:00Z"]
+  },
+  {
+    "zone": "America/Havana",
+    "day": "2026-09-06",
+    "bounds": ["2026-09-06T04:00:00Z", "2026-09-07T04:00:00Z"]
+  },
+  {
+    "zone": "America/Havana",
+    "day": "2026-10-25",
+    "bounds": ["2026-10-25T04:00:00Z", "2026-10-26T04:00:00Z"]
+  },
+  {
+    "zone": "America/Havana",
+    "day": "0001-01-01",
+    "bounds": ["0001-01-01T05:29:28Z", "0001-01-02T05:29:28Z"]
+  },
+  {
+    "zone": "America/Havana",
+    "day": "9999-12-31",
+    "bounds": ["9999-12-31T05:00:00Z", ""]
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "text": "2026-03-29 02:30",
+    "ok": "2026-03-28T15:30:00Z"
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "text": "2026-03-29 03:00",
+    "ok": "2026-03-28T16:00:00Z"
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "text": "2026-10-25 02:30",
+    "ok": "2026-10-24T15:30:00Z"
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "text": "2026-10-25T02:30:00",
+    "ok": "2026-10-24T15:30:00Z"
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "text": "2026-03-08 00:30",
+    "ok": "2026-03-07T13:30:00Z"
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "text": "2026-10-04 02:15",
+    "error": "Nonexistent local time in Australia/Lord_Howe: 2026-10-04 02:15:00+10:30"
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "text": "2026-04-05 01:45",
+    "ok": "2026-04-04T14:45:00Z"
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "text": "2026-12-28",
+    "ok": "2026-12-27T13:00:00Z"
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "text": "2026-12-28T09:15:00+05:00",
+    "ok": "2026-12-28T04:15:00Z"
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "text": "2026-12-28T09:15:00.5Z",
+    "ok": "2026-12-28T09:15:00Z"
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "text": "2026-12-28 09:15:59-0930",
+    "ok": "2026-12-28T18:45:59Z"
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "text": "0001-01-01 00:00",
+    "error": "Datetime out of range: '0001-01-01 00:00'"
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "text": "0001-01-02T00:00:00Z",
+    "ok": "0001-01-02T00:00:00Z"
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "text": "9999-12-31T23:00:00",
+    "error": "Datetime out of range: '9999-12-31T23:00:00'"
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "text": "28-12-2026",
+    "error": "Invalid datetime '28-12-2026'; expected ISO 8601 with offset or %Y-%m-%d %H:%M"
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "text": "2026-12-28 09:15 Australia/Lord_Howe",
+    "ok": "2026-12-27T22:15:00Z"
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "text": "2026-02-30 10:00",
+    "error": "Invalid datetime '2026-02-30 10:00'; expected ISO 8601 with offset or %Y-%m-%d %H:%M"
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "text": "2026-12-28T25:00",
+    "error": "Invalid datetime '2026-12-28T25:00'; expected ISO 8601 with offset or %Y-%m-%d %H:%M"
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "day": "2026-03-08",
+    "bounds": ["2026-03-07T13:00:00Z", "2026-03-08T13:00:00Z"]
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "day": "2026-03-29",
+    "bounds": ["2026-03-28T13:00:00Z", "2026-03-29T13:00:00Z"]
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "day": "2026-09-06",
+    "bounds": ["2026-09-05T13:30:00Z", "2026-09-06T13:30:00Z"]
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "day": "2026-10-25",
+    "bounds": ["2026-10-24T13:00:00Z", "2026-10-25T13:00:00Z"]
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "day": "0001-01-01",
+    "bounds": ["", "0001-01-01T13:23:40Z"]
+  },
+  {
+    "zone": "Australia/Lord_Howe",
+    "day": "9999-12-31",
+    "bounds": ["9999-12-30T13:00:00Z", ""]
+  },
+  { "zone": "UTC", "text": "2026-03-29 02:30", "ok": "2026-03-29T02:30:00Z" },
+  { "zone": "UTC", "text": "2026-03-29 03:00", "ok": "2026-03-29T03:00:00Z" },
+  { "zone": "UTC", "text": "2026-10-25 02:30", "ok": "2026-10-25T02:30:00Z" },
+  {
+    "zone": "UTC",
+    "text": "2026-10-25T02:30:00",
+    "ok": "2026-10-25T02:30:00Z"
+  },
+  { "zone": "UTC", "text": "2026-03-08 00:30", "ok": "2026-03-08T00:30:00Z" },
+  { "zone": "UTC", "text": "2026-10-04 02:15", "ok": "2026-10-04T02:15:00Z" },
+  { "zone": "UTC", "text": "2026-04-05 01:45", "ok": "2026-04-05T01:45:00Z" },
+  { "zone": "UTC", "text": "2026-12-28", "ok": "2026-12-28T00:00:00Z" },
+  {
+    "zone": "UTC",
+    "text": "2026-12-28T09:15:00+05:00",
+    "ok": "2026-12-28T04:15:00Z"
+  },
+  {
+    "zone": "UTC",
+    "text": "2026-12-28T09:15:00.5Z",
+    "ok": "2026-12-28T09:15:00Z"
+  },
+  {
+    "zone": "UTC",
+    "text": "2026-12-28 09:15:59-0930",
+    "ok": "2026-12-28T18:45:59Z"
+  },
+  {
+    "zone": "UTC",
+    "text": "0001-01-01 00:00",
+    "error": "Datetime out of range: '0001-01-01 00:00'"
+  },
+  {
+    "zone": "UTC",
+    "text": "0001-01-02T00:00:00Z",
+    "ok": "0001-01-02T00:00:00Z"
+  },
+  {
+    "zone": "UTC",
+    "text": "9999-12-31T23:00:00",
+    "error": "Datetime out of range: '9999-12-31T23:00:00'"
+  },
+  {
+    "zone": "UTC",
+    "text": "28-12-2026",
+    "error": "Invalid datetime '28-12-2026'; expected ISO 8601 with offset or %Y-%m-%d %H:%M"
+  },
+  {
+    "zone": "UTC",
+    "text": "2026-12-28 09:15 UTC",
+    "ok": "2026-12-28T09:15:00Z"
+  },
+  {
+    "zone": "UTC",
+    "text": "2026-02-30 10:00",
+    "error": "Invalid datetime '2026-02-30 10:00'; expected ISO 8601 with offset or %Y-%m-%d %H:%M"
+  },
+  {
+    "zone": "UTC",
+    "text": "2026-12-28T25:00",
+    "error": "Invalid datetime '2026-12-28T25:00'; expected ISO 8601 with offset or %Y-%m-%d %H:%M"
+  },
+  {
+    "zone": "UTC",
+    "day": "2026-03-08",
+    "bounds": ["2026-03-08T00:00:00Z", "2026-03-09T00:00:00Z"]
+  },
+  {
+    "zone": "UTC",
+    "day": "2026-03-29",
+    "bounds": ["2026-03-29T00:00:00Z", "2026-03-30T00:00:00Z"]
+  },
+  {
+    "zone": "UTC",
+    "day": "2026-09-06",
+    "bounds": ["2026-09-06T00:00:00Z", "2026-09-07T00:00:00Z"]
+  },
+  {
+    "zone": "UTC",
+    "day": "2026-10-25",
+    "bounds": ["2026-10-25T00:00:00Z", "2026-10-26T00:00:00Z"]
+  },
+  {
+    "zone": "UTC",
+    "day": "0001-01-01",
+    "bounds": ["0001-01-01T00:00:00Z", "0001-01-02T00:00:00Z"]
+  },
+  { "zone": "UTC", "day": "9999-12-31", "bounds": ["9999-12-31T00:00:00Z", ""] }
+]

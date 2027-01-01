@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "ZoneInfo.key comparisons are IANA zone names, not secrets"
+targetRules = ["generic-api-key"]
+regexTarget = "line"
+regexes = ['''\.key\s*==\s*["'][A-Za-z]+/[A-Za-z_]+["']''']

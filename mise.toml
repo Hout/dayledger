@@ -1,0 +1,98 @@
+[tools]
+python = "3.15.3"
+uv = "0.14.0"
+go = "1.27.5"
+golangci-lint = "2.16.0"
+"go:golang.org/x/tools/gopls" = "0.25.0"
+node = "26"
+"npm:prettier" = "3.10.3"
+gitleaks = "8.30.1"
+
+[env]
+UV_PYTHON = { value = "{{ tools.python.path }}", tools = true }
+
+[tasks.test]
+depends = ["py:test", "go:test"]
+
+[tasks.format]
+run = [
+  { task = "py:format" },
+  "gofmt -w cmd internal",
+  "prettier -w .",
+]
+
+[tasks.coverage]
+depends = ["py:coverage", "go:coverage"]
+
+[tasks.lint]
+depends = ["py:lint", "go:lint"]
+run = "prettier -c ."
+
+[tasks.typecheck]
+dir = "legacy"
+run = "uv run ty check . ../internal/parity"
+
+[tasks.build]
+run = "go build -trimpath -o bin/dayledger ./cmd/dayledger"
+
+[tasks."py:format"]
+dir = "legacy"
+run = "uv run ruff format --config pyproject.toml . ../internal/parity"
+
+[tasks."py:test"]
+dir = "legacy"
+run = "uv run pytest -n auto"
+
+[tasks."py:coverage"]
+dir = "legacy"
+run = "uv run pytest -n auto --cov"
+
+[tasks."py:lint"]
+dir = "legacy"
+run = [
+  "uv run ruff check --config pyproject.toml . ../internal/parity",
+  "uv run ruff format --check --config pyproject.toml . ../internal/parity",
+]
+
+[tasks."go:test"]
+run = "go test -race ./..."
+
+[tasks."go:lint"]
+run = [
+  'test -z "$(gofmt -l cmd internal)" || { gofmt -d cmd internal; exit 1; }',
+  "go vet ./...",
+  "golangci-lint run ./...",
+]
+
+[tasks."go:coverage"]
+description = "Go tests with a 90% statement coverage gate"
+run = [
+  "go test -coverpkg=./internal/... -coverprofile=coverage.out ./...",
+  """go tool cover -func=coverage.out | awk '/^total:/ { sub(/%/, "", $3); print "coverage " $3 "%"; if ($3 < 90) exit 1 }'""",
+]
+
+[tasks.secrets]
+description = "Scan full git history for secrets"
+run = "gitleaks git --redact --no-banner ."
+
+[tasks."secrets:staged"]
+description = "Scan staged changes for secrets"
+run = "gitleaks git --pre-commit --staged --redact --no-banner ."
+
+[tasks.check]
+depends = ["lint", "typecheck", "coverage", "parity"]
+
+[tasks."py:sync"]
+dir = "legacy"
+run = "uv sync --locked"
+
+[tasks.parity]
+depends = ["py:sync"]
+description = "Compare the Go CLI with the legacy Python CLI"
+run = "go test -tags parity -count=1 ./internal/parity/"
+
+[tasks."parity:self"]
+depends = ["py:sync"]
+description = "Check the parity harness itself: Python against Python"
+env = { PARITY_CANDIDATE = "python" }
+run = "go test -tags parity -count=1 ./internal/parity/"

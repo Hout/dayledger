@@ -1,0 +1,28 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Dayledger data
+data/
+
+# Coverage data
+.coverage
+.coverage.*
+
+# Local research notes
+reports/
+research_notes/
+
+# Go build and coverage output
+bin/
+coverage.out
+
+# Tool caches
+.pytest_cache/

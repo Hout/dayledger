@@ -1,0 +1,26 @@
+version: "2"
+linters:
+  enable:
+    - bodyclose
+    - errorlint
+    - funlen
+    - gocyclo
+    - gosec
+    - misspell
+    - revive
+    - rowserrcheck
+    - sqlclosecheck
+    - unconvert
+  settings:
+    funlen:
+      lines: -1
+      statements: 50
+    gocyclo:
+      min-complexity: 11
+    gosec:
+      # Opening files the user names is what this CLI does.
+      excludes: [G304]
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters: [funlen, gocyclo, gosec]

@@ -1,0 +1,20 @@
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "gitleaks"
+name = "gitleaks staged"
+language = "system"
+entry = "mise run secrets:staged"
+pass_filenames = false
+always_run = true
+stages = ["pre-commit"]
+
+[[repos.hooks]]
+id = "mise-check"
+name = "mise check"
+language = "system"
+entry = "mise run check"
+pass_filenames = false
+always_run = true
+stages = ["pre-commit"]
