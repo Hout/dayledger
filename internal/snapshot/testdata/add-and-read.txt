@@ -1,0 +1,487 @@
+=== step 1 ["list"]: exit 0
+--- stdout
+
+--- stderr
+note: creating new journal in $WORK/data
+
+=== step 2 ["add" "Took the #bus to work. #Café #straße #x-y a#no\nTODO: Call the garage about the #car\n- todo: Book MOT #Car due:fri prio:high\n  TODO: indented is text\n* TODO: Renew pass plan:tomorrow due:2w #bus"]: exit 0
+--- stdout
+#1 2026-12-28 12:00 Europe/Amsterdam
+  [261228-1] Call the garage about the #car  due -  plan 2026-12-30  normal  open  #car
+  [261228-2] Book MOT #Car  due 2027-01-01  plan 2026-12-30  high  open  #car
+  [261228-3] Renew pass #bus  due 2027-01-11  plan 2026-12-29  normal  open  #bus
+
+--- stderr
+warning: indented line is plain text, not a todo or status line: TODO: indented is text
+
+=== step 3 ["add"]: exit 0
+--- stdout
+#2 2026-12-28 12:00 Europe/Amsterdam
+
+--- stderr
+
+=== step 4 ["add" "--text" "ΟΔΟΣ İstanbul 100% under_score back\\slash #ΟΔΟΣ"]: exit 0
+--- stdout
+#3 2026-12-28 12:00 Europe/Amsterdam
+
+--- stderr
+
+=== step 5 ["add" "bell\a esc\x1b[31m bidi\u202e zero\u200bwidth zwj\u200d tab\t."]: exit 0
+--- stdout
+#4 2026-12-28 12:00 Europe/Amsterdam
+
+--- stderr
+
+=== step 6 ["add" "crlf\r\nline\vvertical\fform\u2028sep"]: exit 0
+--- stdout
+#5 2026-12-28 12:00 Europe/Amsterdam
+
+--- stderr
+
+=== step 7 ["list"]: exit 0
+--- stdout
+#5 2026-12-28 12:00 Europe/Amsterdam
+crlf
+line
+vertical
+form
+sep
+
+#4 2026-12-28 12:00 Europe/Amsterdam
+bell\x07 esc\x1b[31m bidi\u202e zero\u200bwidth zwj‍ tab	.
+
+#3 2026-12-28 12:00 Europe/Amsterdam
+ΟΔΟΣ İstanbul 100% under_score back\slash #ΟΔΟΣ
+
+#2 2026-12-28 12:00 Europe/Amsterdam
+piped line one
+piped line two
+
+
+#1 2026-12-28 12:00 Europe/Amsterdam
+Took the #bus to work. #Café #straße #x-y a#no
+TODO[261228-1]: Call the garage about the #car
+- TODO[261228-2]: Book MOT #Car
+  TODO: indented is text
+* TODO[261228-3]: Renew pass #bus
+
+
+--- stderr
+
+=== step 8 ["list" "--json"]: exit 0
+--- stdout
+[{"id":5,"created_at":"2026-12-28T11:00:00Z","tz":"Europe/Amsterdam","local_date":"2026-12-28","body":"crlf\nline\nvertical\nform\nsep","tags":[],"todos":[],"deleted_at":null},{"id":4,"created_at":"2026-12-28T11:00:00Z","tz":"Europe/Amsterdam","local_date":"2026-12-28","body":"bell\u0007 esc\u001b[31m bidi\u202e zero\u200bwidth zwj‍ tab\t.","tags":[],"todos":[],"deleted_at":null},{"id":3,"created_at":"2026-12-28T11:00:00Z","tz":"Europe/Amsterdam","local_date":"2026-12-28","body":"ΟΔΟΣ İstanbul 100% under_score back\\slash #ΟΔΟΣ","tags":["οδος"],"todos":[],"deleted_at":null},{"id":2,"created_at":"2026-12-28T11:00:00Z","tz":"Europe/Amsterdam","local_date":"2026-12-28","body":"piped line one\npiped line two\n","tags":[],"todos":[],"deleted_at":null},{"id":1,"created_at":"2026-12-28T11:00:00Z","tz":"Europe/Amsterdam","local_date":"2026-12-28","body":"Took the #bus to work. #Café #straße #x-y a#no\nTODO[261228-1]: Call the garage about the #car\n- TODO[261228-2]: Book MOT #Car\n  TODO: indented is text\n* TODO[261228-3]: Renew pass #bus","tags":["bus","café","straße","x-y","car"],"todos":[{"id":"261228-1","entry_id":1,"text":"Call the garage about the #car","status":"open","due":null,"scheduled":"2026-12-30","priority":"normal","blocked":null,"created_at":"2026-12-28T11:00:00Z","tags":["car"]},{"id":"261228-2","entry_id":1,"text":"Book MOT #Car","status":"open","due":"2027-01-01","scheduled":"2026-12-30","priority":"high","blocked":null,"created_at":"2026-12-28T11:00:00Z","tags":["car"]},{"id":"261228-3","entry_id":1,"text":"Renew pass #bus","status":"open","due":"2027-01-11","scheduled":"2026-12-29","priority":"normal","blocked":null,"created_at":"2026-12-28T11:00:00Z","tags":["bus"]}],"deleted_at":null}]
+
+--- stderr
+
+=== step 9 ["list" "--oneline" "--limit" "2"]: exit 0
+--- stdout
+#5 2026-12-28 12:00 Europe/Amsterdam crlf
+#4 2026-12-28 12:00 Europe/Amsterdam bell\x07 esc\x1b[31m bidi\u202e zero\u200bwidth zwj‍ tab	.
+
+--- stderr
+showing the newest 2; --limit 0 shows all
+
+=== step 10 ["list" "--tag" "#car"]: exit 0
+--- stdout
+#1 2026-12-28 12:00 Europe/Amsterdam
+Took the #bus to work. #Café #straße #x-y a#no
+TODO[261228-1]: Call the garage about the #car
+- TODO[261228-2]: Book MOT #Car
+  TODO: indented is text
+* TODO[261228-3]: Renew pass #bus
+
+
+--- stderr
+
+=== step 11 ["list" "--tag" "car" "--not-tag" "bus"]: exit 0
+--- stdout
+
+--- stderr
+
+=== step 12 ["list" "--untagged"]: exit 0
+--- stdout
+#5 2026-12-28 12:00 Europe/Amsterdam
+crlf
+line
+vertical
+form
+sep
+
+#4 2026-12-28 12:00 Europe/Amsterdam
+bell\x07 esc\x1b[31m bidi\u202e zero\u200bwidth zwj‍ tab	.
+
+#2 2026-12-28 12:00 Europe/Amsterdam
+piped line one
+piped line two
+
+
+
+--- stderr
+
+=== step 13 ["list" "--date" "2026-12-28" "--limit" "0"]: exit 0
+--- stdout
+#5 2026-12-28 12:00 Europe/Amsterdam
+crlf
+line
+vertical
+form
+sep
+
+#4 2026-12-28 12:00 Europe/Amsterdam
+bell\x07 esc\x1b[31m bidi\u202e zero\u200bwidth zwj‍ tab	.
+
+#3 2026-12-28 12:00 Europe/Amsterdam
+ΟΔΟΣ İstanbul 100% under_score back\slash #ΟΔΟΣ
+
+#2 2026-12-28 12:00 Europe/Amsterdam
+piped line one
+piped line two
+
+
+#1 2026-12-28 12:00 Europe/Amsterdam
+Took the #bus to work. #Café #straße #x-y a#no
+TODO[261228-1]: Call the garage about the #car
+- TODO[261228-2]: Book MOT #Car
+  TODO: indented is text
+* TODO[261228-3]: Renew pass #bus
+
+
+--- stderr
+
+=== step 14 ["list" "--from" "2026-12-28" "--to" "2026-12-28"]: exit 0
+--- stdout
+#5 2026-12-28 12:00 Europe/Amsterdam
+crlf
+line
+vertical
+form
+sep
+
+#4 2026-12-28 12:00 Europe/Amsterdam
+bell\x07 esc\x1b[31m bidi\u202e zero\u200bwidth zwj‍ tab	.
+
+#3 2026-12-28 12:00 Europe/Amsterdam
+ΟΔΟΣ İstanbul 100% under_score back\slash #ΟΔΟΣ
+
+#2 2026-12-28 12:00 Europe/Amsterdam
+piped line one
+piped line two
+
+
+#1 2026-12-28 12:00 Europe/Amsterdam
+Took the #bus to work. #Café #straße #x-y a#no
+TODO[261228-1]: Call the garage about the #car
+- TODO[261228-2]: Book MOT #Car
+  TODO: indented is text
+* TODO[261228-3]: Renew pass #bus
+
+
+--- stderr
+
+=== step 15 ["search" "GARAGE"]: exit 0
+--- stdout
+#1 2026-12-28 12:00 Europe/Amsterdam
+Took the #bus to work. #Café #straße #x-y a#no
+TODO[261228-1]: Call the garage about the #car
+- TODO[261228-2]: Book MOT #Car
+  TODO: indented is text
+* TODO[261228-3]: Renew pass #bus
+
+
+--- stderr
+
+=== step 16 ["search" "STRASSE"]: exit 0
+--- stdout
+#1 2026-12-28 12:00 Europe/Amsterdam
+Took the #bus to work. #Café #straße #x-y a#no
+TODO[261228-1]: Call the garage about the #car
+- TODO[261228-2]: Book MOT #Car
+  TODO: indented is text
+* TODO[261228-3]: Renew pass #bus
+
+
+--- stderr
+
+=== step 17 ["search" "οδοσ"]: exit 0
+--- stdout
+#3 2026-12-28 12:00 Europe/Amsterdam
+ΟΔΟΣ İstanbul 100% under_score back\slash #ΟΔΟΣ
+
+
+--- stderr
+
+=== step 18 ["search" "100%"]: exit 0
+--- stdout
+#3 2026-12-28 12:00 Europe/Amsterdam
+ΟΔΟΣ İstanbul 100% under_score back\slash #ΟΔΟΣ
+
+
+--- stderr
+
+=== step 19 ["search" "_"]: exit 0
+--- stdout
+#3 2026-12-28 12:00 Europe/Amsterdam
+ΟΔΟΣ İstanbul 100% under_score back\slash #ΟΔΟΣ
+
+
+--- stderr
+
+=== step 20 ["search" "\\"]: exit 0
+--- stdout
+#3 2026-12-28 12:00 Europe/Amsterdam
+ΟΔΟΣ İstanbul 100% under_score back\slash #ΟΔΟΣ
+
+
+--- stderr
+
+=== step 21 ["tags"]: exit 0
+--- stdout
+bus  (1)
+café  (1)
+car  (1)
+straße  (1)
+x-y  (1)
+οδος  (1)
+
+--- stderr
+
+=== step 22 ["todos"]: exit 0
+--- stdout
+[261228-2] Book MOT #Car  due 2027-01-01  plan 2026-12-30  high  open  #car
+[261228-3] Renew pass #bus  due 2027-01-11  plan 2026-12-29  normal  open  #bus
+[261228-1] Call the garage about the #car  due -  plan 2026-12-30  normal  open  #car
+
+--- stderr
+
+=== step 23 ["todos" "--json"]: exit 0
+--- stdout
+[{"id":"261228-2","entry_id":1,"text":"Book MOT #Car","status":"open","due":"2027-01-01","scheduled":"2026-12-30","priority":"high","blocked":null,"created_at":"2026-12-28T11:00:00Z","tags":["car"]},{"id":"261228-3","entry_id":1,"text":"Renew pass #bus","status":"open","due":"2027-01-11","scheduled":"2026-12-29","priority":"normal","blocked":null,"created_at":"2026-12-28T11:00:00Z","tags":["bus"]},{"id":"261228-1","entry_id":1,"text":"Call the garage about the #car","status":"open","due":null,"scheduled":"2026-12-30","priority":"normal","blocked":null,"created_at":"2026-12-28T11:00:00Z","tags":["car"]}]
+
+--- stderr
+
+=== step 24 ["todos" "--priority" "high"]: exit 0
+--- stdout
+[261228-2] Book MOT #Car  due 2027-01-01  plan 2026-12-30  high  open  #car
+
+--- stderr
+
+=== step 25 ["todos" "--due-before" "2027-02-01" "--due-after" "2026-12-30"]: exit 0
+--- stdout
+[261228-2] Book MOT #Car  due 2027-01-01  plan 2026-12-30  high  open  #car
+[261228-3] Renew pass #bus  due 2027-01-11  plan 2026-12-29  normal  open  #bus
+
+--- stderr
+
+=== step 26 ["todos" "--no-due"]: exit 0
+--- stdout
+[261228-1] Call the garage about the #car  due -  plan 2026-12-30  normal  open  #car
+
+--- stderr
+
+=== step 27 ["todos" "--search" "bus"]: exit 0
+--- stdout
+[261228-3] Renew pass #bus  due 2027-01-11  plan 2026-12-29  normal  open  #bus
+
+--- stderr
+
+=== step 28 ["todo" "find" "car"]: exit 0
+--- stdout
+[261228-2] Book MOT #Car  due 2027-01-01  plan 2026-12-30  high  open  #car
+[261228-1] Call the garage about the #car  due -  plan 2026-12-30  normal  open  #car
+
+--- stderr
+
+=== step 29 ["entry" "show" "1"]: exit 0
+--- stdout
+id:         #1
+created:    2026-12-28 12:00 Europe/Amsterdam
+tz:         Europe/Amsterdam
+local_date: 2026-12-28
+tags:       #bus #café #straße #x-y #car
+todos:
+  [261228-1] Call the garage about the #car  due -  plan 2026-12-30  normal  open  #car
+  [261228-2] Book MOT #Car  due 2027-01-01  plan 2026-12-30  high  open  #car
+  [261228-3] Renew pass #bus  due 2027-01-11  plan 2026-12-29  normal  open  #bus
+body:
+Took the #bus to work. #Café #straße #x-y a#no
+TODO[261228-1]: Call the garage about the #car
+- TODO[261228-2]: Book MOT #Car
+  TODO: indented is text
+* TODO[261228-3]: Renew pass #bus
+
+--- stderr
+
+=== step 30 ["entry" "show" "1" "--json"]: exit 0
+--- stdout
+{"id":1,"created_at":"2026-12-28T11:00:00Z","tz":"Europe/Amsterdam","local_date":"2026-12-28","body":"Took the #bus to work. #Café #straße #x-y a#no\nTODO[261228-1]: Call the garage about the #car\n- TODO[261228-2]: Book MOT #Car\n  TODO: indented is text\n* TODO[261228-3]: Renew pass #bus","tags":["bus","café","straße","x-y","car"],"todos":[{"id":"261228-1","entry_id":1,"text":"Call the garage about the #car","status":"open","due":null,"scheduled":"2026-12-30","priority":"normal","blocked":null,"created_at":"2026-12-28T11:00:00Z","tags":["car"]},{"id":"261228-2","entry_id":1,"text":"Book MOT #Car","status":"open","due":"2027-01-01","scheduled":"2026-12-30","priority":"high","blocked":null,"created_at":"2026-12-28T11:00:00Z","tags":["car"]},{"id":"261228-3","entry_id":1,"text":"Renew pass #bus","status":"open","due":"2027-01-11","scheduled":"2026-12-29","priority":"normal","blocked":null,"created_at":"2026-12-28T11:00:00Z","tags":["bus"]}],"deleted_at":null}
+
+--- stderr
+
+=== step 31 ["export"]: exit 0
+--- stdout
+# 2026-12-28
+
+## #1 2026-12-28 12:00 Europe/Amsterdam
+
+Took the #bus to work. #Café #straße #x-y a#no
+TODO[261228-1]: Call the garage about the #car
+- TODO[261228-2]: Book MOT #Car
+  TODO: indented is text
+* TODO[261228-3]: Renew pass #bus
+
+Todos:
+
+| ID | Status | Due | Plan | Priority | Text |
+| --- | --- | --- | --- | --- | --- |
+| 261228-1 | open | - | 2026-12-30 | normal | Call the garage about the #car |
+| 261228-2 | open | 2027-01-01 | 2026-12-30 | high | Book MOT #Car |
+| 261228-3 | open | 2027-01-11 | 2026-12-29 | normal | Renew pass #bus |
+
+## #2 2026-12-28 12:00 Europe/Amsterdam
+
+piped line one
+piped line two
+
+
+## #3 2026-12-28 12:00 Europe/Amsterdam
+
+ΟΔΟΣ İstanbul 100% under_score back\slash #ΟΔΟΣ
+
+## #4 2026-12-28 12:00 Europe/Amsterdam
+
+bell esc[31m bidi‮ zero​width zwj‍ tab	.
+
+## #5 2026-12-28 12:00 Europe/Amsterdam
+
+crlf
+line
+vertical
+form
+sep
+
+--- stderr
+
+=== step 32 ["export" "--out" "out/export.md"]: exit 0
+--- stdout
+
+--- stderr
+
+=== stored
+data drwx------
+data/.gitignore -rw-r--r--
+*
+
+data/dayledger.db -rw-------
+> PRAGMA user_version
+"5"
+> PRAGMA journal_mode
+"wal"
+> SELECT type, name, sql FROM sqlite_master ORDER BY type, name
+"indexidx_entries_deleted_atCREATE INDEX idx_entries_deleted_at ON entries(deleted_at)"
+"indexidx_entries_local_dateCREATE INDEX idx_entries_local_date ON entries(local_date)"
+"indexidx_entry_tags_tagCREATE INDEX idx_entry_tags_tag ON entry_tags(tag)"
+"indexidx_todo_events_todoCREATE INDEX idx_todo_events_todo ON todo_events(todo_id)"
+"indexidx_todos_dueCREATE INDEX idx_todos_due ON todos(due)"
+"indexidx_todos_scheduledCREATE INDEX idx_todos_scheduled ON todos(scheduled)"
+"indexidx_todos_statusCREATE INDEX idx_todos_status ON todos(status)"
+"indexsqlite_autoindex_entry_tags_1<nil>"
+"indexsqlite_autoindex_todo_tags_1<nil>"
+"indexsqlite_autoindex_todos_1<nil>"
+"indexsqlite_autoindex_todos_2<nil>"
+"tablechange_logCREATE TABLE change_log ( seq INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL CHECK (kind IN ('entry','todo')), entity_id TEXT NOT NULL, op TEXT NOT NULL CHECK (op IN ('insert','update')), fields TEXT NOT NULL, at TEXT NOT NULL )"
+"tablechange_metaCREATE TABLE change_meta ( one INTEGER PRIMARY KEY CHECK (one = 1), epoch TEXT NOT NULL, pruned_through INTEGER NOT NULL )"
+"tableentriesCREATE TABLE entries ( id INTEGER PRIMARY KEY, created_at TEXT NOT NULL, tz TEXT NOT NULL, local_date TEXT NOT NULL, body TEXT NOT NULL CHECK (length(trim(body)) > 0), deleted_at TEXT )"
+"tableentry_tagsCREATE TABLE entry_tags ( entry_id INTEGER NOT NULL REFERENCES entries(id) ON DELETE CASCADE, tag TEXT NOT NULL, PRIMARY KEY (entry_id, tag) )"
+"tablesqlite_sequenceCREATE TABLE sqlite_sequence(name,seq)"
+"tabletodo_eventsCREATE TABLE todo_events ( id INTEGER PRIMARY KEY, todo_id TEXT NOT NULL REFERENCES todos(id) ON DELETE RESTRICT, at TEXT NOT NULL, action TEXT NOT NULL CHECK ( action IN ('created','status','due','scheduled','priority','note','text','blocked','unblocked') ), old_value TEXT, new_value TEXT, note TEXT )"
+"tabletodo_tagsCREATE TABLE todo_tags ( todo_id TEXT NOT NULL REFERENCES todos(id) ON DELETE CASCADE, tag TEXT NOT NULL, PRIMARY KEY (todo_id, tag) )"
+"tabletodosCREATE TABLE todos ( id TEXT PRIMARY KEY, entry_id INTEGER NOT NULL REFERENCES entries(id) ON DELETE CASCADE, ordinal INTEGER NOT NULL CHECK (ordinal > 0), text TEXT NOT NULL, status TEXT NOT NULL CHECK (status IN ('open','done','cancelled')), due TEXT, priority TEXT NOT NULL CHECK (priority IN ('low','normal','high')), created_at TEXT NOT NULL, scheduled TEXT, blocked TEXT CHECK (blocked IS NULL OR status = 'open'), UNIQUE (entry_id, ordinal) )"
+"triggerchange_log_entries_insertCREATE TRIGGER change_log_entries_insert AFTER INSERT ON entries BEGIN INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('entry', new.id, 'insert', '', strftime('%Y-%m-%dT%H:%M:%SZ', 'now')); END"
+"triggerchange_log_entries_updateCREATE TRIGGER change_log_entries_update AFTER UPDATE ON entries WHEN old.created_at IS NOT new.created_at OR old.local_date IS NOT new.local_date OR old.body IS NOT new.body OR old.deleted_at IS NOT new.deleted_at BEGIN INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('entry', new.id, 'update', rtrim(iif(old.created_at IS NOT new.created_at, 'created_at,', '') || iif(old.local_date IS NOT new.local_date, 'local_date,', '') || iif(old.body IS NOT new.body, 'body,', '') || iif(old.deleted_at IS NOT new.deleted_at, 'deleted_at,', ''), ','), strftime('%Y-%m-%dT%H:%M:%SZ', 'now')); END"
+"triggerchange_log_pruneCREATE TRIGGER change_log_prune AFTER INSERT ON change_log WHEN new.seq > 5000 BEGIN DELETE FROM change_log WHERE seq <= new.seq - 5000; UPDATE change_meta SET pruned_through = new.seq - 5000; END"
+"triggerchange_log_todos_insertCREATE TRIGGER change_log_todos_insert AFTER INSERT ON todos BEGIN INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('todo', new.id, 'insert', '', strftime('%Y-%m-%dT%H:%M:%SZ', 'now')); END"
+"triggerchange_log_todos_updateCREATE TRIGGER change_log_todos_update AFTER UPDATE ON todos WHEN old.text IS NOT new.text OR old.status IS NOT new.status OR old.due IS NOT new.due OR old.scheduled IS NOT new.scheduled OR old.priority IS NOT new.priority OR old.blocked IS NOT new.blocked BEGIN INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('todo', new.id, 'update', rtrim(iif(old.text IS NOT new.text, 'text,', '') || iif(old.status IS NOT new.status, 'status,', '') || iif(old.due IS NOT new.due, 'due,', '') || iif(old.scheduled IS NOT new.scheduled, 'scheduled,', '') || iif(old.priority IS NOT new.priority, 'priority,', '') || iif(old.blocked IS NOT new.blocked, 'blocked,', ''), ','), strftime('%Y-%m-%dT%H:%M:%SZ', 'now')); END"
+> SELECT * FROM entries ORDER BY id
+"12026-12-28T11:00:00ZEurope/Amsterdam2026-12-28Took the #bus to work. #Café #straße #x-y a#no\nTODO[261228-1]: Call the garage about the #car\n- TODO[261228-2]: Book MOT #Car\n  TODO: indented is text\n* TODO[261228-3]: Renew pass #bus<nil>"
+"22026-12-28T11:00:00ZEurope/Amsterdam2026-12-28piped line one\npiped line two\n<nil>"
+"32026-12-28T11:00:00ZEurope/Amsterdam2026-12-28ΟΔΟΣ İstanbul 100% under_score back\\slash #ΟΔΟΣ<nil>"
+"42026-12-28T11:00:00ZEurope/Amsterdam2026-12-28bell\a esc\x1b[31m bidi\u202e zero\u200bwidth zwj\u200d tab\t.<nil>"
+"52026-12-28T11:00:00ZEurope/Amsterdam2026-12-28crlf\nline\nvertical\nform\nsep<nil>"
+> SELECT * FROM entry_tags ORDER BY entry_id, tag
+"1bus"
+"1café"
+"1car"
+"1straße"
+"1x-y"
+"3οδος"
+> SELECT * FROM todos ORDER BY id
+"261228-11 1Call the garage about the #caropen<nil>normal2026-12-28T11:00:00Z2026-12-30<nil>"
+"261228-21 2Book MOT #Caropen2027-01-01high2026-12-28T11:00:00Z2026-12-30<nil>"
+"261228-31 3Renew pass #busopen2027-01-11normal2026-12-28T11:00:00Z2026-12-29<nil>"
+> SELECT * FROM todo_tags ORDER BY todo_id, tag
+"261228-1car"
+"261228-2car"
+"261228-3bus"
+> SELECT * FROM todo_events ORDER BY id
+"1261228-12026-12-28T11:00:00Zcreated<nil>status=open due=none priority=normal scheduled=2026-12-30<nil>"
+"2261228-22026-12-28T11:00:00Zcreated<nil>status=open due=2027-01-01 priority=high scheduled=2026-12-30<nil>"
+"3261228-32026-12-28T11:00:00Zcreated<nil>status=open due=2027-01-11 priority=normal scheduled=2026-12-29<nil>"
+> SELECT seq, kind, entity_id, op, fields FROM change_log ORDER BY seq
+"1entry1insert"
+"2todo261228-1insert"
+"3todo261228-2insert"
+"4todo261228-3insert"
+"5entry2insert"
+"6entry3insert"
+"7entry4insert"
+"8entry5insert"
+> SELECT one, length(epoch), pruned_through FROM change_meta
+"1 16 0"
+out drwxr-xr-x
+out/export.md -rw-------
+# 2026-12-28
+
+## #1 2026-12-28 12:00 Europe/Amsterdam
+
+Took the #bus to work. #Café #straße #x-y a#no
+TODO[261228-1]: Call the garage about the #car
+- TODO[261228-2]: Book MOT #Car
+  TODO: indented is text
+* TODO[261228-3]: Renew pass #bus
+
+Todos:
+
+| ID | Status | Due | Plan | Priority | Text |
+| --- | --- | --- | --- | --- | --- |
+| 261228-1 | open | - | 2026-12-30 | normal | Call the garage about the #car |
+| 261228-2 | open | 2027-01-01 | 2026-12-30 | high | Book MOT #Car |
+| 261228-3 | open | 2027-01-11 | 2026-12-29 | normal | Renew pass #bus |
+
+## #2 2026-12-28 12:00 Europe/Amsterdam
+
+piped line one
+piped line two
+
+
+## #3 2026-12-28 12:00 Europe/Amsterdam
+
+ΟΔΟΣ İstanbul 100% under_score back\slash #ΟΔΟΣ
+
+## #4 2026-12-28 12:00 Europe/Amsterdam
+
+bell esc[31m bidi‮ zero​width zwj‍ tab	.
+
+## #5 2026-12-28 12:00 Europe/Amsterdam
+
+crlf
+line
+vertical
+form
+sep
+
+state drwxr-xr-x
+state/dayledger drwx------
+state/dayledger/trusted -rw-------
+"$WORK/data"
+

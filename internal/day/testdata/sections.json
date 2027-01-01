@@ -1,0 +1,7308 @@
+[
+  {
+    "text": "## #3",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1\n## Title",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n## Title\n"
+    }
+  },
+  {
+    "text": "## 10:00 #2\n\\\\# 2026-12-28\n# 2026-13-01\ntext\n## 10:00x\n## 09:00 #1\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 09:00 #1\n# 2026-13-01\n# 2026-13-01\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "text\n## 09:00 #1\n\n## 10:00x\n# 2026-12-29\n## 10:00 #2",
+    "latest": "2026-12-29",
+    "error": "Line 4: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-13-01\n# 2026-13-01\n## 10:00x\n## #3\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "# 2026-13-01\n# 2026-12-29\n## 10:00x\n\\## 10:00\ntext\n## 09:00 #1\n## 10:00 #2",
+    "latest": "2026-12-29",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "# 2026-12-29\n\n## 10:00x\n# 2026-12-29\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "error": "Line 3: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\n## #3\n# 2026-12-28\n## 10:00x",
+    "latest": "2026-12-28",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\\\\# 2026-12-28\n# 2026-13-01\n# 2026-12-28\n## 10:00x",
+    "latest": "2026-12-28",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\\## 10:00\n## 10:00 #2",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "## 9:00\n# 2026-12-29\n\n  ",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "# 2026-12-29\n\\\\# 2026-12-28\n# 2026-12-29\n## 10:00x",
+    "latest": "2026-12-29",
+    "error": "Line 4: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-13-01\n## 10:00x\n## Title\ntext\n## 10:00x\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-12-29\n# 2026-12-28",
+    "latest": "2026-12-29",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\\\\# 2026-12-28\n## 10:00 #2",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "## 10:00 #2\n## 10:00x\n## 9:00\n# 2026-13-01\n## 09:00 #1\n\n## Title",
+    "latest": "",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "text\n## 10:00 #2\n## Title\n# 2026-12-29\ntext",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "## Title",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 5,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n\n## 10:00 #2\n## Title\n\n# 2026-12-29\n\ntext\n"
+    }
+  },
+  {
+    "text": "## 10:00x\n\\\\# 2026-12-28",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1\n# 2026-12-28\n## #3",
+    "latest": "2026-12-28",
+    "error": "Line 3: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## #3\n\\\\# 2026-12-28\n## 10:00x\n\\\\# 2026-12-28\n## 10:00x\n",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## Title\n## #3\n## 9:00",
+    "latest": "",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## #3\n## 09:00 #1\n  ",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "# 2026-12-29\n## 10:00 #2",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n# 2026-12-29\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "\n\n# 2026-13-01\n# 2026-13-01\n## 10:00 #2",
+    "latest": "",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 10:00x\ntext\n\\\\# 2026-12-28\n## #3\n  \n\\\\# 2026-12-28\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## #3\n# 2026-12-29\n# 2026-13-01\n## 10:00x",
+    "latest": "2026-12-29",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00 #2\n## 10:00 #2\n## 10:00x\n## 9:00\n## 9:00",
+    "latest": "",
+    "error": "Line 2: entry #2 appears twice"
+  },
+  {
+    "text": "## 10:00 #2\n## 9:00\n## 9:00\n## 9:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 3,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 4,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n\n## 9:00\n\n## 9:00\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "## 10:00x\n# 2026-13-01\n\\\\# 2026-12-28\n\\\\# 2026-12-28\n## 10:00x",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## #3\n\\## 10:00\n# 2026-12-29\n## 9:00",
+    "latest": "2026-12-29",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## Title\n  \n# 2026-12-29",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## Title\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\\\\# 2026-12-28\n## 10:00 #2\n# 2026-12-29\n\n  \n## 09:00 #1",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 6,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n\n## 10:00 #2\n\n# 2026-12-29\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "\n## Title",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## Title\n"
+    }
+  },
+  {
+    "text": "## 10:00x\n## 10:00 #2\n## 9:00",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00 #2\n",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 10:00 #2\n## Title\n# 2026-12-29\n# 2026-12-28\n# 2026-12-28\n\\\\# 2026-12-28",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 6,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n## Title\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "# 2026-12-28\n## 09:00 #1\n# 2026-12-28\n\\\\# 2026-12-28\n# 2026-12-29\n## #3",
+    "latest": "2026-12-29",
+    "error": "Line 6: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-13-01\n## Title",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\\## 10:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "text\ntext\ntext\n  \n# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text\ntext\ntext",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\ntext\ntext\n"
+    }
+  },
+  {
+    "text": "# 2026-13-01\n# 2026-13-01\n\n# 2026-12-29\n\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 9:00\n# 2026-12-28\n## #3\n## Title\n\\\\# 2026-12-28\n## 10:00x",
+    "latest": "2026-12-28",
+    "error": "Line 3: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-29\n  ",
+    "latest": "2026-12-29",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 10:00 #2\n## 10:00x\n\\## 10:00\n## 9:00",
+    "latest": "",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-12-29\n## 10:00x\n# 2026-12-28",
+    "latest": "2026-12-29",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "text\n\\\\# 2026-12-28\n## Title\n  \n## 9:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text\n\\# 2026-12-28\n## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 5,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n\\\\# 2026-12-28\n## Title\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "  \n\\\\# 2026-12-28\n# 2026-13-01\n## Title\n## 10:00x",
+    "latest": "",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 9:00\n## 10:00x\n# 2026-12-28\n# 2026-12-29\n# 2026-12-28\n## 10:00 #2\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-13-01",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\\\\# 2026-12-28\n## 09:00 #1\n## #3\n# 2026-12-29\n## 10:00x\n## Title",
+    "latest": "2026-12-29",
+    "error": "Line 3: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 10:00 #2\n\\\\# 2026-12-28\n## 10:00 #2\n## 10:00x\n## #3",
+    "latest": "",
+    "error": "Line 3: entry #2 appears twice"
+  },
+  {
+    "text": "## 10:00x\n# 2026-13-01\n# 2026-12-28\n## 09:00 #1",
+    "latest": "2026-12-28",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\\\\# 2026-12-28\n# 2026-12-28\n## 10:00 #2\n# 2026-13-01\ntext\n## 09:00 #1\n",
+    "latest": "2026-12-28",
+    "error": "Line 4: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 10:00 #2\n## Title\n## #3",
+    "latest": "",
+    "error": "Line 3: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## Title\n## 09:00 #1",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## Title\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 09:00 #1\ntext\n## 09:00 #1\n## 10:00 #2",
+    "latest": "",
+    "error": "Line 3: entry #1 appears twice"
+  },
+  {
+    "text": "## 10:00x\n## 9:00\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\\\# 2026-12-28\n## 10:00 #2\ntext\n## Title\n## 10:00x\n# 2026-12-28\n## 09:00 #1",
+    "latest": "2026-12-28",
+    "error": "Line 5: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\n\\## 10:00\n## 9:00\n# 2026-12-28\n\\## 10:00\n\\## 10:00\n## Title",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 3,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00\n## 10:00\n## Title",
+          "line": 5,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n\n## 9:00\n\n\\## 10:00\n\\## 10:00\n## Title\n"
+    }
+  },
+  {
+    "text": "## 10:00 #2\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "# 2026-13-01\n\\## 10:00",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "text\n# 2026-12-29\n## 10:00 #2",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 3,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n\n# 2026-12-29\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "\n# 2026-12-29\n# 2026-13-01\n## 10:00 #2\n# 2026-13-01",
+    "latest": "2026-12-29",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\\\\# 2026-12-28\n## 09:00 #1\n# 2026-12-29\n## Title\n# 2026-13-01\n## 10:00x",
+    "latest": "2026-12-29",
+    "error": "Line 5: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## #3\n## #3\n## 9:00",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## Title\n\n## Title\n# 2026-13-01\n## Title\n\\\\# 2026-12-28\n## 10:00x",
+    "latest": "",
+    "error": "Line 4: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "# 2026-13-01\n## 10:00x\n\n# 2026-12-28\n## #3\n# 2026-12-28\n## #3",
+    "latest": "2026-12-28",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## #3\n## 10:00 #2\n## 10:00 #2\n  \n## 09:00 #1\n## 9:00\n## 9:00",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "  \ntext\n  \n\n# 2026-13-01\n\\## 10:00\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 5: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 9:00\n\\\\# 2026-12-28\n\\## 10:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28\n## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n\\\\# 2026-12-28\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "## Title\n## 9:00\n## 09:00 #1\n## 10:00x\n# 2026-12-29\n## #3\n# 2026-12-28",
+    "latest": "2026-12-29",
+    "error": "Line 4: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\## 10:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "\\## 10:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "## 09:00 #1\n# 2026-13-01\n# 2026-12-29\ntext\n# 2026-12-28",
+    "latest": "2026-12-29",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 9:00\n# 2026-13-01\n## #3",
+    "latest": "",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\n# 2026-12-29\n\\## 10:00\n## 9:00\ntext\n## #3",
+    "latest": "2026-12-29",
+    "error": "Line 6: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "  ",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## Title\n## 10:00 #2\ntext\n## 9:00\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "text",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 4,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## Title\n\n## 10:00 #2\ntext\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "## Title\n# 2026-12-29\n  \n# 2026-13-01\n# 2026-12-28",
+    "latest": "2026-12-29",
+    "error": "Line 4: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 09:00 #1\n# 2026-12-28\n\\\\# 2026-12-28\n## Title",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28\n## Title",
+          "line": 3,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n\n\\\\# 2026-12-28\n## Title\n"
+    }
+  },
+  {
+    "text": "  \n## 9:00\n\n## 09:00 #1\n## Title\n\\## 10:00\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 7: entry #1 appears twice"
+  },
+  {
+    "text": "\\## 10:00\n## 10:00x\n## 9:00\n## Title\n## #3\n## 10:00 #2\n## 10:00x",
+    "latest": "",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## Title",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## Title\n"
+    }
+  },
+  {
+    "text": "## 09:00 #1\n# 2026-12-29\n## Title\n\\\\# 2026-12-28",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title\n\\# 2026-12-28",
+          "line": 3,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n\n# 2026-12-29\n\n## Title\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "\\## 10:00\n\\\\# 2026-12-28\n# 2026-12-29\n## 10:00x\n\n## 10:00x",
+    "latest": "2026-12-29",
+    "error": "Line 4: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "  \n\\\\# 2026-12-28",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "# 2026-12-29\n\\\\# 2026-12-28\n  \n",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 2,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n# 2026-12-29\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "## 09:00 #1\n  ",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "# 2026-12-28\n## 10:00x",
+    "latest": "2026-12-28",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\\\# 2026-12-28\n# 2026-12-28\n## 09:00 #1\n## #3\n\n## 10:00x",
+    "latest": "2026-12-28",
+    "error": "Line 4: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\## 10:00\n## 09:00 #1\ntext",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "text",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n\n## 09:00 #1\ntext\n"
+    }
+  },
+  {
+    "text": "\\## 10:00\n## 10:00x\n\\## 10:00",
+    "latest": "",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-29\n# 2026-12-28\n# 2026-12-29\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 9:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "# 2026-12-28\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-13-01\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\\\\# 2026-12-28\n## 10:00 #2",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## #3\n## 9:00\n## #3",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 9:00\n# 2026-12-29\ntext\n\n## 10:00 #2\n## #3\n\\## 10:00",
+    "latest": "2026-12-29",
+    "error": "Line 6: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\## 10:00\n\\## 10:00\n# 2026-13-01\n  ",
+    "latest": "",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\\\\# 2026-12-28\n## 09:00 #1\n## Title",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "## Title",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n\n## 09:00 #1\n## Title\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-12-29\n## 9:00\n\\## 10:00\n## 10:00x\n## 10:00 #2\n## 10:00x",
+    "latest": "2026-12-29",
+    "error": "Line 4: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## #3\n\n## 10:00 #2",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## Title\n## 9:00\n# 2026-12-28\n\n## Title\n\n## 9:00",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 5,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 7,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## Title\n\n## 9:00\n\n## Title\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 09:00 #1\n## 09:00 #1\n# 2026-13-01\n  \n## #3\n\\\\# 2026-12-28\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 2: entry #1 appears twice"
+  },
+  {
+    "text": "## 09:00 #1\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "# 2026-12-29\n# 2026-12-29\n  ",
+    "latest": "2026-12-29",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 10:00x\n## Title",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\n  ",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\n## 09:00 #1\n\\\\# 2026-12-28\n\\\\# 2026-12-28\n## #3",
+    "latest": "",
+    "error": "Line 5: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00x\n## 10:00x\n## 10:00x\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "  \n\\## 10:00\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## Title\n\\## 10:00\n## 10:00 #2\n\\\\# 2026-12-28\n## 10:00 #2\n## #3",
+    "latest": "",
+    "error": "Line 5: entry #2 appears twice"
+  },
+  {
+    "text": "# 2026-13-01\n## 10:00 #2\n\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 10:00 #2\n## 10:00x\n\n## 10:00 #2\n## Title\n\\## 10:00\n## Title",
+    "latest": "",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\n\n\\\\# 2026-12-28\ntext",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28\ntext",
+          "line": 3,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\ntext\n"
+    }
+  },
+  {
+    "text": "## 09:00 #1\n# 2026-13-01\ntext\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 9:00\n## Title\n## #3\n## Title",
+    "latest": "",
+    "error": "Line 3: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00 #2",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "## 10:00x\n\\## 10:00",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-28\ntext\n\\\\# 2026-12-28\n  \n## 10:00 #2\n## 9:00",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text\n\\# 2026-12-28",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 5,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 6,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n\\\\# 2026-12-28\n\n## 10:00 #2\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 10:00 #2\ntext\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\\## 10:00\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "## 10:00x\n\\\\# 2026-12-28\n  \n# 2026-12-29\n## 09:00 #1\n\\\\# 2026-12-28",
+    "latest": "2026-12-29",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "text\n\\## 10:00\n\n## Title\n## 10:00 #2\n## 10:00x\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "error": "Line 6: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-12-28\n## 10:00 #2",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "## #3\n\\\\# 2026-12-28\n\\\\# 2026-12-28\n\\\\# 2026-12-28",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "text\n## Title",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text\n## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n## Title\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\n## 10:00 #2\n\\\\# 2026-12-28",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "\\# 2026-12-28",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 09:00 #1\n# 2026-13-01\n# 2026-12-28\n# 2026-12-29\n",
+    "latest": "2026-12-29",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\\## 10:00\n# 2026-13-01\n\\## 10:00\ntext\n## #3",
+    "latest": "",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 9:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\\## 10:00\n# 2026-13-01\n# 2026-13-01\n## 9:00\n## #3\n\\## 10:00",
+    "latest": "",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\\\\# 2026-12-28\n\n\\\\# 2026-12-28\n\\\\# 2026-12-28",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28\n\n\\# 2026-12-28\n\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n\n\\\\# 2026-12-28\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "## Title\n## 10:00x\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\## 10:00\n# 2026-12-28\n## 10:00x\n## 10:00x\n\\\\# 2026-12-28",
+    "latest": "2026-12-28",
+    "error": "Line 3: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-12-28\n# 2026-13-01\n# 2026-13-01\n## 10:00x",
+    "latest": "2026-12-28",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## #3\n\\## 10:00\n\\## 10:00\n\\## 10:00",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1\n\\\\# 2026-12-28\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "## 9:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "  ",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-12-29\n  \n# 2026-12-29\n",
+    "latest": "2026-12-29",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\n  \n# 2026-13-01\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-13-01\n## Title\n\n  \n  \ntext\n## Title",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 10:00 #2\n\\## 10:00\n## 10:00 #2\n\\\\# 2026-12-28",
+    "latest": "",
+    "error": "Line 3: entry #2 appears twice"
+  },
+  {
+    "text": "# 2026-12-28\n# 2026-12-29\n# 2026-12-29\n  \n\\\\# 2026-12-28\n## 09:00 #1",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 5,
+          "day": "2026-12-29"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 6,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n# 2026-12-29\n\n\\\\# 2026-12-28\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "# 2026-12-29\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "text\n## 10:00x\n\\## 10:00\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\## 10:00\n## #3\n  ",
+    "latest": "",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-13-01\n## Title\n# 2026-13-01\n## #3\n## 9:00",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 10:00 #2\n\\## 10:00\n\ntext\n## 09:00 #1\n# 2026-12-28\n  ",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "## 10:00\n\ntext",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 5,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n\\## 10:00\n\ntext\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "## 10:00 #2\n## 09:00 #1",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "## #3\n## 10:00x\n## #3\n## Title\n## Title",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "  \n# 2026-12-28\n## 09:00 #1\n# 2026-12-28\n\\\\# 2026-12-28\n\\\\# 2026-12-28\n## #3",
+    "latest": "2026-12-28",
+    "error": "Line 7: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1\n\\\\# 2026-12-28\n\\\\# 2026-12-28",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "\\# 2026-12-28\n\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n\\\\# 2026-12-28\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "## 10:00x\n",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## #3\n# 2026-13-01\n## 9:00\n# 2026-12-28\n## Title",
+    "latest": "2026-12-28",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00x\n\n## 10:00 #2",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-12-29\n# 2026-12-28\n## 09:00 #1\n## #3\n## 9:00\n## Title",
+    "latest": "2026-12-29",
+    "error": "Line 4: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\n# 2026-12-29\n\n# 2026-12-29\n  ",
+    "latest": "2026-12-29",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-12-28\n\\\\# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "## 10:00 #2\n## Title\n## 10:00 #2\n## 09:00 #1\ntext\n\\## 10:00\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "error": "Line 3: entry #2 appears twice"
+  },
+  {
+    "text": "## 10:00x\n## 09:00 #1\n\\\\# 2026-12-28\n## #3",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\\\# 2026-12-28\n## 9:00\n  ",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "## 10:00x",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 10:00 #2\n## #3\n## 10:00x\ntext\n## #3\ntext\n## Title",
+    "latest": "",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00 #2",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "## #3\n\\\\# 2026-12-28\n## #3\n## 9:00",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 9:00\n\\## 10:00\ntext\n## #3\n## 09:00 #1\n  ",
+    "latest": "",
+    "error": "Line 4: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\n",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 10:00x\n  \n\n## 10:00x\n\n## #3",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## #3\n\n## Title",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 9:00\n\n## #3\n## 10:00 #2\n## 10:00 #2",
+    "latest": "",
+    "error": "Line 3: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-28\n## #3\n## 09:00 #1\n\\\\# 2026-12-28\n## 10:00 #2\n\\\\# 2026-12-28\n",
+    "latest": "2026-12-28",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\n\n## Title\n## 9:00\n## 10:00x",
+    "latest": "",
+    "error": "Line 5: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-13-01\n# 2026-12-28\n## Title\n## #3\n\n## 10:00x",
+    "latest": "2026-12-28",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\\\\# 2026-12-28\n# 2026-13-01\n## Title\n\\\\# 2026-12-28\n# 2026-13-01\n## 10:00 #2\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 10:00x\n# 2026-13-01\n## 10:00x",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1\n\\\\# 2026-12-28\ntext\ntext",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "\\# 2026-12-28\ntext\ntext",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n\\\\# 2026-12-28\ntext\ntext\n"
+    }
+  },
+  {
+    "text": "## 10:00x\n## #3\n## 9:00\n  \n## Title\n\\\\# 2026-12-28",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## Title\n## #3\n## 10:00 #2",
+    "latest": "",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\\\# 2026-12-28\ntext\n# 2026-12-29\n## #3",
+    "latest": "2026-12-29",
+    "error": "Line 4: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\## 10:00\n\n## 09:00 #1\n## 10:00 #2\n  \n## 9:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 3,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 4,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 6,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n\n## 09:00 #1\n\n## 10:00 #2\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "## 09:00 #1\n  \n# 2026-13-01\n## 10:00 #2\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\\## 10:00\n## #3",
+    "latest": "",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1\n## 10:00x\n## 10:00 #2\n## #3\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "  ",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-13-01\n\\## 10:00\n  \ntext\n## Title\n# 2026-13-01\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 10:00x\n# 2026-12-28\n## 10:00x\n## 10:00 #2",
+    "latest": "2026-12-28",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00x\n# 2026-13-01\n# 2026-12-29\n# 2026-12-29\n\\\\# 2026-12-28",
+    "latest": "2026-12-29",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1\n## #3\n## 09:00 #1\n  \n# 2026-13-01\n## #3",
+    "latest": "",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00x\n## Title",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-12-29\n## 9:00\n  ",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n# 2026-12-29\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "## #3\n# 2026-13-01\n## #3\n\n  ",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "text",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n"
+    }
+  },
+  {
+    "text": "# 2026-12-29\n\\## 10:00\n\n## #3\n\\## 10:00",
+    "latest": "2026-12-29",
+    "error": "Line 4: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\\\# 2026-12-28",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "# 2026-12-28\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\\\\# 2026-12-28\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\\## 10:00\n## Title",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00\n## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n## Title\n"
+    }
+  },
+  {
+    "text": "# 2026-13-01",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## #3\n## Title\n## 10:00x\n\\\\# 2026-12-28",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-13-01\n\\\\# 2026-12-28\n\\\\# 2026-12-28\n\\\\# 2026-12-28\n## 10:00 #2\n## #3\n## 9:00",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "  \n# 2026-13-01\n## 10:00x\n## 09:00 #1\n\\\\# 2026-12-28\ntext",
+    "latest": "",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## Title\n## 10:00x\n\\\\# 2026-12-28",
+    "latest": "",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00x\n# 2026-13-01\n  \n## #3\n# 2026-12-28\n## 09:00 #1",
+    "latest": "2026-12-28",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\\\# 2026-12-28\n\\\\# 2026-12-28\n\\## 10:00\n\\## 10:00\n## 9:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28\n\\# 2026-12-28\n## 10:00\n## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 5,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n\\\\# 2026-12-28\n\\## 10:00\n\\## 10:00\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "\\## 10:00\n## #3\n## 10:00 #2",
+    "latest": "",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 9:00\n\\## 10:00\n## 10:00x\n# 2026-12-28\n\\## 10:00\n\\## 10:00\n# 2026-13-01",
+    "latest": "2026-12-28",
+    "error": "Line 3: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-28\n## 10:00x\ntext",
+    "latest": "2026-12-28",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\n## 10:00x\n## 10:00 #2",
+    "latest": "",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-13-01",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\\## 10:00\n## Title\n\\\\# 2026-12-28\n\\\\# 2026-12-28",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00\n## Title\n\\# 2026-12-28\n\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n## Title\n\\\\# 2026-12-28\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "# 2026-13-01\n## 10:00x\n## #3\n## #3\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "text\n  \n## Title\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text\n  \n## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n  \n## Title\n"
+    }
+  },
+  {
+    "text": "\n## 10:00x\n\n## 10:00x\n## 09:00 #1\n# 2026-13-01\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00 #2\ntext",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "text",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\ntext\n"
+    }
+  },
+  {
+    "text": "\\## 10:00\n## Title\n# 2026-12-28\n  ",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00\n## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n## Title\n"
+    }
+  },
+  {
+    "text": "\n## 10:00 #2\n## 9:00\n\\\\# 2026-12-28",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 3,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n\n## 9:00\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "\\\\# 2026-12-28\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "## 09:00 #1\n## 9:00\n## #3\ntext\n\n# 2026-12-28\n## 10:00x",
+    "latest": "2026-12-28",
+    "error": "Line 3: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\n## 10:00 #2\n## 9:00\n# 2026-12-29\n\\\\# 2026-12-28",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 3,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 5,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n\n## 9:00\n\n# 2026-12-29\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "text\n\n",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n"
+    }
+  },
+  {
+    "text": "## 9:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "## 10:00x\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-29\n\\\\# 2026-12-28",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 2,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n# 2026-12-29\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "# 2026-12-28\n# 2026-13-01\n## 10:00 #2\n## #3",
+    "latest": "2026-12-28",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## #3\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00x\n# 2026-13-01\n## 10:00 #2\n# 2026-12-29\n\n## 10:00x",
+    "latest": "2026-12-29",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\## 10:00\n## 10:00x\n\n\\\\# 2026-12-28\n# 2026-13-01\n\\\\# 2026-12-28",
+    "latest": "",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "text\n## 10:00 #2\n## 09:00 #1\ntext\ntext\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 6: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "# 2026-12-28\n## 10:00 #2",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "\\## 10:00\n## 10:00 #2",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "\n## 09:00 #1\n## Title\n## 9:00\n  \n## 09:00 #1\n## Title",
+    "latest": "",
+    "error": "Line 6: entry #1 appears twice"
+  },
+  {
+    "text": "text\n## #3\n\n## 10:00 #2\n## 09:00 #1\n\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00 #2",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "## Title",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## Title\n"
+    }
+  },
+  {
+    "text": "# 2026-12-28\n## 9:00",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "\\\\# 2026-12-28",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "## 10:00 #2\n  \n## 9:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 3,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "\n  ",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-13-01",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\\## 10:00\n## 09:00 #1\n## 10:00x\n\n# 2026-12-28\n## #3",
+    "latest": "2026-12-28",
+    "error": "Line 3: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## #3",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00x\n## 9:00\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1\ntext\n\\## 10:00\ntext",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "text\n## 10:00\ntext",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\ntext\n\\## 10:00\ntext\n"
+    }
+  },
+  {
+    "text": "## #3\n## 10:00 #2\n## 10:00x\ntext",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\n# 2026-12-28\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## Title",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## Title\n"
+    }
+  },
+  {
+    "text": "  \n# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-13-01\n# 2026-12-28\n## 9:00\n## Title\n## #3",
+    "latest": "2026-12-28",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 09:00 #1\n\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 3: entry #1 appears twice"
+  },
+  {
+    "text": "\\\\# 2026-12-28\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "# 2026-13-01\n  \n## #3\n\\## 10:00\n# 2026-12-29\n## 09:00 #1",
+    "latest": "2026-12-29",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "text\ntext\n## 10:00x\n## 10:00x\n# 2026-12-29\n## 09:00 #1",
+    "latest": "2026-12-29",
+    "error": "Line 3: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## Title\n# 2026-12-29\n## 10:00x",
+    "latest": "2026-12-29",
+    "error": "Line 3: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\\\# 2026-12-28",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "\\\\# 2026-12-28\n",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-12-29\n  ",
+    "latest": "2026-12-29",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "text\n\\## 10:00\ntext\n# 2026-13-01\n## 10:00x",
+    "latest": "",
+    "error": "Line 4: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "# 2026-12-29\ntext\n## 9:00\n## 9:00",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 2,
+          "day": "2026-12-29"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 3,
+          "day": "2026-12-29"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 4,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n# 2026-12-29\n\ntext\n\n## 9:00\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "## Title\n  ",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## Title\n"
+    }
+  },
+  {
+    "text": "\\## 10:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "## 09:00 #1\n# 2026-13-01\n  ",
+    "latest": "",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 09:00 #1\ntext\n\\\\# 2026-12-28\n\n## Title\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "text\n\\# 2026-12-28\n\n## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\ntext\n\\\\# 2026-12-28\n\n## Title\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 9:00\n## Title\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 09:00 #1\n## 9:00\n## 10:00 #2\n\n## #3\n# 2026-12-28\n## 10:00 #2",
+    "latest": "2026-12-28",
+    "error": "Line 5: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "text\n# 2026-12-28\ntext",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 3,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n\ntext\n"
+    }
+  },
+  {
+    "text": "## 9:00\n\\\\# 2026-12-28",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## Title\n  \n# 2026-13-01\n# 2026-12-28\n\\## 10:00",
+    "latest": "2026-12-28",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\n\n# 2026-12-28\n## Title\n# 2026-13-01\n  ",
+    "latest": "2026-12-28",
+    "error": "Line 5: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 09:00 #1\ntext\n  ",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "text",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\ntext\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\n## Title\n## 10:00x\n\n\\## 10:00",
+    "latest": "",
+    "error": "Line 3: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-29\ntext\n# 2026-12-29\n## #3\n## Title\n## #3",
+    "latest": "2026-12-29",
+    "error": "Line 4: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "  ",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 9:00\n## 09:00 #1\n\\## 10:00\n## 10:00x",
+    "latest": "",
+    "error": "Line 4: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## #3\n\n\\## 10:00\n# 2026-13-01\n## 10:00 #2\n\\\\# 2026-12-28\n\\\\# 2026-12-28",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00 #2",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "# 2026-13-01\n## 10:00x",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "  \n## #3\ntext\ntext\n## 10:00 #2",
+    "latest": "",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-13-01\n## 10:00x\n## 10:00x\n\\## 10:00",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "# 2026-12-28\n  \n\n## 9:00",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 4,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "\n## #3\n  \n## 10:00 #2\n## #3",
+    "latest": "",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-28\n## 10:00 #2\n## 10:00 #2",
+    "latest": "2026-12-28",
+    "error": "Line 3: entry #2 appears twice"
+  },
+  {
+    "text": "\n# 2026-12-28\n## #3",
+    "latest": "2026-12-28",
+    "error": "Line 3: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 9:00\n# 2026-13-01\n## Title\n  \n## Title\n# 2026-12-29\n## 09:00 #1",
+    "latest": "2026-12-29",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\n# 2026-12-29\ntext",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 3,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n# 2026-12-29\n\ntext\n"
+    }
+  },
+  {
+    "text": "## Title",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## Title\n"
+    }
+  },
+  {
+    "text": "  ",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 09:00 #1\n## #3\n\\## 10:00\n## #3",
+    "latest": "",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 9:00\n\\\\# 2026-12-28\n\\\\# 2026-12-28",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28\n\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n\\\\# 2026-12-28\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "# 2026-12-29\n## 09:00 #1\n  \n# 2026-12-29\n## 09:00 #1\ntext",
+    "latest": "2026-12-29",
+    "error": "Line 5: entry #1 appears twice"
+  },
+  {
+    "text": "text\n\n\\## 10:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text\n\n## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-12-28\n\n# 2026-12-29\n# 2026-13-01\n## 10:00x\n## 09:00 #1\n# 2026-12-28",
+    "latest": "2026-12-29",
+    "error": "Line 4: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 9:00\n## Title",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n## Title\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "text\n# 2026-12-28\n# 2026-13-01",
+    "latest": "2026-12-28",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "  \n# 2026-12-29\n\\\\# 2026-12-28\n# 2026-13-01",
+    "latest": "2026-12-29",
+    "error": "Line 4: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## #3\n## 10:00 #2\n\n# 2026-12-29\ntext\ntext",
+    "latest": "2026-12-29",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1\n## 10:00 #2\n## Title\n## Title\n## 10:00 #2\n## 9:00\n## 10:00x",
+    "latest": "",
+    "error": "Line 5: entry #2 appears twice"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "text\n\\\\# 2026-12-28",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text\n\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "\n## Title\n\n## 10:00x\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 4: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00x\n## #3\n## 10:00 #2\ntext\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\\\# 2026-12-28\n## #3\n  \n## 09:00 #1\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\n\\## 10:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "\\\\# 2026-12-28\n\n## 10:00 #2\n## Title\n\\\\# 2026-12-28\ntext\n## 10:00x",
+    "latest": "",
+    "error": "Line 7: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00x\n## 10:00 #2\n  \n## Title\n# 2026-13-01\n  ",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-29\n## #3\n## 9:00\n# 2026-12-28\n## 10:00x",
+    "latest": "2026-12-29",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-13-01\n## 10:00 #2\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## #3\n# 2026-12-29\ntext\n\\## 10:00\n  \ntext\ntext",
+    "latest": "2026-12-29",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 09:00 #1\n## Title\ntext\n## 9:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "## Title\ntext",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 4,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n## Title\ntext\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "text\n\n# 2026-12-28\n  ",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n"
+    }
+  },
+  {
+    "text": "# 2026-13-01\n## 10:00 #2\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 09:00 #1",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "## 10:00x\n## #3\n## 10:00 #2\n## 09:00 #1\n\\## 10:00\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## #3",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "text\ntext",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text\ntext",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\ntext\n"
+    }
+  },
+  {
+    "text": "## 9:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "# 2026-12-28\n## #3",
+    "latest": "2026-12-28",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 9:00\n## #3\n## #3\n# 2026-12-28\n## Title",
+    "latest": "2026-12-28",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-28\n## 10:00 #2\n## 09:00 #1\n\\## 10:00\n## 10:00x",
+    "latest": "2026-12-28",
+    "error": "Line 5: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1\n# 2026-12-29\n## 10:00x\n## Title\n# 2026-12-28\n## 10:00x\ntext",
+    "latest": "2026-12-29",
+    "error": "Line 3: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-13-01\n\\## 10:00\ntext\n# 2026-12-29\n## 09:00 #1\n## Title\n  ",
+    "latest": "2026-12-29",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\\## 10:00\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "text\n\\## 10:00\n## Title\n\ntext",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text\n## 10:00\n## Title\n\ntext",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n\\## 10:00\n## Title\n\ntext\n"
+    }
+  },
+  {
+    "text": "\\\\# 2026-12-28\n\n# 2026-13-01\n## 09:00 #1\n# 2026-12-29\n## Title",
+    "latest": "2026-12-29",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## Title\n# 2026-12-29\n\n# 2026-12-28",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## Title\n"
+    }
+  },
+  {
+    "text": "## 09:00 #1\n\n\\## 10:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "## #3\n  \n\\\\# 2026-12-28",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00x\n  \n## 09:00 #1\n## 10:00 #2\n## 09:00 #1\n\\## 10:00",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\\\# 2026-12-28\n## 10:00 #2\n## 10:00x\n# 2026-12-28\n\ntext\n## Title",
+    "latest": "2026-12-28",
+    "error": "Line 3: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-29\n\\## 10:00\n## #3\n# 2026-13-01",
+    "latest": "2026-12-29",
+    "error": "Line 3: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\\## 10:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\\## 10:00\n## 10:00 #2\n\\## 10:00\ntext\ntext\n\\\\# 2026-12-28\n\\\\# 2026-12-28",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "## 10:00\ntext\ntext\n\\# 2026-12-28\n\\# 2026-12-28",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n\n## 10:00 #2\n\\## 10:00\ntext\ntext\n\\\\# 2026-12-28\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "## 9:00\n\\\\# 2026-12-28\n# 2026-12-28\n\\## 10:00\n## 10:00x\n# 2026-12-28\n## Title",
+    "latest": "2026-12-28",
+    "error": "Line 5: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## Title",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## Title\n"
+    }
+  },
+  {
+    "text": "## 09:00 #1\n  ",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "  \ntext\n## 9:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 3,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "## 9:00\n# 2026-13-01\n## Title\n\\\\# 2026-12-28",
+    "latest": "",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "text\n## 10:00x",
+    "latest": "",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\\\\# 2026-12-28",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "text\n# 2026-13-01\n# 2026-12-28\n\\\\# 2026-12-28\n## 10:00 #2",
+    "latest": "2026-12-28",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\n",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-12-28\n# 2026-12-28\n\n## 09:00 #1\n## #3\n\\## 10:00\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "error": "Line 5: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "  \n## 10:00 #2\n",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "## 09:00 #1\n## Title\n## 10:00 #2",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 3,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n## Title\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## #3\n## Title\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\\\# 2026-12-28\n\n## 9:00\n## #3",
+    "latest": "",
+    "error": "Line 4: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## #3\n## 09:00 #1\n\\## 10:00\n## 09:00 #1\n\\## 10:00",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-28\n\n\\\\# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 3,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 10:00x\n  ",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "text\n## 9:00\n## 09:00 #1\n## 9:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 3,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 4,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n\n## 9:00\n\n## 09:00 #1\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "  \n\\## 10:00\n# 2026-13-01\n# 2026-12-29\n  ",
+    "latest": "2026-12-29",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\\\\# 2026-12-28",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "# 2026-12-28\n  \n  \ntext",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 4,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n"
+    }
+  },
+  {
+    "text": "## 10:00 #2\ntext\n## #3\n\\\\# 2026-12-28\n## 10:00x\n\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "error": "Line 3: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "  \n\\## 10:00\n\\## 10:00\n# 2026-12-29\ntext\n# 2026-12-29\n## 09:00 #1",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00\n## 10:00",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 5,
+          "day": "2026-12-29"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 7,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n\\## 10:00\n\n# 2026-12-29\n\ntext\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "\\## 10:00\n## 09:00 #1\n## 10:00x\n## 9:00\n## 09:00 #1\ntext",
+    "latest": "",
+    "error": "Line 3: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-13-01\n## 9:00\ntext",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "text\n## Title\n# 2026-13-01\n## 10:00 #2\n\\\\# 2026-12-28\ntext\n## 9:00",
+    "latest": "",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 10:00x",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-29\n\n## 10:00x\n## 09:00 #1\n## 10:00 #2\ntext",
+    "latest": "2026-12-29",
+    "error": "Line 3: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\\\# 2026-12-28\n## 09:00 #1\n## 10:00 #2\n# 2026-12-29\n  \n\\\\# 2026-12-28\n## 9:00",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 3,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 6,
+          "day": "2026-12-29"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 7,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n\n## 09:00 #1\n\n## 10:00 #2\n\n# 2026-12-29\n\n\\\\# 2026-12-28\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "## 09:00 #1\n## #3\n# 2026-12-29\n## 09:00 #1\n## 9:00",
+    "latest": "2026-12-29",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-13-01\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "text\n## 10:00 #2\n\\\\# 2026-12-28",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "\\# 2026-12-28",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n\n## 10:00 #2\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "# 2026-12-29\n## #3\n  \n## 10:00x\n## 09:00 #1",
+    "latest": "2026-12-29",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## #3\n",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\n## Title\n## Title\n## #3\n## 10:00x\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 4: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## #3\n# 2026-12-29\n\\\\# 2026-12-28\n# 2026-12-28\n## Title\n# 2026-13-01",
+    "latest": "2026-12-29",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1\n# 2026-12-29\n# 2026-12-29\n  ",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "## 9:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "  \n\\\\# 2026-12-28\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 10:00 #2",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "# 2026-12-28\n## #3\n## Title",
+    "latest": "2026-12-28",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\## 10:00\n\n  ",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\ntext\n\\## 10:00\n\n# 2026-12-28\ntext",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text\n## 10:00",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 6,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n\\## 10:00\n\ntext\n"
+    }
+  },
+  {
+    "text": "## 10:00 #2\n# 2026-12-29\n  ",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "## Title\n# 2026-13-01\ntext",
+    "latest": "",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 9:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "## 10:00 #2\n## 09:00 #1\n## 09:00 #1\n## 10:00x\n\\\\# 2026-12-28\n\\## 10:00\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 3: entry #1 appears twice"
+  },
+  {
+    "text": "## 9:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 9:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "## 10:00 #2\n# 2026-13-01\n# 2026-12-28\n## Title\n## 09:00 #1\n# 2026-13-01",
+    "latest": "2026-12-28",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 9:00\n\\## 10:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "\\## 10:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "  ",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-12-28\n## #3",
+    "latest": "2026-12-28",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## Title\n",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## Title\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-12-29\ntext\n# 2026-13-01\n# 2026-13-01\n  ",
+    "latest": "2026-12-29",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## #3",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00 #2\n# 2026-12-29\n## 10:00x\n## #3\n# 2026-12-29\n## 09:00 #1\n## 09:00 #1",
+    "latest": "2026-12-29",
+    "error": "Line 3: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00x\n\\\\# 2026-12-28",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 9:00\n## #3\n## #3\n## 10:00x\n# 2026-13-01\n  \n",
+    "latest": "",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-28\n\\## 10:00\n## 10:00 #2\n## 10:00 #2\n# 2026-13-01\ntext",
+    "latest": "2026-12-28",
+    "error": "Line 4: entry #2 appears twice"
+  },
+  {
+    "text": "text\n## 10:00x\n\n## 10:00 #2\n\\## 10:00\n# 2026-12-28\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-13-01",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\n# 2026-13-01\n## #3\n## 10:00 #2\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "text",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 09:00 #1\n\\\\# 2026-12-28\n# 2026-12-28\n## 10:00 #2\n## 10:00 #2\n## Title\n## 10:00 #2",
+    "latest": "2026-12-28",
+    "error": "Line 5: entry #2 appears twice"
+  },
+  {
+    "text": "text\n# 2026-12-29\n\\\\# 2026-12-28\n# 2026-13-01\n## #3\n## #3\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "error": "Line 4: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## #3\n## 10:00 #2",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## Title\n## 10:00 #2",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## Title\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "text\n  \n\n## 09:00 #1\n# 2026-13-01\n  ",
+    "latest": "",
+    "error": "Line 5: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 10:00x\n  \n## 9:00\n\\## 10:00\n## 9:00",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-28\n## #3\n\\## 10:00\n\\\\# 2026-12-28",
+    "latest": "2026-12-28",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00 #2\n## 10:00x\n\\## 10:00\n## Title\n## 10:00 #2\n\\\\# 2026-12-28",
+    "latest": "",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\\\\# 2026-12-28\n\ntext\n# 2026-12-28\n## #3\n## #3",
+    "latest": "2026-12-28",
+    "error": "Line 5: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-29\n## Title\n## #3\n## 10:00 #2\n## 09:00 #1\n## Title\n## #3",
+    "latest": "2026-12-29",
+    "error": "Line 3: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "text\n\\## 10:00\n## 10:00x",
+    "latest": "",
+    "error": "Line 3: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## #3\n# 2026-12-28\n  \n\\## 10:00",
+    "latest": "2026-12-28",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-28\n\\\\# 2026-12-28\n\\\\# 2026-12-28\n## #3\n## 09:00 #1\n## 10:00 #2",
+    "latest": "2026-12-28",
+    "error": "Line 4: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\\\# 2026-12-28\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "  ",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## #3\n## 09:00 #1\ntext\n## #3\n\\## 10:00",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "  \n## Title\n  \n  \n## 09:00 #1",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 5,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## Title\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "# 2026-12-28\ntext\n\n\\\\# 2026-12-28\n## #3",
+    "latest": "2026-12-28",
+    "error": "Line 5: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## Title\n\\## 10:00\n## 10:00 #2\n## Title\n## 10:00 #2\n  \n  ",
+    "latest": "",
+    "error": "Line 5: entry #2 appears twice"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 10:00 #2\n## #3\n  \n# 2026-12-28",
+    "latest": "2026-12-28",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## Title\n## 10:00 #2\n  \n# 2026-13-01\n## Title\ntext\ntext",
+    "latest": "",
+    "error": "Line 4: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 10:00 #2",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-13-01\n\\\\# 2026-12-28\n## 10:00x\n## 09:00 #1\n## 9:00\n\\## 10:00\n## Title",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\\\\# 2026-12-28\n## Title\n# 2026-12-28\n## 10:00 #2\n## 10:00x\n# 2026-13-01\n\\## 10:00",
+    "latest": "2026-12-28",
+    "error": "Line 5: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "text\n## 09:00 #1\n\n\\\\# 2026-12-28",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "\\# 2026-12-28",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n\n## 09:00 #1\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "## 9:00\n\\## 10:00\n## #3\n## 09:00 #1\n## 9:00",
+    "latest": "",
+    "error": "Line 3: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "text\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n"
+    }
+  },
+  {
+    "text": "## 09:00 #1",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "## 9:00\n## 10:00 #2\ntext\n\\\\# 2026-12-28\n# 2026-12-28\ntext\ntext",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "text\n\\# 2026-12-28",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text\ntext",
+          "line": 6,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n\n## 10:00 #2\ntext\n\\\\# 2026-12-28\n\ntext\ntext\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 9:00\n# 2026-12-29\n\n\\## 10:00\n\\\\# 2026-12-28\n## 9:00",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00\n\\# 2026-12-28",
+          "line": 4,
+          "day": "2026-12-29"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 6,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n\n# 2026-12-29\n\n\\## 10:00\n\\\\# 2026-12-28\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "## #3\n\\## 10:00\n## 10:00x\n\\## 10:00",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\\## 10:00\ntext\n## 09:00 #1\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 4: entry #1 appears twice"
+  },
+  {
+    "text": "# 2026-13-01\n## 9:00\n# 2026-12-28\n## 10:00 #2\n## Title",
+    "latest": "2026-12-28",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## #3\n\n# 2026-12-29\n## 10:00 #2\n\\\\# 2026-12-28\n  \n## 9:00",
+    "latest": "2026-12-29",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "  ",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "  \n## 9:00\n## Title\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n## Title\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-12-28\n# 2026-12-29\ntext\n## 9:00",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 3,
+          "day": "2026-12-29"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 4,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n# 2026-12-29\n\ntext\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "\\## 10:00\n\\\\# 2026-12-28\n## 09:00 #1\n# 2026-12-28\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00\n\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 3,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n\\\\# 2026-12-28\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "# 2026-13-01",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## #3\n## 10:00 #2\n# 2026-13-01\n## 10:00 #2\n## #3",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\## 10:00\n# 2026-12-29\n# 2026-13-01\n\n\\\\# 2026-12-28",
+    "latest": "2026-12-29",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## Title\n## 10:00 #2\n## Title\n## 10:00x",
+    "latest": "",
+    "error": "Line 4: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## #3",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00 #2\n## 10:00x\n## 10:00 #2\n\\\\# 2026-12-28\n## 9:00\n## 10:00 #2",
+    "latest": "",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## #3\n\\## 10:00",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "  \n# 2026-12-29\n\n## #3\n## 10:00 #2\n## 10:00x\n",
+    "latest": "2026-12-29",
+    "error": "Line 4: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\## 10:00\n# 2026-12-29\n# 2026-12-28",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "## 9:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "## Title\n## 10:00 #2\n\ntext\ntext\n## 9:00\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "text\ntext",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 6,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## Title\n\n## 10:00 #2\ntext\ntext\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "## Title\n## 10:00x\n## #3\n# 2026-12-29\n# 2026-13-01",
+    "latest": "2026-12-29",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-13-01\n\\## 10:00\n\\\\# 2026-12-28\n## 9:00\n## #3\n## #3",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\\## 10:00\n",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "\\\\# 2026-12-28\n## 09:00 #1",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## Title\n## 09:00 #1\ntext\n## 10:00 #2\n\\\\# 2026-12-28\n## 10:00x",
+    "latest": "",
+    "error": "Line 6: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00x\n\\\\# 2026-12-28\n\\## 10:00",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 09:00 #1",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "\\## 10:00\n# 2026-12-29\n# 2026-13-01",
+    "latest": "2026-12-29",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## #3",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## Title\n# 2026-12-28\n# 2026-13-01",
+    "latest": "2026-12-28",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "  \n## 10:00 #2\n\n# 2026-12-28\n## Title",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 5,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n\n## Title\n"
+    }
+  },
+  {
+    "text": "# 2026-12-28\n## #3\ntext\n## #3\n## 09:00 #1",
+    "latest": "2026-12-28",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "text\n## 9:00\n\n# 2026-12-28\n## 09:00 #1\n\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 5,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n\n## 9:00\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "\\\\# 2026-12-28\n# 2026-13-01\n## 09:00 #1\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 9:00\n# 2026-13-01\ntext\n## 10:00 #2\n## 10:00 #2\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\\\\# 2026-12-28\n## Title\n  \n# 2026-12-29\n## 10:00 #2\n",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28\n## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 5,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n## Title\n\n# 2026-12-29\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "## 10:00 #2\n# 2026-13-01\n## 10:00x",
+    "latest": "",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "  \n## #3\n  \n\\## 10:00\n  \n  ",
+    "latest": "",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "text\n\n  \n\\\\# 2026-12-28\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 5: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 10:00 #2\n## Title\n\n## 10:00x",
+    "latest": "",
+    "error": "Line 4: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1\n# 2026-13-01\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## Title\n# 2026-12-28\n\\\\# 2026-12-28\n## 10:00x\n## 10:00x\n## 9:00\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "error": "Line 4: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 9:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 10:00x\ntext\n\\## 10:00\n  \n\\\\# 2026-12-28\n## Title",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-13-01\n  \n\n# 2026-12-29\n## Title\n# 2026-13-01\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\\## 10:00\n\n\\\\# 2026-12-28",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00\n\n\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "  ",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\n## 09:00 #1",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "text\n## 9:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "# 2026-12-28\ntext\n## #3\n## 10:00 #2\n## Title",
+    "latest": "2026-12-28",
+    "error": "Line 3: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-29\n## 10:00 #2\n  \n## 10:00x\n## 09:00 #1\n  \n",
+    "latest": "2026-12-29",
+    "error": "Line 4: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-28\n## 09:00 #1",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "# 2026-12-29\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "  \n## 10:00x\n# 2026-12-28\n  ",
+    "latest": "2026-12-28",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00x\ntext\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "  \n## Title\n## 09:00 #1\n## 10:00x",
+    "latest": "",
+    "error": "Line 4: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-12-29\n\\\\# 2026-12-28\n# 2026-12-29\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 2,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n# 2026-12-29\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-12-28\n## #3\n# 2026-13-01\n## Title\n# 2026-12-28\n# 2026-12-29\n## 10:00 #2",
+    "latest": "2026-12-29",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-29",
+    "latest": "2026-12-29",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\\## 10:00\n\n## 10:00 #2\ntext\n\\## 10:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "text\n## 10:00",
+          "line": 3,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n\n## 10:00 #2\ntext\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "## 9:00\n# 2026-13-01\n## 9:00",
+    "latest": "",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 9:00\n## #3\n  \n\n# 2026-13-01\n## #3\n",
+    "latest": "",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-13-01\n\n## #3\n  \n# 2026-12-28",
+    "latest": "2026-12-28",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "text\ntext\n## 10:00 #2\n# 2026-12-29\ntext\n",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text\ntext",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 3,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 5,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\ntext\n\n## 10:00 #2\n\n# 2026-12-29\n\ntext\n"
+    }
+  },
+  {
+    "text": "\\\\# 2026-12-28\n  \n## 9:00\n## 10:00x",
+    "latest": "",
+    "error": "Line 4: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## #3",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-13-01",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## Title\n# 2026-12-28\n  \n\\\\# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 4,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## Title\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "## 9:00\n## 10:00x\n\\## 10:00",
+    "latest": "",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00x\n## Title\n## 09:00 #1\n## 10:00 #2\n\\\\# 2026-12-28\n  ",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 9:00\n\\\\# 2026-12-28\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "## 10:00x",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-12-29",
+    "latest": "2026-12-29",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "  \n## 10:00x\n# 2026-13-01\n  \n## Title\n## 10:00 #2",
+    "latest": "",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\## 10:00\n## 10:00 #2\n# 2026-12-29\n\n\\\\# 2026-12-28\ntext\n  ",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28\ntext",
+          "line": 5,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n\n## 10:00 #2\n\n# 2026-12-29\n\n\\\\# 2026-12-28\ntext\n"
+    }
+  },
+  {
+    "text": "# 2026-12-28\n# 2026-13-01",
+    "latest": "2026-12-28",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\\## 10:00\n## 10:00x\n## 10:00x\n## 09:00 #1\n# 2026-13-01\n## 10:00 #2",
+    "latest": "",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "  ",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "  \n## 09:00 #1\n## #3\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 3: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 9:00\n\\\\# 2026-12-28",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "\\\\# 2026-12-28\n# 2026-12-29\n## 10:00 #2",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 3,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n\n# 2026-12-29\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "# 2026-12-29\n## Title\n# 2026-12-28\n# 2026-13-01\n  \n## 10:00x\n## #3",
+    "latest": "2026-12-29",
+    "error": "Line 4: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\\## 10:00\n## Title",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00\n## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n## Title\n"
+    }
+  },
+  {
+    "text": "# 2026-12-28\n\n## #3\n## 09:00 #1\n  ",
+    "latest": "2026-12-28",
+    "error": "Line 3: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-29\n# 2026-12-28\n\\\\# 2026-12-28",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 3,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "\n\\## 10:00\n  \n# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "text\ntext\n\\\\# 2026-12-28\n\n  \n# 2026-13-01",
+    "latest": "",
+    "error": "Line 6: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 09:00 #1\ntext\n\\## 10:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "text\n## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\ntext\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "  \n\\## 10:00\ntext\n# 2026-13-01\n## 9:00",
+    "latest": "",
+    "error": "Line 4: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "text\n## 10:00x\n## 10:00x",
+    "latest": "",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## Title\ntext\n  \n## 10:00 #2\n## 10:00 #2",
+    "latest": "",
+    "error": "Line 5: entry #2 appears twice"
+  },
+  {
+    "text": "# 2026-12-28\n# 2026-13-01\n  \n",
+    "latest": "2026-12-28",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\\## 10:00\n\n## #3",
+    "latest": "",
+    "error": "Line 3: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 9:00\n\\## 10:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "# 2026-12-29\n## 9:00\n\n## Title\n# 2026-13-01\ntext",
+    "latest": "2026-12-29",
+    "error": "Line 5: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 09:00 #1\n## 09:00 #1\n## Title\n## 10:00x\n## 10:00x",
+    "latest": "",
+    "error": "Line 2: entry #1 appears twice"
+  },
+  {
+    "text": "\\## 10:00\n## 10:00x\n# 2026-13-01\ntext\n## 9:00\n\\## 10:00\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\\\# 2026-12-28\n## 10:00x\n## 10:00 #2",
+    "latest": "",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-28\n## 10:00 #2\n# 2026-12-29\n\\## 10:00\n## 10:00x\n## 9:00",
+    "latest": "2026-12-29",
+    "error": "Line 5: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 2: entry #1 appears twice"
+  },
+  {
+    "text": "## 10:00x\n## #3\n  \n\\\\# 2026-12-28\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## Title\n\\## 10:00\n## Title\n  \n## 10:00x\n",
+    "latest": "",
+    "error": "Line 5: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00x\n## Title",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1\n## 10:00x\n## #3\n## #3\n## 9:00\n## Title\n\\## 10:00",
+    "latest": "",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 9:00\n  ",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "## #3\n## 10:00 #2\n# 2026-12-28\n\n## 09:00 #1\n  ",
+    "latest": "2026-12-28",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## #3\n# 2026-12-28\n## 9:00\n\\## 10:00\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-29\n\\\\# 2026-12-28",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 2,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n# 2026-12-29\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "\\\\# 2026-12-28\n## 10:00 #2\n\\## 10:00\n# 2026-12-28\n  ",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "## 10:00",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n\n## 10:00 #2\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "\n\\## 10:00\n## 10:00 #2\ntext\n",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "text",
+          "line": 3,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n\n## 10:00 #2\ntext\n"
+    }
+  },
+  {
+    "text": "## 10:00 #2\n## Title\n# 2026-13-01\n## 10:00x\n## #3\n## Title\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "# 2026-13-01\n# 2026-12-28\n\n\\## 10:00\n# 2026-13-01\n## Title\n# 2026-13-01",
+    "latest": "2026-12-28",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "text\n## 09:00 #1",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "\\## 10:00\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "  ",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-13-01\n\\## 10:00\n\\\\# 2026-12-28\n\\\\# 2026-12-28\n## 10:00x\n",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "# 2026-13-01\n# 2026-12-29\n# 2026-12-28\n# 2026-12-28\n\\## 10:00\n## 10:00 #2",
+    "latest": "2026-12-29",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\n# 2026-13-01\n# 2026-12-28\n\\## 10:00\n## 9:00",
+    "latest": "2026-12-28",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "  ",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 10:00x\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "  ",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "  \n## 9:00\n# 2026-12-29\n# 2026-12-28\n## 09:00 #1",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 5,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "## Title\n\\## 10:00\n\\## 10:00\n## Title\n",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title\n## 10:00\n## 10:00\n## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## Title\n\\## 10:00\n\\## 10:00\n## Title\n"
+    }
+  },
+  {
+    "text": "## #3",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## #3\n# 2026-12-28\n## 9:00\n\\\\# 2026-12-28\n# 2026-12-28\n  \n## 09:00 #1",
+    "latest": "2026-12-28",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00x\n# 2026-12-29\n## 09:00 #1\n",
+    "latest": "2026-12-29",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "  \n  ",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 9:00\n## 9:00\ntext\n## #3\n## 9:00",
+    "latest": "",
+    "error": "Line 4: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## Title\n## 10:00x\n## 10:00x\n\\## 10:00\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1\n\n## 09:00 #1\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "error": "Line 3: entry #1 appears twice"
+  },
+  {
+    "text": "text\n## 09:00 #1\ntext\n## 10:00x\n## Title\n  \n\\## 10:00",
+    "latest": "",
+    "error": "Line 4: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 9:00\n## 10:00 #2\n# 2026-12-28\n\\\\# 2026-12-28\n  \n\\## 10:00",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28\n  \n## 10:00",
+          "line": 4,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n\n## 10:00 #2\n\n\\\\# 2026-12-28\n  \n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## #3\n\\## 10:00\n## 09:00 #1\n# 2026-12-29\n",
+    "latest": "2026-12-29",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "  \n# 2026-12-28\n# 2026-12-29\n  \n  \n## 09:00 #1\ntext",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "text",
+          "line": 6,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n# 2026-12-29\n\n## 09:00 #1\ntext\n"
+    }
+  },
+  {
+    "text": "\\\\# 2026-12-28\n\\\\# 2026-12-28\n# 2026-12-29\n## 10:00 #2\n  \n# 2026-12-28\n\\\\# 2026-12-28",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28\n\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 4,
+          "day": "2026-12-29"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 7,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n\\\\# 2026-12-28\n\n\\\\# 2026-12-28\n\n# 2026-12-29\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "# 2026-12-29\n\\\\# 2026-12-28\n\n  \n## #3",
+    "latest": "2026-12-29",
+    "error": "Line 5: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 9:00\n## 09:00 #1\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 3: entry #1 appears twice"
+  },
+  {
+    "text": "  \n",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-13-01\n",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 09:00 #1\n## #3\n## 09:00 #1\n## 9:00\n## 9:00\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## Title\n\n# 2026-12-29\n# 2026-13-01\n## 9:00\n\\\\# 2026-12-28",
+    "latest": "2026-12-29",
+    "error": "Line 4: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## Title",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## Title\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 10:00 #2",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "## 10:00x\n## 9:00",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00x",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## Title",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## Title\n"
+    }
+  },
+  {
+    "text": "## 09:00 #1\n## Title\n## 10:00 #2\n## 10:00x\n## 9:00\n\\\\# 2026-12-28\n\\## 10:00",
+    "latest": "",
+    "error": "Line 4: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 9:00\n# 2026-12-28\n## 10:00 #2\n## 9:00\n\\\\# 2026-12-28\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 3,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 4,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n\n## 10:00 #2\n\n## 9:00\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "# 2026-13-01\n\\\\# 2026-12-28\n## #3\n  \n# 2026-12-29\n## 9:00\n# 2026-13-01",
+    "latest": "2026-12-29",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\\\\# 2026-12-28",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "\n## 9:00\n\\\\# 2026-12-28\ntext\n  \n\n## #3",
+    "latest": "",
+    "error": "Line 7: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "  \n## 9:00\n# 2026-12-29\n## 09:00 #1\n# 2026-13-01\n",
+    "latest": "2026-12-29",
+    "error": "Line 5: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\\## 10:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "# 2026-12-28\n# 2026-12-29\n\\## 10:00\n# 2026-12-28",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 3,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n# 2026-12-29\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "\\## 10:00\n## Title\n\\\\# 2026-12-28\n\n## 10:00 #2",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00\n## Title\n\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 5,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n## Title\n\\\\# 2026-12-28\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "## 09:00 #1\n# 2026-12-29\n\n## 9:00",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 4,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n\n# 2026-12-29\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "## 9:00\n\\\\# 2026-12-28\n# 2026-12-29\n",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "## 10:00 #2\n# 2026-12-29\n## 10:00 #2\n## #3",
+    "latest": "2026-12-29",
+    "error": "Line 3: entry #2 appears twice"
+  },
+  {
+    "text": "## #3\n## 9:00\ntext",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 9:00\n# 2026-12-28\n\\\\# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 3,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\\## 10:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "\\\\# 2026-12-28\n## 9:00\n\n# 2026-13-01\n  ",
+    "latest": "",
+    "error": "Line 4: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "# 2026-13-01\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "\n## Title\n## 10:00x\ntext\n\\## 10:00",
+    "latest": "",
+    "error": "Line 3: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 9:00\n# 2026-12-29\n## 09:00 #1\n## Title",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "## Title",
+          "line": 3,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n\n# 2026-12-29\n\n## 09:00 #1\n## Title\n"
+    }
+  },
+  {
+    "text": "\\## 10:00\n# 2026-13-01\n# 2026-12-28\n\ntext\n# 2026-13-01",
+    "latest": "2026-12-28",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 10:00 #2\n## 09:00 #1",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "\\\\# 2026-12-28\n## 09:00 #1\n# 2026-12-29\n# 2026-13-01\n  \n## 10:00x\n## 9:00",
+    "latest": "2026-12-29",
+    "error": "Line 4: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## #3\n## 09:00 #1\n\\## 10:00\n\\## 10:00",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\\\# 2026-12-28",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "## #3\n\n\\\\# 2026-12-28",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-12-29\n## 10:00x\n## 9:00\n## 10:00 #2\n# 2026-12-29\n## 9:00\n## 9:00",
+    "latest": "2026-12-29",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1\n## Title\n\\## 10:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "## Title\n## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n## Title\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "## 9:00\n# 2026-12-28\n## 9:00\n## 10:00x\n\n## 9:00",
+    "latest": "2026-12-28",
+    "error": "Line 4: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1\ntext",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "text",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\ntext\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-12-29\n\\## 10:00\n\\\\# 2026-12-28\n## 9:00\n  ",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00\n\\# 2026-12-28",
+          "line": 2,
+          "day": "2026-12-29"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 4,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n# 2026-12-29\n\n\\## 10:00\n\\\\# 2026-12-28\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "\n\\\\# 2026-12-28\n## #3\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 3: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00x\n## 09:00 #1\n## Title\n## Title\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-29\n## 10:00x",
+    "latest": "2026-12-29",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1\n## 9:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n\n## 9:00\n"
+    }
+  },
+  {
+    "text": "## #3\n## 9:00\n\n## 10:00 #2\n## 10:00 #2\n## 10:00x\n## 10:00 #2",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "text\n\\\\# 2026-12-28\n  \ntext\n## 10:00x\n\\## 10:00",
+    "latest": "",
+    "error": "Line 5: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-28\n## Title",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## Title\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\n## Title\n\n  \n  \n# 2026-12-29\n# 2026-12-28",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## Title\n"
+    }
+  },
+  {
+    "text": "\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "  \n## 10:00 #2\n## 10:00 #2\n# 2026-12-29\n# 2026-12-29\n  \n",
+    "latest": "2026-12-29",
+    "error": "Line 3: entry #2 appears twice"
+  },
+  {
+    "text": "## #3\n## 9:00\n# 2026-12-28\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-28\n\\## 10:00",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "\\## 10:00\n## 09:00 #1\n## Title\n## #3\n\\## 10:00\n## 10:00x\n## 10:00x",
+    "latest": "",
+    "error": "Line 4: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-13-01",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "# 2026-12-28\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 9:00\n## 10:00 #2\n## #3\n",
+    "latest": "",
+    "error": "Line 3: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-12-29\n## 10:00x\n\\## 10:00\n  ",
+    "latest": "2026-12-29",
+    "error": "Line 2: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "text\n## 09:00 #1\n\\## 10:00\n\\\\# 2026-12-28",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "## 10:00\n\\# 2026-12-28",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n\n## 09:00 #1\n\\## 10:00\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "\\## 10:00\n# 2026-12-29\n# 2026-13-01\n## 9:00\n## #3",
+    "latest": "2026-12-29",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "# 2026-13-01\n  \n\\## 10:00\n\\## 10:00\n## Title",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "# 2026-13-01\n## 09:00 #1\ntext",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 09:00 #1\n## 10:00 #2\n\\\\# 2026-12-28\n# 2026-12-28\n# 2026-12-29\n## Title",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "\\# 2026-12-28",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## Title",
+          "line": 6,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n\n## 10:00 #2\n\\\\# 2026-12-28\n\n# 2026-12-29\n\n## Title\n"
+    }
+  },
+  {
+    "text": "# 2026-13-01\n\n\\\\# 2026-12-28\n## 10:00x\n\\\\# 2026-12-28\n\\## 10:00\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 09:00 #1\n## #3\n\n## 10:00 #2\n## 10:00 #2\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "  \n\\## 10:00\n# 2026-12-28\ntext\n## 9:00\n## 09:00 #1\n\\\\# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 2,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 4,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 5,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "\\# 2026-12-28",
+          "line": 6,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n\ntext\n\n## 9:00\n\n## 09:00 #1\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "# 2026-12-29",
+    "latest": "2026-12-29",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-13-01\n## Title\n\\## 10:00\n## 09:00 #1\n  \n\\\\# 2026-12-28",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## Title\n## #3",
+    "latest": "",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 9:00\n\\## 10:00\n\\\\# 2026-12-28\n## 9:00\ntext\n# 2026-12-29",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "## 10:00\n\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "text",
+          "line": 4,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n\\## 10:00\n\\\\# 2026-12-28\n\n## 9:00\ntext\n"
+    }
+  },
+  {
+    "text": "## 10:00 #2\n# 2026-12-29\n## 09:00 #1\n# 2026-13-01\n## 10:00 #2",
+    "latest": "2026-12-29",
+    "error": "Line 4: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "# 2026-13-01\n\\\\# 2026-12-28\n\\## 10:00\n## #3\n## 09:00 #1\n## 10:00 #2",
+    "latest": "",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "  \n## Title\n## 10:00x",
+    "latest": "",
+    "error": "Line 3: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1\n\\## 10:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "## 10:00 #2\n## 09:00 #1\n\\\\# 2026-12-28\n# 2026-12-28\n# 2026-12-28\n  \n# 2026-13-01",
+    "latest": "2026-12-28",
+    "error": "Line 7: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## Title\n  \n# 2026-13-01\n## 9:00\n## Title\n\\## 10:00",
+    "latest": "",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "# 2026-12-29\n## 09:00 #1\n\n\\\\# 2026-12-28",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "\\# 2026-12-28",
+          "line": 2,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n# 2026-12-29\n\n## 09:00 #1\n\\\\# 2026-12-28\n"
+    }
+  },
+  {
+    "text": "## 10:00x\ntext\n\n\\\\# 2026-12-28\n\\## 10:00\n\n  ",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\\\# 2026-12-28\n\\## 10:00\n## 10:00 #2\n  ",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28\n## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 3,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n\\## 10:00\n\n## 10:00 #2\n"
+    }
+  },
+  {
+    "text": "\n# 2026-12-29\n## 10:00 #2\n## 10:00 #2\n## Title\n  \n## 10:00x",
+    "latest": "2026-12-29",
+    "error": "Line 4: entry #2 appears twice"
+  },
+  {
+    "text": "text\n## 09:00 #1\n## 10:00x\ntext\n## #3\n## 10:00 #2",
+    "latest": "",
+    "error": "Line 3: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-29\n## #3\n## 10:00x",
+    "latest": "2026-12-29",
+    "error": "Line 2: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\## 10:00\n  ",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "  \n\n\n\n## 10:00x",
+    "latest": "",
+    "error": "Line 5: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00 #2\n## 09:00 #1\n  \ntext\n\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "text",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n\n## 09:00 #1\ntext\n"
+    }
+  },
+  {
+    "text": "\\\\# 2026-12-28\n# 2026-12-28\n## 10:00 #2\ntext\n## 09:00 #1",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "text",
+          "line": 3,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 5,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n\n## 10:00 #2\ntext\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "\\## 10:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "## 9:00\ntext\n# 2026-13-01\n## 09:00 #1\n## 09:00 #1\n  \n",
+    "latest": "",
+    "error": "Line 3: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 10:00x\n\\## 10:00",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00x\n## #3\n\n\n## Title",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "\\\\# 2026-12-28\n\\## 10:00\n## #3\n# 2026-12-28\n## 09:00 #1",
+    "latest": "2026-12-28",
+    "error": "Line 3: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1\n\\\\# 2026-12-28\n## 10:00 #2\n\n\\\\# 2026-12-28\n## 09:00 #1",
+    "latest": "",
+    "error": "Line 6: entry #1 appears twice"
+  },
+  {
+    "text": "## 10:00 #2\n## Title",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "10:00",
+          "entry_id": 2,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 10:00 #2\n## Title\n"
+    }
+  },
+  {
+    "text": "\\## 10:00",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "# 2026-13-01\n## 09:00 #1\n## 09:00 #1\n\\\\# 2026-12-28\n# 2026-13-01\n# 2026-12-29\n# 2026-12-28",
+    "latest": "2026-12-29",
+    "error": "Line 1: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "# 2026-12-29\n## 09:00 #1\ntext\n  ",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "text",
+          "line": 2,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n# 2026-12-29\n\n## 09:00 #1\ntext\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\\## 10:00\n## 10:00 #2\n## Title\n## Title\n## 09:00 #1\n## 10:00 #2",
+    "latest": "",
+    "error": "Line 6: entry #2 appears twice"
+  },
+  {
+    "text": "## 10:00x\n",
+    "latest": "",
+    "error": "Line 1: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 10:00 #2\n## 9:00\n# 2026-12-29\n# 2026-13-01\n## 09:00 #1",
+    "latest": "2026-12-29",
+    "error": "Line 4: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 09:00 #1\n# 2026-13-01\n## 09:00 #1\n## 10:00 #2\n\\\\# 2026-12-28\n## Title",
+    "latest": "",
+    "error": "Line 2: no such date: '# 2026-13-01'"
+  },
+  {
+    "text": "## 09:00 #1\n## Title",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "## Title",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 09:00 #1\n## Title\n"
+    }
+  },
+  {
+    "text": "\\\\# 2026-12-28\n# 2026-12-28\ntext\n# 2026-12-28\n  ",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "\\# 2026-12-28",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 3,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\\\# 2026-12-28\n\ntext\n"
+    }
+  },
+  {
+    "text": "\\## 10:00\n## 09:00 #1\ntext",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "text",
+          "line": 2,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n\\## 10:00\n\n## 09:00 #1\ntext\n"
+    }
+  },
+  {
+    "text": "## 9:00\n# 2026-12-28\n## 09:00 #1",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "9:00",
+          "entry_id": -1,
+          "body": "",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "09:00",
+          "entry_id": 1,
+          "body": "",
+          "line": 3,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n## 9:00\n\n## 09:00 #1\n"
+    }
+  },
+  {
+    "text": "## #3\n\\\\# 2026-12-28\n\\\\# 2026-12-28\n\\## 10:00\ntext",
+    "latest": "",
+    "error": "Line 1: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "# 2026-12-29\n\\## 10:00",
+    "latest": "2026-12-29",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "## 10:00",
+          "line": 2,
+          "day": "2026-12-29"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\n# 2026-12-29\n\n\\## 10:00\n"
+    }
+  },
+  {
+    "text": "## 09:00 #1\ntext\n\\\\# 2026-12-28\n## #3\n## 09:00 #1\n\\\\# 2026-12-28\ntext",
+    "latest": "",
+    "error": "Line 4: damaged header '## #3'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "text\n# 2026-12-28\ntext",
+    "latest": "2026-12-28",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 1,
+          "day": "2026-12-28"
+        },
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 3,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n\ntext\n"
+    }
+  },
+  {
+    "text": "text",
+    "latest": "",
+    "ok": {
+      "sections": [
+        {
+          "time": "",
+          "entry_id": -1,
+          "body": "text",
+          "line": 1,
+          "day": "2026-12-28"
+        }
+      ],
+      "rendered": "# 2026-12-28\n\ntext\n"
+    }
+  },
+  {
+    "text": "",
+    "latest": "",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "\n# 2026-12-28",
+    "latest": "2026-12-28",
+    "ok": { "sections": [], "rendered": "# 2026-12-28\n" }
+  },
+  {
+    "text": "## 10:00 #2\n## 10:00 #2",
+    "latest": "",
+    "error": "Line 2: entry #2 appears twice"
+  },
+  {
+    "text": "## 09:00 #1\n## 9:00\n\n\\## 10:00\n## 10:00x\n## Title\n  ",
+    "latest": "",
+    "error": "Line 5: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  },
+  {
+    "text": "## 09:00 #1\n\\## 10:00\n  \n\n## 10:00x\n\\## 10:00\n# 2026-13-01",
+    "latest": "",
+    "error": "Line 5: damaged header '## 10:00x'; use '## HH:MM #ID', or start the line with '\\' to keep it as text"
+  }
+]

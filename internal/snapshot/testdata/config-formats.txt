@@ -1,0 +1,73 @@
+=== step 1 ["add" "--at" "28-12 09:15" "TODO: x due:05-01"]: exit 1
+--- stdout
+
+--- stderr
+error: Untrusted journal at $WORK/data. If it is yours, run 'dayledger trust'; otherwise use --dir.
+
+=== step 2 ["add" "today"]: exit 1
+--- stdout
+
+--- stderr
+error: Untrusted journal at $WORK/data. If it is yours, run 'dayledger trust'; otherwise use --dir.
+
+=== step 3 ["list"]: exit 1
+--- stdout
+
+--- stderr
+error: Untrusted journal at $WORK/data. If it is yours, run 'dayledger trust'; otherwise use --dir.
+
+=== step 4 ["list" "--date" "28-12"]: exit 1
+--- stdout
+
+--- stderr
+error: Untrusted journal at $WORK/data. If it is yours, run 'dayledger trust'; otherwise use --dir.
+
+=== step 5 ["list" "--date" "2026-12-28"]: exit 1
+--- stdout
+
+--- stderr
+error: Untrusted journal at $WORK/data. If it is yours, run 'dayledger trust'; otherwise use --dir.
+
+=== step 6 ["todos"]: exit 1
+--- stdout
+
+--- stderr
+error: Untrusted journal at $WORK/data. If it is yours, run 'dayledger trust'; otherwise use --dir.
+
+=== step 7 ["todo" "edit" "261228-1" "--due" "20-12"]: exit 1
+--- stdout
+
+--- stderr
+error: Untrusted journal at $WORK/data. If it is yours, run 'dayledger trust'; otherwise use --dir.
+
+=== step 8 ["todo" "edit" "261228-1" "--status" "done"]: exit 1
+--- stdout
+
+--- stderr
+error: Untrusted journal at $WORK/data. If it is yours, run 'dayledger trust'; otherwise use --dir.
+
+=== step 9 ["todo" "show" "261228-1"]: exit 1
+--- stdout
+
+--- stderr
+error: Untrusted journal at $WORK/data. If it is yours, run 'dayledger trust'; otherwise use --dir.
+
+=== step 10 ["export"]: exit 1
+--- stdout
+
+--- stderr
+error: Untrusted journal at $WORK/data. If it is yours, run 'dayledger trust'; otherwise use --dir.
+
+=== stored
+data drwx------
+data/config.toml -rw-------
+[format]
+date = "%d-%m"
+datetime = "%a %-d %b %H:%M"
+timezone = "Europe/London"
+[todos]
+default_priority = "low"
+default_due_working_days = 3
+done_entry = false
+working_days = ["sun", "Mon", "tue"]
+

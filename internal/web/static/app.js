@@ -1,0 +1,481 @@
+import { createEditor, sameContent } from "/editor.js";
+
+const $ = (id) => document.getElementById(id);
+const DRAFT_DELAY = 800;
+
+// The token arrives in the address fragment; keep it for this tab only.
+if (location.hash.startsWith("#token=")) {
+  sessionStorage.setItem("token", location.hash.slice(7));
+  history.replaceState(null, "", location.pathname);
+}
+const token = sessionStorage.getItem("token");
+
+class ApiError extends Error {
+  constructor(status, body) {
+    const failure = body?.error ?? {};
+    super(failure.message ?? `request failed (${status})`);
+    this.status = status;
+    this.code = failure.code ?? "";
+    this.details = failure.details;
+  }
+}
+
+async function api(method, path, body, headers = {}) {
+  let response;
+  try {
+    response = await fetch("/api/v1" + path, {
+      method,
+      headers: {
+        Authorization: "Bearer " + token,
+        "Content-Type": "application/json",
+        ...headers,
+      },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  } catch {
+    throw new ApiError(0, {
+      error: { code: "offline", message: "cannot reach the server" },
+    });
+  }
+  const data = await response.json().catch(() => null);
+  if (!response.ok) throw new ApiError(response.status, data);
+  return data;
+}
+
+const state = {
+  date: "",
+  base: "", // the text as last stored
+  stamp: "",
+  today: "", // the day the server calls today, from the stamp
+  busy: false, // one save or sync at a time
+  key: null, // { text, id } of a save whose answer may have been lost
+  editor: null,
+  todos: [],
+};
+
+const dirty = () =>
+  state.editor !== null && !sameContent(state.editor.text(), state.base);
+
+function say(text) {
+  $("state").textContent = text;
+}
+
+function refresh() {
+  $("save").disabled = !dirty() || state.busy;
+  document.title = (dirty() ? "• " : "") + state.date + " · dayledger";
+}
+
+function clearBanner() {
+  $("banner").hidden = true;
+  $("banner").replaceChildren();
+}
+
+function showBanner(message, parts, actions) {
+  const banner = $("banner");
+  banner.replaceChildren();
+  const p = document.createElement("p");
+  p.textContent = message;
+  banner.append(p);
+  for (const part of parts) {
+    const pre = document.createElement("pre");
+    pre.textContent = part;
+    banner.append(pre);
+  }
+  for (const [label, run] of actions) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.addEventListener("click", () => {
+      clearBanner();
+      run();
+    });
+    banner.append(button);
+  }
+  banner.hidden = false;
+  banner.querySelector("button")?.focus();
+}
+
+// exclusive runs one save or sync at a time and keeps the page honest about it.
+async function exclusive(work) {
+  if (state.busy) return false;
+  state.busy = true;
+  refresh();
+  try {
+    await work();
+  } finally {
+    state.busy = false;
+    refresh();
+  }
+  return true;
+}
+
+let draftTimer = 0;
+function typed() {
+  refresh();
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(keepDraft, DRAFT_DELAY);
+}
+
+async function keepDraft() {
+  try {
+    await api("PUT", `/days/${state.date}/draft`, {
+      text: state.editor.text(),
+      base: state.base,
+    });
+    return true;
+  } catch {
+    // A draft is a convenience; the next change tries again.
+    return false;
+  }
+}
+
+function conflictParts(details) {
+  return (details ?? []).flatMap((c) => [
+    `#${c.id} elsewhere:\n${c.theirs}`,
+    `#${c.id} here:\n${c.mine}`,
+  ]);
+}
+
+async function sync(extra = {}, recovered = false) {
+  const mark = state.editor.begin();
+  try {
+    const answer = await api("POST", `/days/${state.date}/sync`, {
+      text: mark.text,
+      base: state.base,
+      ...(recovered ? { recovered } : {}),
+      ...extra,
+    });
+    state.editor.apply(mark, answer.text);
+    state.base = answer.base;
+  } catch (error) {
+    state.editor.end(mark);
+    if (error.code === "conflict") {
+      const ids = (error.details ?? []).map((c) => c.id);
+      showBanner("Changed here and elsewhere:", conflictParts(error.details), [
+        ["Keep mine", () => exclusive(() => sync({ mine: true }))],
+        ["Take theirs", () => exclusive(() => sync({ take: ids }))],
+      ]);
+      return;
+    }
+    say(error.message);
+  }
+}
+
+async function save(extra = {}) {
+  const mark = state.editor.begin();
+  if (mark.text === state.base) {
+    state.editor.end(mark);
+    return;
+  }
+  // A save that got no answer is sent again with its key, and stored once.
+  if (!state.key || state.key.text !== mark.text || Object.keys(extra).length) {
+    state.key = { text: mark.text, id: crypto.randomUUID() };
+  }
+  try {
+    const answer = await api(
+      "POST",
+      `/days/${state.date}/save`,
+      { text: mark.text, base: state.base, ...extra },
+      { "Idempotency-Key": state.key.id },
+    );
+    state.key = null;
+    state.editor.apply(mark, answer.text);
+    state.base = answer.text;
+    say((answer.messages ?? []).join(" · ") || "saved");
+  } catch (error) {
+    state.editor.end(mark);
+    if (error.code === "confirm_delete") {
+      const ids = error.details ?? [];
+      showBanner(
+        `Saving deletes ${ids.map((id) => "#" + id).join(", ")}. Delete?`,
+        [],
+        [
+          ["Delete", () => exclusive(() => save({ delete: ids }))],
+          ["Cancel", () => {}],
+        ],
+      );
+    } else if (error.code === "conflict") {
+      const ids = (error.details ?? []).map((c) => c.id);
+      showBanner("Changed here and elsewhere:", conflictParts(error.details), [
+        ["Keep mine", () => exclusive(() => save({ replace: true }))],
+        ["Take theirs", () => exclusive(() => sync({ take: ids }))],
+        ["Cancel", () => {}],
+      ]);
+    } else {
+      say(error.message);
+    }
+  }
+}
+
+// The board lists the open todos; what is done with one shows in the day text
+// through the same changes that every other command makes.
+async function showBoard() {
+  const view = await api("GET", "/board");
+  const board = $("board");
+  board.replaceChildren();
+  state.todos = view.groups.flatMap((group) => group.todos);
+  for (const group of view.groups) {
+    if (group.todos.length === 0) continue;
+    const heading = document.createElement("h2");
+    heading.className = group.title;
+    heading.textContent = group.title;
+    const list = document.createElement("ul");
+    for (const todo of group.todos) list.append(todoItem(todo));
+    board.append(heading, list);
+  }
+  if (!board.hasChildNodes()) board.textContent = "Nothing open.";
+}
+
+function todoItem(todo) {
+  const item = document.createElement("li");
+  const text = document.createElement("span");
+  text.textContent = todo.text;
+  const meta = document.createElement("span");
+  meta.className = "meta";
+  meta.textContent = [
+    todo.id,
+    todo.due && "due " + todo.due,
+    todo.scheduled && "plan " + todo.scheduled,
+    todo.blocked && "blocked: " + todo.blocked,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  const actions = document.createElement("span");
+  actions.className = "actions";
+  const expected = todo.scheduled ?? todo.due ?? "";
+  for (const [label, title, change] of [
+    ["✓", "Done", { status: "done" }],
+    ["✗", "Cancel", { status: "cancelled" }],
+    ["+1d", "Postpone one day", { postpone: { by: "1d" }, expected }],
+    ["+1w", "Postpone one week", { postpone: { by: "1w" }, expected }],
+  ]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.title = title;
+    button.addEventListener("click", () => changeTodo(todo.id, change));
+    actions.append(button);
+  }
+  item.append(text, meta, actions);
+  return item;
+}
+
+// planLines lists a plan the way `plan` prints it.
+function planLines(plan) {
+  const lines = plan.loads.map(
+    (l) =>
+      `${l.day}  ${l.before}${l.limit ? "/" + l.limit : ""} -> ${l.after}${l.limit ? "/" + l.limit : ""}`,
+  );
+  const moves = plan.moves.map(
+    (m) => `${m.id}  ${m.old} -> ${m.new}  ${m.text}`,
+  );
+  const stuck = plan.conflicts.map((c) => `${c.id}  due ${c.due}  ${c.text}`);
+  const parts = [];
+  if (lines.length) parts.push(lines.join("\n"));
+  if (moves.length) parts.push("moves:\n" + moves.join("\n"));
+  if (stuck.length)
+    parts.push("no free workday up to the due date:\n" + stuck.join("\n"));
+  return parts;
+}
+
+async function showPlan() {
+  try {
+    const plan = await api("POST", "/plan", {});
+    if (plan.moves.length === 0) {
+      showBanner("Nothing to move.", planLines(plan), [["Close", () => {}]]);
+      return;
+    }
+    showBanner("Plan (dry run):", planLines(plan), [
+      ["Apply", applyPlan],
+      ["Close", () => {}],
+    ]);
+  } catch (error) {
+    say(error.message);
+  }
+}
+
+async function applyPlan() {
+  try {
+    const plan = await api("POST", "/plan", { apply: true });
+    say(`planned: ${plan.moves.length} moved`);
+  } catch (error) {
+    say(error.message);
+  }
+  showBoard().catch(() => {});
+}
+
+async function makeBackup() {
+  try {
+    say("backup: " + (await api("POST", "/backup")).path);
+  } catch (error) {
+    say(error.message);
+  }
+}
+
+function toggleSearch() {
+  const open = $("search").hidden;
+  $("search").hidden = !open;
+  $("board").hidden = open;
+  $("find").setAttribute("aria-pressed", String(open));
+  if (open) $("searchText").focus();
+}
+
+async function search(event) {
+  event.preventDefault();
+  const params = new URLSearchParams();
+  if ($("searchText").value) params.set("q", $("searchText").value);
+  if ($("searchDeleted").checked) {
+    params.set("deleted", "1");
+  } else {
+    for (const tag of $("searchTags").value.split(/\s+/).filter(Boolean))
+      params.append("tag", tag);
+  }
+  try {
+    const found = await api("GET", "/entries?" + params);
+    const list = $("results");
+    list.replaceChildren();
+    for (const entry of found.entries) list.append(resultItem(entry));
+    if (found.entries.length === 0) list.textContent = "Nothing found.";
+    if (found.more) say("showing the newest " + found.entries.length);
+  } catch (error) {
+    say(error.message);
+  }
+}
+
+function resultItem(entry) {
+  const item = document.createElement("li");
+  const meta = document.createElement("span");
+  meta.className = "meta";
+  meta.textContent = `#${entry.id} · ${entry.local_date} · ${entry.created_at}`;
+  const body = document.createElement("pre");
+  body.textContent = entry.body;
+  item.append(meta, body);
+  if (entry.deleted_at) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Restore";
+    button.addEventListener("click", async () => {
+      try {
+        await api("POST", `/entries/${entry.id}/restore`);
+        item.remove();
+        say(`#${entry.id} restored`);
+      } catch (error) {
+        say(error.message);
+      }
+    });
+    item.append(button);
+  }
+  return item;
+}
+
+async function changeTodo(id, change) {
+  try {
+    const answer = await api(
+      "PATCH",
+      "/todos/" + encodeURIComponent(id),
+      change,
+    );
+    say(
+      (answer.messages ?? []).join(" · ") ||
+        `${id} ${change.status ?? "moved"}`,
+    );
+  } catch (error) {
+    say(error.message);
+  }
+  showBoard().catch(() => {});
+}
+
+async function load(which = "today") {
+  const view = await api("GET", "/days/" + which);
+  state.date = view.date;
+  state.today = view.stamp.split(".").pop();
+  $("day").value = view.date;
+  state.stamp = view.stamp;
+  state.base = view.text;
+  const draft = view.draft;
+  if (!state.editor) {
+    state.editor = createEditor($("editor"), {
+      text: draft ? draft.text : view.text,
+      onChange: typed,
+      onSave: () => exclusive(() => save()),
+      todos: () => state.todos,
+    });
+  } else {
+    state.editor.replace(draft ? draft.text : view.text);
+  }
+  $("title").textContent = view.date;
+  showBoard().catch((error) => say(error.message));
+  if (draft) {
+    // The draft started from an older version: bring it up to date.
+    state.base = draft.base;
+    await sync({}, true);
+    say("draft restored");
+  }
+  refresh();
+}
+
+// follow long-polls for changes made elsewhere and syncs them in.
+async function follow() {
+  for (;;) {
+    try {
+      const { stamp } = await api(
+        "GET",
+        "/changes?since=" + encodeURIComponent(state.stamp),
+      );
+      if (stamp !== state.stamp) {
+        const today = stamp.split(".").pop();
+        const newDay = today !== state.today && state.date === state.today;
+        state.stamp = stamp;
+        showBoard().catch(() => {});
+        if (newDay && !dirty()) {
+          await exclusive(() => load());
+        } else {
+          await waitIdle();
+          await exclusive(() => sync());
+        }
+      }
+    } catch {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+    }
+  }
+}
+
+async function waitIdle() {
+  while (state.busy) await new Promise((resolve) => setTimeout(resolve, 50));
+}
+
+// show opens another day; what is typed stays as a draft on the server.
+async function show(which) {
+  if (!which || which === state.date) return;
+  if (state.busy) return void ($("day").value = state.date);
+  clearTimeout(draftTimer);
+  if (dirty() && !(await keepDraft())) {
+    say("cannot keep the unsaved text; save it first");
+    $("day").value = state.date;
+    return;
+  }
+  clearBanner();
+  try {
+    await exclusive(() => load(which));
+  } catch (error) {
+    say(error.message);
+    $("day").value = state.date;
+  }
+}
+
+$("day").addEventListener("change", () => show($("day").value));
+$("today").addEventListener("click", () => show(state.today));
+$("find").addEventListener("click", toggleSearch);
+$("searchForm").addEventListener("submit", search);
+$("plan").addEventListener("click", showPlan);
+$("backup").addEventListener("click", makeBackup);
+$("save").addEventListener("click", () => exclusive(() => save()));
+addEventListener("beforeunload", (event) => {
+  if (state.editor && dirty()) event.preventDefault();
+});
+
+if (!token) {
+  say("open the address that `dayledger serve` printed");
+} else {
+  exclusive(load).then(follow, (error) => say(error.message));
+}

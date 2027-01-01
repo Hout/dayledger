@@ -1,0 +1,307 @@
+=== step 1 ["add" "TODO[261228-5]: five\nTODO: six"]: exit 0
+--- stdout
+#1 2026-12-28 12:00 Europe/Amsterdam
+  [261228-5] five  due -  plan 2026-12-30  normal  open
+  [261228-6] six  due -  plan 2026-12-30  normal  open
+
+--- stderr
+note: creating new journal in $WORK/data
+
+=== step 2 ["add" "TODO[261228-5]: again"]: exit 1
+--- stdout
+
+--- stderr
+error: Todo ID already exists: 261228-5
+
+=== step 3 ["add" "TODO[261227-1]: wrong day"]: exit 1
+--- stdout
+
+--- stderr
+error: Explicit todo ID '261227-1' does not match entry date prefix 261228
+
+=== step 4 ["add" "TODO[261228-1000000]: too big"]: exit 1
+--- stdout
+
+--- stderr
+error: Invalid todo ID '261228-1000000'; expected YYMMDD-N, N up to 999999
+
+=== step 5 ["add" "TODO: due:fri"]: exit 1
+--- stdout
+
+--- stderr
+error: Todo has no text: 'due:fri'
+
+=== step 6 ["add" "TODO: x due:fri due:mon"]: exit 1
+--- stdout
+
+--- stderr
+error: Todo has due twice: 'x due:fri due:mon'
+
+=== step 7 ["add" "TODO: x prio:urgent"]: exit 1
+--- stdout
+
+--- stderr
+error: Invalid priority 'urgent'; use low, normal or high
+
+=== step 8 ["add" "TODO: x due:soon"]: exit 1
+--- stdout
+
+--- stderr
+error: Invalid due:soon; use a date (%Y-%m-%d or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none
+
+=== step 9 ["add" "TODO: x due:+1w"]: exit 1
+--- stdout
+
+--- stderr
+error: Invalid due:+1w; a todo line cannot shift a date, use 'dayledger todo edit <id> --due +1w'
+
+=== step 10 ["add" "TODO: x due: two months"]: exit 0
+--- stdout
+#2 2026-12-28 12:00 Europe/Amsterdam
+  [261228-7] x due: two months  due -  plan 2026-12-30  normal  open
+
+--- stderr
+warning: 261228-7 got no date from 'due: two months'; write due:two-months
+
+=== step 11 ["add" "TODO: x due:2026-12-30 plan:2026-12-31"]: exit 1
+--- stdout
+
+--- stderr
+error: Plan date 2026-12-31 is after due date 2026-12-30; change the due date or the plan
+
+=== step 12 ["add" "   "]: exit 1
+--- stdout
+
+--- stderr
+error: Entry text is required
+
+=== step 13 ["add" "a" "--text" "b"]: exit 1
+--- stdout
+
+--- stderr
+error: Provide entry text via one of: argument, --text, or --editor
+
+=== step 14 ["add" "--at" "2026-03-29 02:30" "gap"]: exit 1
+--- stdout
+
+--- stderr
+error: Nonexistent local time in Europe/Amsterdam: 2026-03-29 02:30:00+01:00
+
+=== step 15 ["add" "--at" "2026-10-25 02:30" "fold"]: exit 0
+--- stdout
+#3 2026-10-25 02:30 Europe/Amsterdam
+
+--- stderr
+
+=== step 16 ["add" "--at" "2026-12-28T09:15:00+05:00" "offset"]: exit 0
+--- stdout
+#4 2026-12-28 05:15 Europe/Amsterdam
+
+--- stderr
+
+=== step 17 ["add" "--at" "2026-12-28T09:15:00Z" "zulu"]: exit 0
+--- stdout
+#5 2026-12-28 10:15 Europe/Amsterdam
+
+--- stderr
+
+=== step 18 ["add" "--tz" "Asia/Tokyo" "--at" "2026-12-28 09:15" "tokyo"]: exit 0
+--- stdout
+#6 2026-12-28 09:15 Asia/Tokyo
+
+--- stderr
+
+=== step 19 ["add" "--tz" "Mars/Base" "nowhere"]: exit 1
+--- stdout
+
+--- stderr
+error: Unknown IANA timezone: 'Mars/Base'
+
+=== step 20 ["add" "--at" "yesterday" "bad"]: exit 1
+--- stdout
+
+--- stderr
+error: Invalid datetime 'yesterday'; expected ISO 8601 with offset or %Y-%m-%d %H:%M
+
+=== step 21 ["add" "--at" "0001-01-01 00:00" "early"]: exit 1
+--- stdout
+
+--- stderr
+error: Datetime out of range: '0001-01-01 00:00'
+
+=== step 22 ["entry" "show" "99"]: exit 2
+--- stdout
+
+--- stderr
+error: No entry #99
+
+=== step 23 ["list" "--limit" "-1"]: exit 1
+--- stdout
+
+--- stderr
+error: --limit must be >= 0
+
+=== step 24 ["list" "--date" "28-12-2026"]: exit 1
+--- stdout
+
+--- stderr
+error: Invalid date '28-12-2026'; expected format %Y-%m-%d
+
+=== step 25 ["list" "--json" "--oneline"]: exit 1
+--- stdout
+
+--- stderr
+error: --json and --oneline cannot be used together
+
+=== step 26 ["list" "--untagged" "--tag" "x"]: exit 1
+--- stdout
+
+--- stderr
+error: untagged cannot be combined with a tag
+
+=== step 27 ["todos" "--wrap"]: exit 1
+--- stdout
+
+--- stderr
+error: --wrap needs --watch
+
+=== step 28 ["todos" "--watch"]: exit 1
+--- stdout
+
+--- stderr
+error: --watch needs a terminal
+
+=== step 29 ["todos" "--from" "2026-12-28"]: exit 1
+--- stdout
+
+--- stderr
+error: --from and --to need --completed
+
+=== step 30 ["nope"]: exit 2
+--- stdout
+
+--- stderr
+dayledger [flags]
+dayledger: error: invalid choice: 'nope'
+
+=== step 31 ["list" "--nope"]: exit 2
+--- stdout
+
+--- stderr
+dayledger list [flags]
+dayledger list: error: unknown flag: --nope
+
+=== step 32 ["todos" "--status" "bogus"]: exit 2
+--- stdout
+
+--- stderr
+dayledger todos [flags]
+dayledger todos: error: invalid argument "bogus" for "--status" flag: invalid choice: 'bogus'
+
+=== step 33 ["entry" "show" "x"]: exit 2
+--- stdout
+
+--- stderr
+dayledger entry show id [flags]
+dayledger entry show: error: invalid int value: 'x'
+
+=== step 34 []: exit 2
+--- stdout
+
+--- stderr
+dayledger [flags]
+dayledger: error: a command is required
+
+=== step 35 ["list" "--limit" "0"]: exit 0
+--- stdout
+#2 2026-12-28 12:00 Europe/Amsterdam
+TODO[261228-7]: x due: two months
+
+#1 2026-12-28 12:00 Europe/Amsterdam
+TODO[261228-5]: five
+TODO[261228-6]: six
+
+#5 2026-12-28 10:15 Europe/Amsterdam
+zulu
+
+#4 2026-12-28 05:15 Europe/Amsterdam
+offset
+
+#6 2026-12-28 01:15 Europe/Amsterdam
+tokyo
+
+#3 2026-10-25 02:30 Europe/Amsterdam
+fold
+
+
+--- stderr
+
+=== stored
+data drwx------
+data/.gitignore -rw-r--r--
+*
+
+data/dayledger.db -rw-------
+> PRAGMA user_version
+"5"
+> PRAGMA journal_mode
+"wal"
+> SELECT type, name, sql FROM sqlite_master ORDER BY type, name
+"indexidx_entries_deleted_atCREATE INDEX idx_entries_deleted_at ON entries(deleted_at)"
+"indexidx_entries_local_dateCREATE INDEX idx_entries_local_date ON entries(local_date)"
+"indexidx_entry_tags_tagCREATE INDEX idx_entry_tags_tag ON entry_tags(tag)"
+"indexidx_todo_events_todoCREATE INDEX idx_todo_events_todo ON todo_events(todo_id)"
+"indexidx_todos_dueCREATE INDEX idx_todos_due ON todos(due)"
+"indexidx_todos_scheduledCREATE INDEX idx_todos_scheduled ON todos(scheduled)"
+"indexidx_todos_statusCREATE INDEX idx_todos_status ON todos(status)"
+"indexsqlite_autoindex_entry_tags_1<nil>"
+"indexsqlite_autoindex_todo_tags_1<nil>"
+"indexsqlite_autoindex_todos_1<nil>"
+"indexsqlite_autoindex_todos_2<nil>"
+"tablechange_logCREATE TABLE change_log ( seq INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL CHECK (kind IN ('entry','todo')), entity_id TEXT NOT NULL, op TEXT NOT NULL CHECK (op IN ('insert','update')), fields TEXT NOT NULL, at TEXT NOT NULL )"
+"tablechange_metaCREATE TABLE change_meta ( one INTEGER PRIMARY KEY CHECK (one = 1), epoch TEXT NOT NULL, pruned_through INTEGER NOT NULL )"
+"tableentriesCREATE TABLE entries ( id INTEGER PRIMARY KEY, created_at TEXT NOT NULL, tz TEXT NOT NULL, local_date TEXT NOT NULL, body TEXT NOT NULL CHECK (length(trim(body)) > 0), deleted_at TEXT )"
+"tableentry_tagsCREATE TABLE entry_tags ( entry_id INTEGER NOT NULL REFERENCES entries(id) ON DELETE CASCADE, tag TEXT NOT NULL, PRIMARY KEY (entry_id, tag) )"
+"tablesqlite_sequenceCREATE TABLE sqlite_sequence(name,seq)"
+"tabletodo_eventsCREATE TABLE todo_events ( id INTEGER PRIMARY KEY, todo_id TEXT NOT NULL REFERENCES todos(id) ON DELETE RESTRICT, at TEXT NOT NULL, action TEXT NOT NULL CHECK ( action IN ('created','status','due','scheduled','priority','note','text','blocked','unblocked') ), old_value TEXT, new_value TEXT, note TEXT )"
+"tabletodo_tagsCREATE TABLE todo_tags ( todo_id TEXT NOT NULL REFERENCES todos(id) ON DELETE CASCADE, tag TEXT NOT NULL, PRIMARY KEY (todo_id, tag) )"
+"tabletodosCREATE TABLE todos ( id TEXT PRIMARY KEY, entry_id INTEGER NOT NULL REFERENCES entries(id) ON DELETE CASCADE, ordinal INTEGER NOT NULL CHECK (ordinal > 0), text TEXT NOT NULL, status TEXT NOT NULL CHECK (status IN ('open','done','cancelled')), due TEXT, priority TEXT NOT NULL CHECK (priority IN ('low','normal','high')), created_at TEXT NOT NULL, scheduled TEXT, blocked TEXT CHECK (blocked IS NULL OR status = 'open'), UNIQUE (entry_id, ordinal) )"
+"triggerchange_log_entries_insertCREATE TRIGGER change_log_entries_insert AFTER INSERT ON entries BEGIN INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('entry', new.id, 'insert', '', strftime('%Y-%m-%dT%H:%M:%SZ', 'now')); END"
+"triggerchange_log_entries_updateCREATE TRIGGER change_log_entries_update AFTER UPDATE ON entries WHEN old.created_at IS NOT new.created_at OR old.local_date IS NOT new.local_date OR old.body IS NOT new.body OR old.deleted_at IS NOT new.deleted_at BEGIN INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('entry', new.id, 'update', rtrim(iif(old.created_at IS NOT new.created_at, 'created_at,', '') || iif(old.local_date IS NOT new.local_date, 'local_date,', '') || iif(old.body IS NOT new.body, 'body,', '') || iif(old.deleted_at IS NOT new.deleted_at, 'deleted_at,', ''), ','), strftime('%Y-%m-%dT%H:%M:%SZ', 'now')); END"
+"triggerchange_log_pruneCREATE TRIGGER change_log_prune AFTER INSERT ON change_log WHEN new.seq > 5000 BEGIN DELETE FROM change_log WHERE seq <= new.seq - 5000; UPDATE change_meta SET pruned_through = new.seq - 5000; END"
+"triggerchange_log_todos_insertCREATE TRIGGER change_log_todos_insert AFTER INSERT ON todos BEGIN INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('todo', new.id, 'insert', '', strftime('%Y-%m-%dT%H:%M:%SZ', 'now')); END"
+"triggerchange_log_todos_updateCREATE TRIGGER change_log_todos_update AFTER UPDATE ON todos WHEN old.text IS NOT new.text OR old.status IS NOT new.status OR old.due IS NOT new.due OR old.scheduled IS NOT new.scheduled OR old.priority IS NOT new.priority OR old.blocked IS NOT new.blocked BEGIN INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('todo', new.id, 'update', rtrim(iif(old.text IS NOT new.text, 'text,', '') || iif(old.status IS NOT new.status, 'status,', '') || iif(old.due IS NOT new.due, 'due,', '') || iif(old.scheduled IS NOT new.scheduled, 'scheduled,', '') || iif(old.priority IS NOT new.priority, 'priority,', '') || iif(old.blocked IS NOT new.blocked, 'blocked,', ''), ','), strftime('%Y-%m-%dT%H:%M:%SZ', 'now')); END"
+> SELECT * FROM entries ORDER BY id
+"12026-12-28T11:00:00ZEurope/Amsterdam2026-12-28TODO[261228-5]: five\nTODO[261228-6]: six<nil>"
+"22026-12-28T11:00:00ZEurope/Amsterdam2026-12-28TODO[261228-7]: x due: two months<nil>"
+"32026-10-25T00:30:00ZEurope/Amsterdam2026-10-25fold<nil>"
+"42026-12-28T04:15:00ZEurope/Amsterdam2026-12-28offset<nil>"
+"52026-12-28T09:15:00ZEurope/Amsterdam2026-12-28zulu<nil>"
+"62026-12-28T00:15:00ZAsia/Tokyo2026-12-28tokyo<nil>"
+> SELECT * FROM entry_tags ORDER BY entry_id, tag
+> SELECT * FROM todos ORDER BY id
+"261228-51 1fiveopen<nil>normal2026-12-28T11:00:00Z2026-12-30<nil>"
+"261228-61 2sixopen<nil>normal2026-12-28T11:00:00Z2026-12-30<nil>"
+"261228-72 1x due: two monthsopen<nil>normal2026-12-28T11:00:00Z2026-12-30<nil>"
+> SELECT * FROM todo_tags ORDER BY todo_id, tag
+> SELECT * FROM todo_events ORDER BY id
+"1261228-52026-12-28T11:00:00Zcreated<nil>status=open due=none priority=normal scheduled=2026-12-30<nil>"
+"2261228-62026-12-28T11:00:00Zcreated<nil>status=open due=none priority=normal scheduled=2026-12-30<nil>"
+"3261228-72026-12-28T11:00:00Zcreated<nil>status=open due=none priority=normal scheduled=2026-12-30<nil>"
+> SELECT seq, kind, entity_id, op, fields FROM change_log ORDER BY seq
+"1entry1insert"
+"2todo261228-5insert"
+"3todo261228-6insert"
+"4entry2insert"
+"5todo261228-7insert"
+"6entry3insert"
+"7entry4insert"
+"8entry5insert"
+"9entry6insert"
+> SELECT one, length(epoch), pruned_through FROM change_meta
+"1 16 0"
+state drwxr-xr-x
+state/dayledger drwx------
+state/dayledger/trusted -rw-------
+"$WORK/data"
+

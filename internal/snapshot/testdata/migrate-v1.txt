@@ -1,0 +1,55 @@
+=== step 1 ["list"]: exit 1
+--- stdout
+
+--- stderr
+error: Untrusted journal at $WORK/data. If it is yours, run 'dayledger trust'; otherwise use --dir.
+
+=== step 2 ["todos"]: exit 1
+--- stdout
+
+--- stderr
+error: Untrusted journal at $WORK/data. If it is yours, run 'dayledger trust'; otherwise use --dir.
+
+=== step 3 ["todo" "history" "261228-1"]: exit 1
+--- stdout
+
+--- stderr
+error: Untrusted journal at $WORK/data. If it is yours, run 'dayledger trust'; otherwise use --dir.
+
+=== step 4 ["todo" "edit" "261228-1" "--plan" "fri" "--blocked" "x"]: exit 1
+--- stdout
+
+--- stderr
+error: Untrusted journal at $WORK/data. If it is yours, run 'dayledger trust'; otherwise use --dir.
+
+=== stored
+data drwx------
+data/dayledger.db -rw-r--r--
+> PRAGMA user_version
+"1"
+> PRAGMA journal_mode
+"delete"
+> SELECT type, name, sql FROM sqlite_master ORDER BY type, name
+"indexsqlite_autoindex_entry_tags_1<nil>"
+"indexsqlite_autoindex_todo_tags_1<nil>"
+"indexsqlite_autoindex_todos_1<nil>"
+"indexsqlite_autoindex_todos_2<nil>"
+"tableentriesCREATE TABLE entries ( id INTEGER PRIMARY KEY, created_at TEXT NOT NULL, tz TEXT NOT NULL, local_date TEXT NOT NULL, body TEXT NOT NULL CHECK (length(trim(body)) > 0) )"
+"tableentry_tagsCREATE TABLE entry_tags ( entry_id INTEGER NOT NULL REFERENCES entries(id) ON DELETE CASCADE, tag TEXT NOT NULL, PRIMARY KEY (entry_id, tag) )"
+"tabletodo_eventsCREATE TABLE todo_events ( id INTEGER PRIMARY KEY, todo_id TEXT NOT NULL REFERENCES todos(id) ON DELETE RESTRICT, at TEXT NOT NULL, action TEXT NOT NULL CHECK ( action IN ('created','status','due','priority','note','text') ), old_value TEXT, new_value TEXT, note TEXT )"
+"tabletodo_tagsCREATE TABLE todo_tags ( todo_id TEXT NOT NULL REFERENCES todos(id) ON DELETE CASCADE, tag TEXT NOT NULL, PRIMARY KEY (todo_id, tag) )"
+"tabletodosCREATE TABLE todos ( id TEXT PRIMARY KEY, entry_id INTEGER NOT NULL REFERENCES entries(id) ON DELETE CASCADE, ordinal INTEGER NOT NULL CHECK (ordinal > 0), text TEXT NOT NULL, status TEXT NOT NULL CHECK (status IN ('open','done','cancelled')), due TEXT, priority TEXT NOT NULL CHECK (priority IN ('low','normal','high')), created_at TEXT NOT NULL, UNIQUE (entry_id, ordinal) )"
+> SELECT * FROM entries ORDER BY id
+"12026-12-28T08:15:00ZEurope/Amsterdam2026-12-28Legacy #old\\nTODO[261228-1]: Legacy todo"
+> SELECT * FROM entry_tags ORDER BY entry_id, tag
+"1old"
+> SELECT * FROM todos ORDER BY id
+"261228-11 1Legacy todoopen2026-12-30normal2026-12-28T08:15:00Z"
+> SELECT * FROM todo_tags ORDER BY todo_id, tag
+"261228-1legacy"
+> SELECT * FROM todo_events ORDER BY id
+"1261228-12026-12-28T08:15:00Zcreated<nil>status=open due=2026-12-30 priority=normal<nil>"
+> SELECT seq, kind, entity_id, op, fields FROM change_log ORDER BY seq
+SQL logic error: no such table: change_log (1)
+> SELECT one, length(epoch), pruned_through FROM change_meta
+SQL logic error: no such table: change_meta (1)

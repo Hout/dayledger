@@ -1,0 +1,7 @@
+{
+  "cSpell.words": ["dayledger"],
+  "go.alternateTools": {
+    "go": "/Users/jeroen/.local/share/mise/shims/go",
+    "gopls": "/Users/jeroen/.local/share/mise/shims/gopls"
+  }
+}

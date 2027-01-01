@@ -1,0 +1,176 @@
+=== step 1 ["add" "a #bus and #BUS\nTODO: ride #bus"]: exit 0
+--- stdout
+#1 2026-12-28 12:00 Europe/Amsterdam
+  [261228-1] ride #bus  due -  plan 2026-12-30  normal  open  #bus
+
+--- stderr
+note: creating new journal in $WORK/data
+
+=== step 2 ["add" "b #tram"]: exit 0
+--- stdout
+#2 2026-12-28 12:00 Europe/Amsterdam
+
+--- stderr
+
+=== step 3 ["entry" "delete" "2"]: exit 0
+--- stdout
+#2 deleted
+
+--- stderr
+
+=== step 4 ["tag" "rename" "bus" "tram" "--dry-run"]: exit 1
+--- stdout
+
+--- stderr
+error: Tag #tram already exists; use --merge to combine them
+
+=== step 5 ["tag" "rename" "bus" "tram"]: exit 1
+--- stdout
+
+--- stderr
+error: Tag #tram already exists; use --merge to combine them
+
+=== step 6 ["tag" "rename" "#bus" "#Tram" "--merge"]: exit 0
+--- stdout
+renamed #bus -> #tram: 1 entry, 1 todo
+backup: $WORK/data/backups/journal-20261228-120000.db
+
+--- stderr
+
+=== step 7 ["tag" "rename" "nothing" "x"]: exit 2
+--- stdout
+
+--- stderr
+error: No tag #nothing
+
+=== step 8 ["tag" "rename" "a b" "x"]: exit 1
+--- stdout
+
+--- stderr
+error: Invalid tag name: 'a b' (use letters, digits, '_' or '-')
+
+=== step 9 ["todo" "history" "261228-1"]: exit 0
+--- stdout
+2026-12-28 12:00 Europe/Amsterdam  created  - -> status=open due=none priority=normal scheduled=2026-12-30
+2026-12-28 12:00 Europe/Amsterdam  text  ride #bus -> ride #tram
+
+--- stderr
+
+=== step 10 ["tags"]: exit 0
+--- stdout
+tram  (1)
+
+--- stderr
+
+=== stored
+data drwx------
+data/.gitignore -rw-r--r--
+*
+
+data/backups drwx------
+data/backups/journal-20261228-120000.db -rw-------
+> PRAGMA user_version
+"5"
+> PRAGMA journal_mode
+"wal"
+> SELECT type, name, sql FROM sqlite_master ORDER BY type, name
+"indexidx_entries_deleted_atCREATE INDEX idx_entries_deleted_at ON entries(deleted_at)"
+"indexidx_entries_local_dateCREATE INDEX idx_entries_local_date ON entries(local_date)"
+"indexidx_entry_tags_tagCREATE INDEX idx_entry_tags_tag ON entry_tags(tag)"
+"indexidx_todo_events_todoCREATE INDEX idx_todo_events_todo ON todo_events(todo_id)"
+"indexidx_todos_dueCREATE INDEX idx_todos_due ON todos(due)"
+"indexidx_todos_scheduledCREATE INDEX idx_todos_scheduled ON todos(scheduled)"
+"indexidx_todos_statusCREATE INDEX idx_todos_status ON todos(status)"
+"indexsqlite_autoindex_entry_tags_1<nil>"
+"indexsqlite_autoindex_todo_tags_1<nil>"
+"indexsqlite_autoindex_todos_1<nil>"
+"indexsqlite_autoindex_todos_2<nil>"
+"tablechange_logCREATE TABLE change_log ( seq INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL CHECK (kind IN ('entry','todo')), entity_id TEXT NOT NULL, op TEXT NOT NULL CHECK (op IN ('insert','update')), fields TEXT NOT NULL, at TEXT NOT NULL )"
+"tablechange_metaCREATE TABLE change_meta ( one INTEGER PRIMARY KEY CHECK (one = 1), epoch TEXT NOT NULL, pruned_through INTEGER NOT NULL )"
+"tableentriesCREATE TABLE entries ( id INTEGER PRIMARY KEY, created_at TEXT NOT NULL, tz TEXT NOT NULL, local_date TEXT NOT NULL, body TEXT NOT NULL CHECK (length(trim(body)) > 0), deleted_at TEXT )"
+"tableentry_tagsCREATE TABLE entry_tags ( entry_id INTEGER NOT NULL REFERENCES entries(id) ON DELETE CASCADE, tag TEXT NOT NULL, PRIMARY KEY (entry_id, tag) )"
+"tablesqlite_sequenceCREATE TABLE sqlite_sequence(name,seq)"
+"tabletodo_eventsCREATE TABLE todo_events ( id INTEGER PRIMARY KEY, todo_id TEXT NOT NULL REFERENCES todos(id) ON DELETE RESTRICT, at TEXT NOT NULL, action TEXT NOT NULL CHECK ( action IN ('created','status','due','scheduled','priority','note','text','blocked','unblocked') ), old_value TEXT, new_value TEXT, note TEXT )"
+"tabletodo_tagsCREATE TABLE todo_tags ( todo_id TEXT NOT NULL REFERENCES todos(id) ON DELETE CASCADE, tag TEXT NOT NULL, PRIMARY KEY (todo_id, tag) )"
+"tabletodosCREATE TABLE todos ( id TEXT PRIMARY KEY, entry_id INTEGER NOT NULL REFERENCES entries(id) ON DELETE CASCADE, ordinal INTEGER NOT NULL CHECK (ordinal > 0), text TEXT NOT NULL, status TEXT NOT NULL CHECK (status IN ('open','done','cancelled')), due TEXT, priority TEXT NOT NULL CHECK (priority IN ('low','normal','high')), created_at TEXT NOT NULL, scheduled TEXT, blocked TEXT CHECK (blocked IS NULL OR status = 'open'), UNIQUE (entry_id, ordinal) )"
+"triggerchange_log_entries_insertCREATE TRIGGER change_log_entries_insert AFTER INSERT ON entries BEGIN INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('entry', new.id, 'insert', '', strftime('%Y-%m-%dT%H:%M:%SZ', 'now')); END"
+"triggerchange_log_entries_updateCREATE TRIGGER change_log_entries_update AFTER UPDATE ON entries WHEN old.created_at IS NOT new.created_at OR old.local_date IS NOT new.local_date OR old.body IS NOT new.body OR old.deleted_at IS NOT new.deleted_at BEGIN INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('entry', new.id, 'update', rtrim(iif(old.created_at IS NOT new.created_at, 'created_at,', '') || iif(old.local_date IS NOT new.local_date, 'local_date,', '') || iif(old.body IS NOT new.body, 'body,', '') || iif(old.deleted_at IS NOT new.deleted_at, 'deleted_at,', ''), ','), strftime('%Y-%m-%dT%H:%M:%SZ', 'now')); END"
+"triggerchange_log_pruneCREATE TRIGGER change_log_prune AFTER INSERT ON change_log WHEN new.seq > 5000 BEGIN DELETE FROM change_log WHERE seq <= new.seq - 5000; UPDATE change_meta SET pruned_through = new.seq - 5000; END"
+"triggerchange_log_todos_insertCREATE TRIGGER change_log_todos_insert AFTER INSERT ON todos BEGIN INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('todo', new.id, 'insert', '', strftime('%Y-%m-%dT%H:%M:%SZ', 'now')); END"
+"triggerchange_log_todos_updateCREATE TRIGGER change_log_todos_update AFTER UPDATE ON todos WHEN old.text IS NOT new.text OR old.status IS NOT new.status OR old.due IS NOT new.due OR old.scheduled IS NOT new.scheduled OR old.priority IS NOT new.priority OR old.blocked IS NOT new.blocked BEGIN INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('todo', new.id, 'update', rtrim(iif(old.text IS NOT new.text, 'text,', '') || iif(old.status IS NOT new.status, 'status,', '') || iif(old.due IS NOT new.due, 'due,', '') || iif(old.scheduled IS NOT new.scheduled, 'scheduled,', '') || iif(old.priority IS NOT new.priority, 'priority,', '') || iif(old.blocked IS NOT new.blocked, 'blocked,', ''), ','), strftime('%Y-%m-%dT%H:%M:%SZ', 'now')); END"
+> SELECT * FROM entries ORDER BY id
+"12026-12-28T11:00:00ZEurope/Amsterdam2026-12-28a #bus and #BUS\nTODO[261228-1]: ride #bus<nil>"
+"22026-12-28T11:00:00ZEurope/Amsterdam2026-12-28b #tram2026-12-28T11:00:00Z"
+> SELECT * FROM entry_tags ORDER BY entry_id, tag
+"1bus"
+"2tram"
+> SELECT * FROM todos ORDER BY id
+"261228-11 1ride #busopen<nil>normal2026-12-28T11:00:00Z2026-12-30<nil>"
+> SELECT * FROM todo_tags ORDER BY todo_id, tag
+"261228-1bus"
+> SELECT * FROM todo_events ORDER BY id
+"1261228-12026-12-28T11:00:00Zcreated<nil>status=open due=none priority=normal scheduled=2026-12-30<nil>"
+> SELECT seq, kind, entity_id, op, fields FROM change_log ORDER BY seq
+"1entry1insert"
+"2todo261228-1insert"
+"3entry2insert"
+"4entry2updatedeleted_at"
+> SELECT one, length(epoch), pruned_through FROM change_meta
+"1 16 0"
+data/dayledger.db -rw-------
+> PRAGMA user_version
+"5"
+> PRAGMA journal_mode
+"wal"
+> SELECT type, name, sql FROM sqlite_master ORDER BY type, name
+"indexidx_entries_deleted_atCREATE INDEX idx_entries_deleted_at ON entries(deleted_at)"
+"indexidx_entries_local_dateCREATE INDEX idx_entries_local_date ON entries(local_date)"
+"indexidx_entry_tags_tagCREATE INDEX idx_entry_tags_tag ON entry_tags(tag)"
+"indexidx_todo_events_todoCREATE INDEX idx_todo_events_todo ON todo_events(todo_id)"
+"indexidx_todos_dueCREATE INDEX idx_todos_due ON todos(due)"
+"indexidx_todos_scheduledCREATE INDEX idx_todos_scheduled ON todos(scheduled)"
+"indexidx_todos_statusCREATE INDEX idx_todos_status ON todos(status)"
+"indexsqlite_autoindex_entry_tags_1<nil>"
+"indexsqlite_autoindex_todo_tags_1<nil>"
+"indexsqlite_autoindex_todos_1<nil>"
+"indexsqlite_autoindex_todos_2<nil>"
+"tablechange_logCREATE TABLE change_log ( seq INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL CHECK (kind IN ('entry','todo')), entity_id TEXT NOT NULL, op TEXT NOT NULL CHECK (op IN ('insert','update')), fields TEXT NOT NULL, at TEXT NOT NULL )"
+"tablechange_metaCREATE TABLE change_meta ( one INTEGER PRIMARY KEY CHECK (one = 1), epoch TEXT NOT NULL, pruned_through INTEGER NOT NULL )"
+"tableentriesCREATE TABLE entries ( id INTEGER PRIMARY KEY, created_at TEXT NOT NULL, tz TEXT NOT NULL, local_date TEXT NOT NULL, body TEXT NOT NULL CHECK (length(trim(body)) > 0), deleted_at TEXT )"
+"tableentry_tagsCREATE TABLE entry_tags ( entry_id INTEGER NOT NULL REFERENCES entries(id) ON DELETE CASCADE, tag TEXT NOT NULL, PRIMARY KEY (entry_id, tag) )"
+"tablesqlite_sequenceCREATE TABLE sqlite_sequence(name,seq)"
+"tabletodo_eventsCREATE TABLE todo_events ( id INTEGER PRIMARY KEY, todo_id TEXT NOT NULL REFERENCES todos(id) ON DELETE RESTRICT, at TEXT NOT NULL, action TEXT NOT NULL CHECK ( action IN ('created','status','due','scheduled','priority','note','text','blocked','unblocked') ), old_value TEXT, new_value TEXT, note TEXT )"
+"tabletodo_tagsCREATE TABLE todo_tags ( todo_id TEXT NOT NULL REFERENCES todos(id) ON DELETE CASCADE, tag TEXT NOT NULL, PRIMARY KEY (todo_id, tag) )"
+"tabletodosCREATE TABLE todos ( id TEXT PRIMARY KEY, entry_id INTEGER NOT NULL REFERENCES entries(id) ON DELETE CASCADE, ordinal INTEGER NOT NULL CHECK (ordinal > 0), text TEXT NOT NULL, status TEXT NOT NULL CHECK (status IN ('open','done','cancelled')), due TEXT, priority TEXT NOT NULL CHECK (priority IN ('low','normal','high')), created_at TEXT NOT NULL, scheduled TEXT, blocked TEXT CHECK (blocked IS NULL OR status = 'open'), UNIQUE (entry_id, ordinal) )"
+"triggerchange_log_entries_insertCREATE TRIGGER change_log_entries_insert AFTER INSERT ON entries BEGIN INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('entry', new.id, 'insert', '', strftime('%Y-%m-%dT%H:%M:%SZ', 'now')); END"
+"triggerchange_log_entries_updateCREATE TRIGGER change_log_entries_update AFTER UPDATE ON entries WHEN old.created_at IS NOT new.created_at OR old.local_date IS NOT new.local_date OR old.body IS NOT new.body OR old.deleted_at IS NOT new.deleted_at BEGIN INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('entry', new.id, 'update', rtrim(iif(old.created_at IS NOT new.created_at, 'created_at,', '') || iif(old.local_date IS NOT new.local_date, 'local_date,', '') || iif(old.body IS NOT new.body, 'body,', '') || iif(old.deleted_at IS NOT new.deleted_at, 'deleted_at,', ''), ','), strftime('%Y-%m-%dT%H:%M:%SZ', 'now')); END"
+"triggerchange_log_pruneCREATE TRIGGER change_log_prune AFTER INSERT ON change_log WHEN new.seq > 5000 BEGIN DELETE FROM change_log WHERE seq <= new.seq - 5000; UPDATE change_meta SET pruned_through = new.seq - 5000; END"
+"triggerchange_log_todos_insertCREATE TRIGGER change_log_todos_insert AFTER INSERT ON todos BEGIN INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('todo', new.id, 'insert', '', strftime('%Y-%m-%dT%H:%M:%SZ', 'now')); END"
+"triggerchange_log_todos_updateCREATE TRIGGER change_log_todos_update AFTER UPDATE ON todos WHEN old.text IS NOT new.text OR old.status IS NOT new.status OR old.due IS NOT new.due OR old.scheduled IS NOT new.scheduled OR old.priority IS NOT new.priority OR old.blocked IS NOT new.blocked BEGIN INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('todo', new.id, 'update', rtrim(iif(old.text IS NOT new.text, 'text,', '') || iif(old.status IS NOT new.status, 'status,', '') || iif(old.due IS NOT new.due, 'due,', '') || iif(old.scheduled IS NOT new.scheduled, 'scheduled,', '') || iif(old.priority IS NOT new.priority, 'priority,', '') || iif(old.blocked IS NOT new.blocked, 'blocked,', ''), ','), strftime('%Y-%m-%dT%H:%M:%SZ', 'now')); END"
+> SELECT * FROM entries ORDER BY id
+"12026-12-28T11:00:00ZEurope/Amsterdam2026-12-28a #tram and #tram\nTODO[261228-1]: ride #tram<nil>"
+"22026-12-28T11:00:00ZEurope/Amsterdam2026-12-28b #tram2026-12-28T11:00:00Z"
+> SELECT * FROM entry_tags ORDER BY entry_id, tag
+"1tram"
+"2tram"
+> SELECT * FROM todos ORDER BY id
+"261228-11 1ride #tramopen<nil>normal2026-12-28T11:00:00Z2026-12-30<nil>"
+> SELECT * FROM todo_tags ORDER BY todo_id, tag
+"261228-1tram"
+> SELECT * FROM todo_events ORDER BY id
+"1261228-12026-12-28T11:00:00Zcreated<nil>status=open due=none priority=normal scheduled=2026-12-30<nil>"
+"2261228-12026-12-28T11:00:00Ztextride #busride #tram<nil>"
+> SELECT seq, kind, entity_id, op, fields FROM change_log ORDER BY seq
+"1entry1insert"
+"2todo261228-1insert"
+"3entry2insert"
+"4entry2updatedeleted_at"
+"5todo261228-1updatetext"
+"6entry1updatebody"
+> SELECT one, length(epoch), pruned_through FROM change_meta
+"1 16 0"
+state drwxr-xr-x
+state/dayledger drwx------
+state/dayledger/trusted -rw-------
+"$WORK/data"
+

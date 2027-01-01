@@ -1,0 +1,13 @@
+# Dayledger data
+data/
+
+# Local research notes
+reports/
+research_notes/
+
+# Go build and coverage output
+bin/
+coverage.out
+
+# Frontend build dependencies
+web/node_modules/

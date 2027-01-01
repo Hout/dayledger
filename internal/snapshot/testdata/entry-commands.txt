@@ -1,0 +1,218 @@
+=== step 1 ["add" "prose #a\nTODO: keep me\nTODO: second"]: exit 0
+--- stdout
+#1 2026-12-28 12:00 Europe/Amsterdam
+  [261228-1] keep me  due -  plan 2026-12-30  normal  open
+  [261228-2] second  due -  plan 2026-12-30  normal  open
+
+--- stderr
+note: creating new journal in $WORK/data
+
+=== step 2 ["add" "plain"]: exit 0
+--- stdout
+#2 2026-12-28 12:00 Europe/Amsterdam
+
+--- stderr
+
+=== step 3 ["entry" "edit" "1" "--text" "new prose #b"]: exit 0
+--- stdout
+#1 updated
+
+--- stderr
+
+=== step 4 ["entry" "edit" "1" "--text" "TODO: not allowed"]: exit 1
+--- stdout
+
+--- stderr
+error: TODO lines cannot be added or removed via 'entry edit'; use 'dayledger todo edit' or 'dayledger add'
+
+=== step 5 ["entry" "edit" "1" "--at" "2026-12-28T10:30:00+01:00"]: exit 0
+--- stdout
+#1 updated
+
+--- stderr
+
+=== step 6 ["entry" "edit" "1" "--at" "2026-12-29 10:30"]: exit 1
+--- stdout
+
+--- stderr
+error: Cannot change entry local date while it has todos (todo IDs encode the entry date)
+
+=== step 7 ["entry" "edit" "2" "--at" "2026-12-20 10:30" "--tz" "Asia/Tokyo"]: exit 0
+--- stdout
+#2 updated
+
+--- stderr
+
+=== step 8 ["entry" "edit" "2" "--tz" "Asia/Tokyo"]: exit 0
+--- stdout
+#2 no changes
+
+--- stderr
+
+=== step 9 ["entry" "edit" "2"]: exit 1
+--- stdout
+
+--- stderr
+error: Give --text, --at, --tz, or --editor
+
+=== step 10 ["entry" "edit" "2" "--text" "-"]: exit 0
+--- stdout
+#2 updated
+
+--- stderr
+
+=== step 11 ["entry" "edit" "1" "-e"]: exit 0
+--- stdout
+#1 updated
+  [261228-3] third  due 2027-01-01  plan 2026-12-30  normal  open
+
+--- stderr
+
+=== step 12 ["entry" "edit" "1" "-e"]: exit 1
+--- stdout
+
+--- stderr
+error: The TODO line of 261228-1 is missing; restore it, or replace it with CANCELLED[261228-1]; your text was saved to $WORK/tmp/journal-X.md
+
+=== step 13 ["add" "-e"]: exit 0
+--- stdout
+#3 2026-12-28 12:00 Europe/Amsterdam
+
+--- stderr
+
+=== step 14 ["add" "-e"]: exit 1
+--- stdout
+
+--- stderr
+error: Invalid priority 'no'; use low, normal or high; your text was saved to $WORK/tmp/journal-X.md
+
+=== step 15 ["add" "-e"]: exit 1
+--- stdout
+
+--- stderr
+error: Editor exited with status 3
+
+=== step 16 ["entry" "delete" "1"]: exit 0
+--- stdout
+#1 deleted (3 todos hidden)
+
+--- stderr
+
+=== step 17 ["entry" "delete" "1"]: exit 2
+--- stdout
+
+--- stderr
+error: No entry #1
+
+=== step 18 ["todos"]: exit 0
+--- stdout
+
+--- stderr
+
+=== step 19 ["tags"]: exit 0
+--- stdout
+e  (1)
+
+--- stderr
+
+=== step 20 ["entry" "deleted"]: exit 0
+--- stdout
+#1 2026-12-28 10:30 Europe/Amsterdam (deleted 2026-12-28 12:00 Europe/Amsterdam)
+new prose #b
+TODO[261228-1]: keep me
+TODO[261228-2]: second
+TODO[261228-3]: third
+
+
+--- stderr
+
+=== step 21 ["entry" "deleted" "--json"]: exit 0
+--- stdout
+[{"id":1,"created_at":"2026-12-28T09:30:00Z","tz":"Europe/Amsterdam","local_date":"2026-12-28","body":"new prose #b\nTODO[261228-1]: keep me\nTODO[261228-2]: second\nTODO[261228-3]: third","tags":["b"],"todos":[{"id":"261228-1","entry_id":1,"text":"keep me","status":"open","due":null,"scheduled":"2026-12-30","priority":"normal","blocked":null,"created_at":"2026-12-28T11:00:00Z","tags":[]},{"id":"261228-2","entry_id":1,"text":"second","status":"open","due":null,"scheduled":"2026-12-30","priority":"normal","blocked":null,"created_at":"2026-12-28T11:00:00Z","tags":[]},{"id":"261228-3","entry_id":1,"text":"third","status":"open","due":"2027-01-01","scheduled":"2026-12-30","priority":"normal","blocked":null,"created_at":"2026-12-28T11:00:00Z","tags":[]}],"deleted_at":"2026-12-28T11:00:00Z"}]
+
+--- stderr
+
+=== step 22 ["entry" "restore" "1"]: exit 0
+--- stdout
+#1 restored (3 todos visible)
+
+--- stderr
+
+=== step 23 ["entry" "restore" "1"]: exit 1
+--- stdout
+
+--- stderr
+error: Entry #1 is not deleted
+
+=== stored
+data drwx------
+data/.gitignore -rw-r--r--
+*
+
+data/dayledger.db -rw-------
+> PRAGMA user_version
+"5"
+> PRAGMA journal_mode
+"wal"
+> SELECT type, name, sql FROM sqlite_master ORDER BY type, name
+"indexidx_entries_deleted_atCREATE INDEX idx_entries_deleted_at ON entries(deleted_at)"
+"indexidx_entries_local_dateCREATE INDEX idx_entries_local_date ON entries(local_date)"
+"indexidx_entry_tags_tagCREATE INDEX idx_entry_tags_tag ON entry_tags(tag)"
+"indexidx_todo_events_todoCREATE INDEX idx_todo_events_todo ON todo_events(todo_id)"
+"indexidx_todos_dueCREATE INDEX idx_todos_due ON todos(due)"
+"indexidx_todos_scheduledCREATE INDEX idx_todos_scheduled ON todos(scheduled)"
+"indexidx_todos_statusCREATE INDEX idx_todos_status ON todos(status)"
+"indexsqlite_autoindex_entry_tags_1<nil>"
+"indexsqlite_autoindex_todo_tags_1<nil>"
+"indexsqlite_autoindex_todos_1<nil>"
+"indexsqlite_autoindex_todos_2<nil>"
+"tablechange_logCREATE TABLE change_log ( seq INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL CHECK (kind IN ('entry','todo')), entity_id TEXT NOT NULL, op TEXT NOT NULL CHECK (op IN ('insert','update')), fields TEXT NOT NULL, at TEXT NOT NULL )"
+"tablechange_metaCREATE TABLE change_meta ( one INTEGER PRIMARY KEY CHECK (one = 1), epoch TEXT NOT NULL, pruned_through INTEGER NOT NULL )"
+"tableentriesCREATE TABLE entries ( id INTEGER PRIMARY KEY, created_at TEXT NOT NULL, tz TEXT NOT NULL, local_date TEXT NOT NULL, body TEXT NOT NULL CHECK (length(trim(body)) > 0), deleted_at TEXT )"
+"tableentry_tagsCREATE TABLE entry_tags ( entry_id INTEGER NOT NULL REFERENCES entries(id) ON DELETE CASCADE, tag TEXT NOT NULL, PRIMARY KEY (entry_id, tag) )"
+"tablesqlite_sequenceCREATE TABLE sqlite_sequence(name,seq)"
+"tabletodo_eventsCREATE TABLE todo_events ( id INTEGER PRIMARY KEY, todo_id TEXT NOT NULL REFERENCES todos(id) ON DELETE RESTRICT, at TEXT NOT NULL, action TEXT NOT NULL CHECK ( action IN ('created','status','due','scheduled','priority','note','text','blocked','unblocked') ), old_value TEXT, new_value TEXT, note TEXT )"
+"tabletodo_tagsCREATE TABLE todo_tags ( todo_id TEXT NOT NULL REFERENCES todos(id) ON DELETE CASCADE, tag TEXT NOT NULL, PRIMARY KEY (todo_id, tag) )"
+"tabletodosCREATE TABLE todos ( id TEXT PRIMARY KEY, entry_id INTEGER NOT NULL REFERENCES entries(id) ON DELETE CASCADE, ordinal INTEGER NOT NULL CHECK (ordinal > 0), text TEXT NOT NULL, status TEXT NOT NULL CHECK (status IN ('open','done','cancelled')), due TEXT, priority TEXT NOT NULL CHECK (priority IN ('low','normal','high')), created_at TEXT NOT NULL, scheduled TEXT, blocked TEXT CHECK (blocked IS NULL OR status = 'open'), UNIQUE (entry_id, ordinal) )"
+"triggerchange_log_entries_insertCREATE TRIGGER change_log_entries_insert AFTER INSERT ON entries BEGIN INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('entry', new.id, 'insert', '', strftime('%Y-%m-%dT%H:%M:%SZ', 'now')); END"
+"triggerchange_log_entries_updateCREATE TRIGGER change_log_entries_update AFTER UPDATE ON entries WHEN old.created_at IS NOT new.created_at OR old.local_date IS NOT new.local_date OR old.body IS NOT new.body OR old.deleted_at IS NOT new.deleted_at BEGIN INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('entry', new.id, 'update', rtrim(iif(old.created_at IS NOT new.created_at, 'created_at,', '') || iif(old.local_date IS NOT new.local_date, 'local_date,', '') || iif(old.body IS NOT new.body, 'body,', '') || iif(old.deleted_at IS NOT new.deleted_at, 'deleted_at,', ''), ','), strftime('%Y-%m-%dT%H:%M:%SZ', 'now')); END"
+"triggerchange_log_pruneCREATE TRIGGER change_log_prune AFTER INSERT ON change_log WHEN new.seq > 5000 BEGIN DELETE FROM change_log WHERE seq <= new.seq - 5000; UPDATE change_meta SET pruned_through = new.seq - 5000; END"
+"triggerchange_log_todos_insertCREATE TRIGGER change_log_todos_insert AFTER INSERT ON todos BEGIN INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('todo', new.id, 'insert', '', strftime('%Y-%m-%dT%H:%M:%SZ', 'now')); END"
+"triggerchange_log_todos_updateCREATE TRIGGER change_log_todos_update AFTER UPDATE ON todos WHEN old.text IS NOT new.text OR old.status IS NOT new.status OR old.due IS NOT new.due OR old.scheduled IS NOT new.scheduled OR old.priority IS NOT new.priority OR old.blocked IS NOT new.blocked BEGIN INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('todo', new.id, 'update', rtrim(iif(old.text IS NOT new.text, 'text,', '') || iif(old.status IS NOT new.status, 'status,', '') || iif(old.due IS NOT new.due, 'due,', '') || iif(old.scheduled IS NOT new.scheduled, 'scheduled,', '') || iif(old.priority IS NOT new.priority, 'priority,', '') || iif(old.blocked IS NOT new.blocked, 'blocked,', ''), ','), strftime('%Y-%m-%dT%H:%M:%SZ', 'now')); END"
+> SELECT * FROM entries ORDER BY id
+"12026-12-28T09:30:00ZEurope/Amsterdam2026-12-28new prose #b\nTODO[261228-1]: keep me\nTODO[261228-2]: second\nTODO[261228-3]: third<nil>"
+"22026-12-20T01:30:00ZAsia/Tokyo2026-12-20from stdin\n<nil>"
+"32026-12-28T11:00:00ZEurope/Amsterdam2026-12-28from the editor #e\n<nil>"
+> SELECT * FROM entry_tags ORDER BY entry_id, tag
+"1b"
+"3e"
+> SELECT * FROM todos ORDER BY id
+"261228-11 1keep meopen<nil>normal2026-12-28T11:00:00Z2026-12-30<nil>"
+"261228-21 2secondopen<nil>normal2026-12-28T11:00:00Z2026-12-30<nil>"
+"261228-31 3thirdopen2027-01-01normal2026-12-28T11:00:00Z2026-12-30<nil>"
+> SELECT * FROM todo_tags ORDER BY todo_id, tag
+> SELECT * FROM todo_events ORDER BY id
+"1261228-12026-12-28T11:00:00Zcreated<nil>status=open due=none priority=normal scheduled=2026-12-30<nil>"
+"2261228-22026-12-28T11:00:00Zcreated<nil>status=open due=none priority=normal scheduled=2026-12-30<nil>"
+"3261228-32026-12-28T11:00:00Zcreated<nil>status=open due=2027-01-01 priority=normal scheduled=2026-12-30<nil>"
+> SELECT seq, kind, entity_id, op, fields FROM change_log ORDER BY seq
+"1entry1insert"
+"2todo261228-1insert"
+"3todo261228-2insert"
+"4entry2insert"
+"5entry1updatebody"
+"6entry1updatecreated_at"
+"7entry2updatecreated_at,local_date"
+"8entry2updatebody"
+"9todo261228-3insert"
+"10entry1updatebody"
+"11entry3insert"
+"12entry1updatedeleted_at"
+"13entry1updatedeleted_at"
+> SELECT one, length(epoch), pruned_through FROM change_meta
+"1 16 0"
+state drwxr-xr-x
+state/dayledger drwx------
+state/dayledger/trusted -rw-------
+"$WORK/data"
+

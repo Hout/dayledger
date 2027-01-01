@@ -1,0 +1,55 @@
+=== step 1 ["add" "TODO: a\nTODO: b prio:high\nTODO: c due:2026-12-30\nTODO: d prio:low\nTODO: e"]: exit 1
+--- stdout
+
+--- stderr
+error: Untrusted journal at $WORK/data. If it is yours, run 'dayledger trust'; otherwise use --dir.
+
+=== step 2 ["add" "TODO: f\nTODO: g due:2026-12-30"]: exit 1
+--- stdout
+
+--- stderr
+error: Untrusted journal at $WORK/data. If it is yours, run 'dayledger trust'; otherwise use --dir.
+
+=== step 3 ["plan"]: exit 1
+--- stdout
+
+--- stderr
+error: Untrusted journal at $WORK/data. If it is yours, run 'dayledger trust'; otherwise use --dir.
+
+=== step 4 ["plan" "--keep" "261228-1"]: exit 1
+--- stdout
+
+--- stderr
+error: Untrusted journal at $WORK/data. If it is yours, run 'dayledger trust'; otherwise use --dir.
+
+=== step 5 ["plan" "--unfinished"]: exit 1
+--- stdout
+
+--- stderr
+error: Untrusted journal at $WORK/data. If it is yours, run 'dayledger trust'; otherwise use --dir.
+
+=== step 6 ["plan" "--apply"]: exit 1
+--- stdout
+
+--- stderr
+error: Untrusted journal at $WORK/data. If it is yours, run 'dayledger trust'; otherwise use --dir.
+
+=== step 7 ["plan" "--unfinished" "--apply"]: exit 1
+--- stdout
+
+--- stderr
+error: Untrusted journal at $WORK/data. If it is yours, run 'dayledger trust'; otherwise use --dir.
+
+=== step 8 ["todos"]: exit 1
+--- stdout
+
+--- stderr
+error: Untrusted journal at $WORK/data. If it is yours, run 'dayledger trust'; otherwise use --dir.
+
+=== stored
+data drwx------
+data/config.toml -rw-------
+[todos]
+max_per_workday = 2
+holidays = ["01-01", 2026-12-31]
+

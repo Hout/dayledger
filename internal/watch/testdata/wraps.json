@@ -1,0 +1,4635 @@
+[
+  { "text": "", "width": 26, "hang": 1, "lines": [] },
+  {
+    "text": "longlonglonglonglongwith-hyphenword …  longlonglonglonglonga… -word…é",
+    "width": 27,
+    "hang": 0,
+    "lines": [
+      "  longlonglonglonglongwith-",
+      "hyphenword …  longlonglongl",
+      "onglonga… -word…é"
+    ]
+  },
+  {
+    "text": "é …longlonglonglonglong",
+    "width": 21,
+    "hang": 5,
+    "lines": ["  é …longlonglonglong", "     long"]
+  },
+  {
+    "text": " a longlonglonglonglong   a  longlonglonglonglong…élonglonglonglonglong",
+    "width": 23,
+    "hang": 6,
+    "lines": [
+      "   a longlonglonglonglo",
+      "      ng   a  longlongl",
+      "      onglonglong…élong",
+      "      longlonglonglong"
+    ]
+  },
+  { "text": "", "width": 33, "hang": 0, "lines": [] },
+  { "text": "   \t", "width": 15, "hang": 1, "lines": [] },
+  {
+    "text": " …wordlonglonglonglonglonga  ",
+    "width": 27,
+    "hang": 4,
+    "lines": ["   …wordlonglonglonglonglon", "    ga"]
+  },
+  {
+    "text": "\t\télonglonglonglonglong",
+    "width": 30,
+    "hang": 1,
+    "lines": ["  élonglonglonglonglong"]
+  },
+  {
+    "text": "-longlonglonglonglong   with-hyphen    with-hyphenéwith-hyphena…",
+    "width": 30,
+    "hang": 1,
+    "lines": [
+      "  -longlonglonglonglong",
+      "  with-hyphen  ",
+      " with-hyphenéwith-hyphena…"
+    ]
+  },
+  { "text": "-……", "width": 27, "hang": 6, "lines": ["  -……"] },
+  { "text": "", "width": 26, "hang": 5, "lines": [] },
+  {
+    "text": "   a longlonglonglonglonga-a  - ",
+    "width": 40,
+    "hang": 6,
+    "lines": ["     a longlonglonglonglonga-a  - "]
+  },
+  {
+    "text": "with-hyphen  éword ",
+    "width": 29,
+    "hang": 5,
+    "lines": ["  with-hyphen  éword "]
+  },
+  {
+    "text": "\t     \t   with-hyphen-   -",
+    "width": 9,
+    "hang": 6,
+    "lines": [
+      "       ",
+      "      wit",
+      "      h-h",
+      "      yph",
+      "      en-",
+      "       -"
+    ]
+  },
+  {
+    "text": " …longlonglonglonglong-longlonglonglonglong-with-hyphen  longlonglonglonglongé\t é",
+    "width": 19,
+    "hang": 5,
+    "lines": [
+      "   …longlonglonglon",
+      "     glong-longlong",
+      "     longlonglong-w",
+      "     ith-hyphen  lo",
+      "     nglonglonglong",
+      "     longé   é"
+    ]
+  },
+  {
+    "text": "word\t  longlonglonglonglong…é…with-hyphenwordé",
+    "width": 14,
+    "hang": 1,
+    "lines": [
+      "  word      lo",
+      " nglonglonglon",
+      " glong…é…with-",
+      " hyphenwordé"
+    ]
+  },
+  {
+    "text": "aa-…word…\t word",
+    "width": 10,
+    "hang": 3,
+    "lines": ["  aa-…word", "   …", "    word"]
+  },
+  {
+    "text": "\twith-hyphenwordword-a longlonglonglonglongéaawith-hyphen",
+    "width": 34,
+    "hang": 1,
+    "lines": [
+      "          with-hyphenwordword-a lo",
+      " nglonglonglonglongéaawith-hyphen"
+    ]
+  },
+  {
+    "text": "with-hyphen--…\t",
+    "width": 27,
+    "hang": 4,
+    "lines": ["  with-hyphen--…"]
+  },
+  {
+    "text": "longlonglonglonglongwith-hyphen\tlonglonglonglonglong with-hyphené",
+    "width": 22,
+    "hang": 1,
+    "lines": [
+      "  longlonglonglonglong",
+      " with-hyphen",
+      " longlonglonglonglong",
+      " with-hyphené"
+    ]
+  },
+  { "text": "worda", "width": 21, "hang": 3, "lines": ["  worda"] },
+  {
+    "text": "worda\t aword   ",
+    "width": 37,
+    "hang": 2,
+    "lines": ["  worda    aword "]
+  },
+  {
+    "text": "longlonglonglonglonglonglonglonglonglongword   longlonglonglonglong\t  word",
+    "width": 34,
+    "hang": 1,
+    "lines": [
+      "  longlonglonglonglonglonglonglong",
+      " longlongword",
+      "  longlonglonglonglong       word"
+    ]
+  },
+  {
+    "text": "……élonglonglonglonglongawordwith-hyphen   ",
+    "width": 33,
+    "hang": 2,
+    "lines": ["  ……élonglonglonglonglongawordwit", "  h-hyphen "]
+  },
+  { "text": "", "width": 37, "hang": 5, "lines": [] },
+  {
+    "text": " \t-with-hyphené longlonglonglonglongé  ",
+    "width": 36,
+    "hang": 0,
+    "lines": ["          -with-hyphené longlonglong", "longlongé"]
+  },
+  {
+    "text": "\tlonglonglonglonglong\t-- é",
+    "width": 39,
+    "hang": 1,
+    "lines": ["          longlonglonglonglong    -- é"]
+  },
+  {
+    "text": " \t…- -with-hyphen…\t",
+    "width": 40,
+    "hang": 0,
+    "lines": ["          …- -with-hyphen…"]
+  },
+  {
+    "text": " longlonglonglonglong……",
+    "width": 28,
+    "hang": 1,
+    "lines": ["   longlonglonglonglong……"]
+  },
+  { "text": "a-", "width": 8, "hang": 6, "lines": ["  a-"] },
+  { "text": "wordé", "width": 24, "hang": 0, "lines": ["  wordé"] },
+  {
+    "text": "with-hyphen… é longlonglonglonglongwith-hyphenword",
+    "width": 23,
+    "hang": 0,
+    "lines": ["  with-hyphen… é longlo", "nglonglonglongwith-hyph", "enword"]
+  },
+  {
+    "text": "…  \t …aéa…",
+    "width": 20,
+    "hang": 4,
+    "lines": ["  …        …aéa…"]
+  },
+  { "text": "…", "width": 21, "hang": 5, "lines": ["  …"] },
+  {
+    "text": "  longlonglonglonglong - -a  -",
+    "width": 25,
+    "hang": 4,
+    "lines": ["  longlonglonglonglong -", "    -a  -"]
+  },
+  {
+    "text": "with-hyphen …   ",
+    "width": 8,
+    "hang": 0,
+    "lines": ["  with-h", "yphen … "]
+  },
+  { "text": "\t  ", "width": 16, "hang": 3, "lines": [] },
+  {
+    "text": "\t…with-hyphen  …",
+    "width": 34,
+    "hang": 5,
+    "lines": ["          …with-hyphen  …"]
+  },
+  {
+    "text": "with-hyphené-\twith-hyphenword",
+    "width": 18,
+    "hang": 0,
+    "lines": ["  with-hyphené-", "with-hyphenword"]
+  },
+  { "text": "", "width": 33, "hang": 3, "lines": [] },
+  {
+    "text": "    longlonglonglonglong  -longlonglonglonglong…",
+    "width": 36,
+    "hang": 2,
+    "lines": ["      longlonglonglonglong", "  -longlonglonglonglong…"]
+  },
+  {
+    "text": "  élonglonglonglonglong     \t   -",
+    "width": 20,
+    "hang": 1,
+    "lines": ["    élonglonglonglon", " glong            -"]
+  },
+  {
+    "text": "  longlonglonglonglongwordé   \t\tlonglonglonglonglongééwith-hyphen",
+    "width": 28,
+    "hang": 6,
+    "lines": [
+      "    longlonglonglonglongword",
+      "      é             longlong",
+      "      longlonglongééwith-hyp",
+      "      hen"
+    ]
+  },
+  {
+    "text": "  a longlonglonglonglong a",
+    "width": 24,
+    "hang": 2,
+    "lines": ["  a longlonglonglonglong", "  a"]
+  },
+  {
+    "text": "  a-… with-hyphen…a\tlonglonglonglonglonglonglonglonglonglong",
+    "width": 39,
+    "hang": 0,
+    "lines": [
+      "    a-… with-hyphen…a     longlonglongl",
+      "onglonglonglonglonglonglong"
+    ]
+  },
+  { "text": "", "width": 34, "hang": 3, "lines": [] },
+  {
+    "text": "alonglonglonglonglong\t",
+    "width": 25,
+    "hang": 6,
+    "lines": ["  alonglonglonglonglong"]
+  },
+  {
+    "text": "-\tword …  longlonglonglonglong longlonglonglonglong",
+    "width": 19,
+    "hang": 3,
+    "lines": [
+      "  -       word …  l",
+      "   onglonglonglongl",
+      "   ong longlonglong",
+      "   longlong"
+    ]
+  },
+  { "text": " word  ", "width": 38, "hang": 0, "lines": ["   word"] },
+  { "text": "… --…", "width": 10, "hang": 5, "lines": ["  … --…"] },
+  { "text": "", "width": 21, "hang": 0, "lines": [] },
+  {
+    "text": "  word--……with-hyphenawith-hyphen  ",
+    "width": 14,
+    "hang": 2,
+    "lines": ["    word--……wi", "  th-hyphenawi", "  th-hyphen"]
+  },
+  {
+    "text": "with-hyphenélonglonglonglonglonglonglonglonglonglongwith-hyphenwith-hyphené",
+    "width": 30,
+    "hang": 5,
+    "lines": [
+      "  with-hyphenélonglonglonglong",
+      "     longlonglonglonglonglongw",
+      "     ith-hyphenwith-hyphené"
+    ]
+  },
+  {
+    "text": "\twith-hyphen a longlonglonglonglong longlonglonglonglonga -wordlonglonglonglonglong ",
+    "width": 9,
+    "hang": 0,
+    "lines": [
+      "   with-h",
+      "yphen a l",
+      "onglonglo",
+      "nglonglon",
+      "g longlon",
+      "glonglong",
+      "longa -wo",
+      "rdlonglon",
+      "glonglong",
+      "long"
+    ]
+  },
+  {
+    "text": "longlonglonglonglongé-\t\t\t-",
+    "width": 35,
+    "hang": 0,
+    "lines": ["  longlonglonglonglongé-", "-"]
+  },
+  {
+    "text": "\t  …word",
+    "width": 30,
+    "hang": 4,
+    "lines": ["            …word"]
+  },
+  {
+    "text": "…with-hyphenwordlonglonglonglonglong",
+    "width": 17,
+    "hang": 4,
+    "lines": ["  …with-hyphenwor", "    dlonglonglong", "    longlong"]
+  },
+  {
+    "text": "longlonglonglonglong\taaword longlonglonglonglong… longlonglonglonglong\twith-hyphen",
+    "width": 24,
+    "hang": 1,
+    "lines": [
+      "  longlonglonglonglong",
+      " aaword",
+      " longlonglonglonglong…",
+      " longlonglonglonglong",
+      " with-hyphen"
+    ]
+  },
+  { "text": "aword … ", "width": 13, "hang": 1, "lines": ["  aword … "] },
+  { "text": "-", "width": 17, "hang": 1, "lines": ["  -"] },
+  { "text": "-…\ta", "width": 13, "hang": 2, "lines": ["  -…      a"] },
+  {
+    "text": "-\tlonglonglonglonglongéaa   word",
+    "width": 20,
+    "hang": 6,
+    "lines": ["  -       longlonglo", "      nglonglongéaa", "       word"]
+  },
+  {
+    "text": "…\t- …longlonglonglonglongé ",
+    "width": 32,
+    "hang": 5,
+    "lines": ["  …       -", "     …longlonglonglonglongé"]
+  },
+  {
+    "text": "longlonglonglonglong  éa word- \twith-hyphené",
+    "width": 15,
+    "hang": 4,
+    "lines": [
+      "  longlonglongl",
+      "    onglong",
+      "    éa word-  w",
+      "    ith-hyphené"
+    ]
+  },
+  { "text": "awordé  \t", "width": 25, "hang": 4, "lines": ["  awordé"] },
+  {
+    "text": "élonglonglonglonglonglonglonglonglonglongé \t",
+    "width": 15,
+    "hang": 0,
+    "lines": ["  élonglonglong", "longlonglonglon", "glonglonglongé"]
+  },
+  {
+    "text": "with-hyphen  longlonglonglonglong  \t",
+    "width": 17,
+    "hang": 2,
+    "lines": ["  with-hyphen  lo", "  nglonglonglongl", "  ong"]
+  },
+  {
+    "text": "with-hyphenwith-hyphen ",
+    "width": 19,
+    "hang": 4,
+    "lines": ["  with-hyphenwith-h", "    yphen"]
+  },
+  {
+    "text": "with-hyphenawith-hyphen  ",
+    "width": 40,
+    "hang": 1,
+    "lines": ["  with-hyphenawith-hyphen"]
+  },
+  {
+    "text": "\t-word\t --é",
+    "width": 12,
+    "hang": 1,
+    "lines": ["  -word", " --é"]
+  },
+  {
+    "text": "word\twith-hyphen-longlonglonglonglong",
+    "width": 20,
+    "hang": 4,
+    "lines": ["  word    with-hyphe", "    n-longlonglonglo", "    nglong"]
+  },
+  { "text": " ", "width": 38, "hang": 5, "lines": [] },
+  {
+    "text": "  a\t---word",
+    "width": 8,
+    "hang": 2,
+    "lines": ["    a", "  ---wor", "  d"]
+  },
+  { "text": "word …é", "width": 14, "hang": 4, "lines": ["  word …é"] },
+  {
+    "text": "- …\t\twith-hyphen -   with-hyphen\t",
+    "width": 36,
+    "hang": 4,
+    "lines": ["  - …             with-hyphen -", "    with-hyphen"]
+  },
+  {
+    "text": "……a é longlonglonglonglong…é… \t\ta",
+    "width": 17,
+    "hang": 6,
+    "lines": ["  ……a é longlongl", "      onglonglong", "      …é…", "      a"]
+  },
+  { "text": "", "width": 9, "hang": 1, "lines": [] },
+  {
+    "text": "é…longlonglonglonglong…longlonglonglonglong wordéa  aword ",
+    "width": 33,
+    "hang": 4,
+    "lines": [
+      "  é…longlonglonglonglong…longlong",
+      "    longlonglong wordéa  aword "
+    ]
+  },
+  { "text": "word", "width": 28, "hang": 5, "lines": ["  word"] },
+  {
+    "text": " \tlonglonglonglonglongwordlonglonglonglonglong  longlonglonglonglongéé",
+    "width": 8,
+    "hang": 2,
+    "lines": [
+      "    long",
+      "  longlo",
+      "  nglong",
+      "  longwo",
+      "  rdlong",
+      "  longlo",
+      "  nglong",
+      "  long",
+      "  longlo",
+      "  nglong",
+      "  longlo",
+      "  ngéé"
+    ]
+  },
+  {
+    "text": "\tword with-hyphen…longlonglonglonglong  a longlonglonglonglong",
+    "width": 34,
+    "hang": 2,
+    "lines": [
+      "          word with-hyphen…longlon",
+      "  glonglonglong",
+      "  a longlonglonglonglong"
+    ]
+  },
+  {
+    "text": "-…  \twordé",
+    "width": 23,
+    "hang": 5,
+    "lines": ["  -…      wordé"]
+  },
+  { "text": "\t", "width": 37, "hang": 2, "lines": [] },
+  { "text": "…", "width": 12, "hang": 2, "lines": ["  …"] },
+  {
+    "text": "-longlonglonglonglong word   -é…longlonglonglonglongawith-hyphen  with-hyphen",
+    "width": 15,
+    "hang": 3,
+    "lines": [
+      "  -longlonglong",
+      "   longlong wor",
+      "   d   -é…longl",
+      "   onglonglongl",
+      "   ongawith-hyp",
+      "   hen",
+      "   with-hyphen"
+    ]
+  },
+  {
+    "text": "awith-hyphené",
+    "width": 16,
+    "hang": 6,
+    "lines": ["  awith-hyphené"]
+  },
+  {
+    "text": "longlonglonglonglongaé…with-hyphen",
+    "width": 22,
+    "hang": 2,
+    "lines": ["  longlonglonglonglong", "  aé…with-hyphen"]
+  },
+  {
+    "text": "longlonglonglonglong\t ",
+    "width": 20,
+    "hang": 2,
+    "lines": ["  longlonglonglonglo", "  ng    "]
+  },
+  {
+    "text": "éawith-hyphen  ",
+    "width": 9,
+    "hang": 4,
+    "lines": ["  éawith-", "    hyphe", "    n "]
+  },
+  { "text": "   ", "width": 14, "hang": 5, "lines": ["   "] },
+  {
+    "text": " aa\t a    longlonglonglonglongé",
+    "width": 28,
+    "hang": 4,
+    "lines": ["   aa      a", "     longlonglonglonglongé"]
+  },
+  {
+    "text": "\t-aéélonglonglonglonglong word\t longlonglonglonglong ",
+    "width": 9,
+    "hang": 3,
+    "lines": [
+      "   -aéélo",
+      "   nglong",
+      "   longlo",
+      "   nglong",
+      "   word",
+      "   longlo",
+      "   nglong",
+      "   longlo",
+      "   ng"
+    ]
+  },
+  { "text": "word", "width": 36, "hang": 6, "lines": ["  word"] },
+  { "text": "a  worda", "width": 25, "hang": 3, "lines": ["  a  worda"] },
+  {
+    "text": "longlonglonglonglong",
+    "width": 17,
+    "hang": 3,
+    "lines": ["  longlonglonglon", "   glong"]
+  },
+  {
+    "text": "a…- with-hyphen with-hyphen……a ",
+    "width": 21,
+    "hang": 3,
+    "lines": ["  a…- with-hyphen wit", "   h-hyphen……a"]
+  },
+  {
+    "text": "-awith-hyphené\t…\t-",
+    "width": 24,
+    "hang": 5,
+    "lines": ["  -awith-hyphené  …", "     -"]
+  },
+  { "text": "", "width": 20, "hang": 5, "lines": [] },
+  { "text": "-", "width": 35, "hang": 3, "lines": ["  -"] },
+  {
+    "text": "a    -wordéé\tlonglonglonglonglong…",
+    "width": 22,
+    "hang": 5,
+    "lines": ["  a    -wordéé    long", "     longlonglonglong…"]
+  },
+  {
+    "text": "longlonglonglonglongé-  ",
+    "width": 37,
+    "hang": 5,
+    "lines": ["  longlonglonglonglongé- "]
+  },
+  {
+    "text": "  longlonglonglonglonga-  ……  longlonglonglonglong …",
+    "width": 13,
+    "hang": 4,
+    "lines": [
+      "    longlongl",
+      "    onglonglo",
+      "    nga-  ……",
+      "    longlongl",
+      "    onglonglo",
+      "    ng …"
+    ]
+  },
+  { "text": "\t\t", "width": 35, "hang": 5, "lines": [] },
+  { "text": "aword\t… ", "width": 31, "hang": 6, "lines": ["  aword   … "] },
+  { "text": "   -  ", "width": 28, "hang": 4, "lines": ["     -"] },
+  {
+    "text": "éwith-hyphenwordwordlonglonglonglonglongwith-hyphen\t wordwith-hyphen",
+    "width": 9,
+    "hang": 6,
+    "lines": [
+      "  éwith-h",
+      "      yph",
+      "      enw",
+      "      ord",
+      "      wor",
+      "      dlo",
+      "      ngl",
+      "      ong",
+      "      lon",
+      "      glo",
+      "      ngl",
+      "      ong",
+      "      wit",
+      "      h-h",
+      "      yph",
+      "      en",
+      "      wor",
+      "      dwi",
+      "      th-",
+      "      hyp",
+      "      hen"
+    ]
+  },
+  {
+    "text": "with-hyphenword…éa \tlonglonglonglonglongé…",
+    "width": 32,
+    "hang": 5,
+    "lines": ["  with-hyphenword…éa", "     longlonglonglonglongé…"]
+  },
+  {
+    "text": "longlonglonglonglong a- word",
+    "width": 13,
+    "hang": 3,
+    "lines": ["  longlonglon", "   glonglong ", "   a- word"]
+  },
+  {
+    "text": " -…with-hyphenword… \t",
+    "width": 21,
+    "hang": 5,
+    "lines": ["   -…with-hyphenword…"]
+  },
+  {
+    "text": " …é-\t\tlonglonglonglonglongéwith-hyphen",
+    "width": 38,
+    "hang": 6,
+    "lines": ["   …é-", "      longlonglonglonglongéwith-hyphen"]
+  },
+  {
+    "text": "…word with-hyphen with-hyphen-…wordlonglonglonglonglong-a- ",
+    "width": 33,
+    "hang": 6,
+    "lines": [
+      "  …word with-hyphen with-hyphen-…",
+      "      wordlonglonglonglonglong-a-"
+    ]
+  },
+  { "text": "word", "width": 20, "hang": 1, "lines": ["  word"] },
+  { "text": "", "width": 30, "hang": 2, "lines": [] },
+  {
+    "text": " é  with-hyphenalonglonglonglonglong\t",
+    "width": 18,
+    "hang": 5,
+    "lines": ["   é  with-hyphena", "     longlonglongl", "     onglong"]
+  },
+  {
+    "text": "…longlonglonglonglongéalonglonglonglonglonglonglonglonglonglong \twordé-with-hyphen …",
+    "width": 35,
+    "hang": 2,
+    "lines": [
+      "  …longlonglonglonglongéalonglonglo",
+      "  nglonglonglonglonglonglonglong",
+      "  wordé-with-hyphen …"
+    ]
+  },
+  {
+    "text": "longlonglonglonglong\té  \t",
+    "width": 29,
+    "hang": 2,
+    "lines": ["  longlonglonglonglong    é "]
+  },
+  {
+    "text": "longlonglonglonglongéélonglonglonglonglongworda a",
+    "width": 29,
+    "hang": 4,
+    "lines": ["  longlonglonglonglongéélongl", "    onglonglonglongworda a"]
+  },
+  {
+    "text": "\t……\tlonglonglonglonglonglonglonglonglonglonglonglonglonglonglongé…with-hyphen……\t",
+    "width": 12,
+    "hang": 4,
+    "lines": [
+      "          ……",
+      "    longlong",
+      "    longlong",
+      "    longlong",
+      "    longlong",
+      "    longlong",
+      "    longlong",
+      "    longlong",
+      "    longé…wi",
+      "    th-hyphe",
+      "    n……"
+    ]
+  },
+  {
+    "text": "-word word longlonglonglonglongélonglonglonglonglong wordword-",
+    "width": 33,
+    "hang": 5,
+    "lines": [
+      "  -word word longlonglonglonglong",
+      "     élonglonglonglonglong",
+      "     wordword-"
+    ]
+  },
+  {
+    "text": "-with-hyphen-  …aé\téworda",
+    "width": 10,
+    "hang": 5,
+    "lines": ["  -with-hy", "     phen-", "     …aé", "     éword", "     a"]
+  },
+  { "text": " word", "width": 12, "hang": 0, "lines": ["   word"] },
+  {
+    "text": " -…é  with-hyphen",
+    "width": 39,
+    "hang": 3,
+    "lines": ["   -…é  with-hyphen"]
+  },
+  {
+    "text": " éwith-hyphen \t  with-hyphen   ",
+    "width": 12,
+    "hang": 0,
+    "lines": ["   éwith-hyp", "hen ", "with-hyphen"]
+  },
+  { "text": "é    -é……", "width": 30, "hang": 4, "lines": ["  é    -é……"] },
+  {
+    "text": " wordawith-hyphen……-  ",
+    "width": 38,
+    "hang": 1,
+    "lines": ["   wordawith-hyphen……-"]
+  },
+  {
+    "text": "-é\t word a",
+    "width": 15,
+    "hang": 2,
+    "lines": ["  -é", "  word a"]
+  },
+  { "text": "…", "width": 26, "hang": 3, "lines": ["  …"] },
+  {
+    "text": "\t-\t…  ",
+    "width": 24,
+    "hang": 4,
+    "lines": ["          -       …"]
+  },
+  {
+    "text": "é     word…  word  a",
+    "width": 31,
+    "hang": 5,
+    "lines": ["  é     word…  word  a"]
+  },
+  {
+    "text": "\twith-hyphen\t  éword",
+    "width": 17,
+    "hang": 2,
+    "lines": ["  with-hyphen", "  éword"]
+  },
+  {
+    "text": "\t with-hyphenlonglonglonglonglongé",
+    "width": 36,
+    "hang": 0,
+    "lines": ["   with-hyphenlonglonglonglonglongé"]
+  },
+  {
+    "text": "--with-hyphenlonglonglonglonglong-  ",
+    "width": 34,
+    "hang": 6,
+    "lines": ["  --with-hyphenlonglonglonglonglon", "      g-"]
+  },
+  {
+    "text": "with-hyphen…aword a word ",
+    "width": 30,
+    "hang": 0,
+    "lines": ["  with-hyphen…aword a word"]
+  },
+  { "text": "word word ", "width": 17, "hang": 4, "lines": ["  word word "] },
+  { "text": " aé ", "width": 11, "hang": 0, "lines": ["   aé "] },
+  {
+    "text": "a worda-with-hyphen ",
+    "width": 10,
+    "hang": 4,
+    "lines": ["  a worda-", "    with-h", "    yphen "]
+  },
+  { "text": "  -", "width": 35, "hang": 5, "lines": ["    -"] },
+  {
+    "text": " …  -longlonglonglonglonga",
+    "width": 34,
+    "hang": 5,
+    "lines": ["   …  -longlonglonglonglonga"]
+  },
+  {
+    "text": "wordwith-hyphena\t  ",
+    "width": 24,
+    "hang": 0,
+    "lines": ["  wordwith-hyphena"]
+  },
+  {
+    "text": "longlonglonglonglongwith-hyphen -worda  …",
+    "width": 37,
+    "hang": 2,
+    "lines": ["  longlonglonglonglongwith-hyphen", "  -worda  …"]
+  },
+  { "text": "word-", "width": 14, "hang": 5, "lines": ["  word-"] },
+  { "text": "é--…é", "width": 37, "hang": 4, "lines": ["  é--…é"] },
+  {
+    "text": "longlonglonglonglongwith-hyphené    …with-hyphen  a",
+    "width": 8,
+    "hang": 3,
+    "lines": [
+      "  longlo",
+      "   nglon",
+      "   glong",
+      "   longw",
+      "   ith-h",
+      "   yphen",
+      "   é  ",
+      "   …with",
+      "   -hyph",
+      "   en  a"
+    ]
+  },
+  {
+    "text": "--longlonglonglonglongawith-hyphenalonglonglonglonglong   -…",
+    "width": 21,
+    "hang": 2,
+    "lines": [
+      "  --longlonglonglongl",
+      "  ongawith-hyphenalon",
+      "  glonglonglonglong",
+      "   -…"
+    ]
+  },
+  {
+    "text": "with-hyphen …\t  a\tlonglonglonglonglonglonglonglonglonglong    ",
+    "width": 27,
+    "hang": 4,
+    "lines": [
+      "  with-hyphen …     a     l",
+      "    onglonglonglonglonglong",
+      "    longlonglonglong   "
+    ]
+  },
+  {
+    "text": "…\tlonglonglonglonglongwith-hyphenword \t…longlonglonglonglongword…",
+    "width": 16,
+    "hang": 2,
+    "lines": [
+      "  …       longlo",
+      "  nglonglonglong",
+      "  with-hyphenwor",
+      "  d     …longlon",
+      "  glonglonglongw",
+      "  ord…"
+    ]
+  },
+  {
+    "text": "…-…with-hyphen… é  ",
+    "width": 40,
+    "hang": 3,
+    "lines": ["  …-…with-hyphen… é"]
+  },
+  {
+    "text": "with-hyphen…with-hyphen a…\t\t…  \t",
+    "width": 24,
+    "hang": 4,
+    "lines": ["  with-hyphen…with-hyphe", "    n a…", "    …  "]
+  },
+  {
+    "text": "longlonglonglonglong…-with-hyphenéa",
+    "width": 21,
+    "hang": 4,
+    "lines": ["  longlonglonglonglon", "    g…-with-hyphenéa"]
+  },
+  {
+    "text": "longlonglonglonglong",
+    "width": 33,
+    "hang": 4,
+    "lines": ["  longlonglonglonglong"]
+  },
+  {
+    "text": "wordwith-hyphen",
+    "width": 30,
+    "hang": 0,
+    "lines": ["  wordwith-hyphen"]
+  },
+  {
+    "text": "\t\té  \t  with-hyphenlonglonglonglonglong… ",
+    "width": 19,
+    "hang": 3,
+    "lines": [
+      "                  é",
+      "   with-hyphenlongl",
+      "   onglonglonglong…"
+    ]
+  },
+  {
+    "text": "with-hyphenwith-hyphenwith-hyphen",
+    "width": 36,
+    "hang": 3,
+    "lines": ["  with-hyphenwith-hyphenwith-hyphen"]
+  },
+  {
+    "text": "éa\t  longlonglonglonglong\t-\t aalonglonglonglonglong ",
+    "width": 21,
+    "hang": 1,
+    "lines": [
+      "  éa        longlongl",
+      " onglonglong  -",
+      " aalonglonglonglonglo",
+      " ng"
+    ]
+  },
+  {
+    "text": "word  -with-hyphenwith-hyphen-    ",
+    "width": 14,
+    "hang": 1,
+    "lines": ["  word  -with-", " hyphenwith-hy", " phen-   "]
+  },
+  { "text": "", "width": 21, "hang": 0, "lines": [] },
+  {
+    "text": " word-wordlonglonglonglonglong\t\t",
+    "width": 32,
+    "hang": 0,
+    "lines": ["   word-wordlonglonglonglonglong"]
+  },
+  { "text": "", "width": 34, "hang": 0, "lines": [] },
+  {
+    "text": "with-hyphenlonglonglonglonglong-\t  ",
+    "width": 30,
+    "hang": 2,
+    "lines": ["  with-hyphenlonglonglonglongl", "  ong-"]
+  },
+  {
+    "text": "word…-… longlonglonglonglonglonglonglonglonglong\twith-hyphen",
+    "width": 18,
+    "hang": 4,
+    "lines": [
+      "  word…-… longlong",
+      "    longlonglonglo",
+      "    nglonglonglong",
+      "    long",
+      "    with-hyphen"
+    ]
+  },
+  { "text": "é\t   ", "width": 12, "hang": 6, "lines": ["  é       "] },
+  {
+    "text": "a…word-longlonglonglonglong  longlonglonglonglongé",
+    "width": 19,
+    "hang": 2,
+    "lines": [
+      "  a…word-longlonglo",
+      "  nglonglong  longl",
+      "  onglonglonglongé"
+    ]
+  },
+  {
+    "text": "  \t  \t é-with-hyphenalonglonglonglonglong-  ",
+    "width": 39,
+    "hang": 0,
+    "lines": ["    ", " é-with-hyphenalonglonglonglonglong- "]
+  },
+  {
+    "text": "longlonglonglonglong  alonglonglonglonglong longlonglonglonglong   wordwith-hyphen",
+    "width": 25,
+    "hang": 4,
+    "lines": [
+      "  longlonglonglonglong  a",
+      "    longlonglonglonglong ",
+      "    longlonglonglonglong ",
+      "    wordwith-hyphen"
+    ]
+  },
+  {
+    "text": "  …word… longlonglonglonglong",
+    "width": 15,
+    "hang": 3,
+    "lines": ["    …word… long", "   longlonglong", "   long"]
+  },
+  {
+    "text": "with-hyphen…worda\t…   with-hyphené",
+    "width": 13,
+    "hang": 4,
+    "lines": ["  with-hyphen", "    …worda", "    …   with-", "    hyphené"]
+  },
+  { "text": " ", "width": 30, "hang": 6, "lines": [] },
+  { "text": "- a …", "width": 27, "hang": 0, "lines": ["  - a …"] },
+  { "text": "", "width": 21, "hang": 2, "lines": [] },
+  {
+    "text": "longlonglonglonglongwith-hyphen…with-hyphenwith-hyphené",
+    "width": 39,
+    "hang": 4,
+    "lines": [
+      "  longlonglonglonglongwith-hyphen…with-",
+      "    hyphenwith-hyphené"
+    ]
+  },
+  { "text": "\t", "width": 25, "hang": 6, "lines": [] },
+  {
+    "text": "with-hyphenalonglonglonglonglong…with-hyphenwith-hyphenalonglonglonglonglong",
+    "width": 10,
+    "hang": 5,
+    "lines": [
+      "  with-hyp",
+      "     henal",
+      "     onglo",
+      "     nglon",
+      "     glong",
+      "     long…",
+      "     with-",
+      "     hyphe",
+      "     nwith",
+      "     -hyph",
+      "     enalo",
+      "     nglon",
+      "     glong",
+      "     longl",
+      "     ong"
+    ]
+  },
+  {
+    "text": "a…word  \télonglonglonglonglong  -",
+    "width": 22,
+    "hang": 4,
+    "lines": ["  a…word          élon", "    glonglonglonglong", "    -"]
+  },
+  {
+    "text": "    -wordé\twith-hyphen\t\t",
+    "width": 35,
+    "hang": 2,
+    "lines": ["      -wordé      with-hyphen"]
+  },
+  {
+    "text": "alonglonglonglonglonglonglonglonglonglongword longlonglonglonglong",
+    "width": 25,
+    "hang": 2,
+    "lines": [
+      "  alonglonglonglonglonglo",
+      "  nglonglonglonglongword",
+      "  longlonglonglonglong"
+    ]
+  },
+  {
+    "text": "wordwith-hyphen  -é a ",
+    "width": 13,
+    "hang": 0,
+    "lines": ["  wordwith-hy", "phen  -é a"]
+  },
+  {
+    "text": "awith-hyphené",
+    "width": 23,
+    "hang": 3,
+    "lines": ["  awith-hyphené"]
+  },
+  { "text": " aé  ", "width": 11, "hang": 6, "lines": ["   aé"] },
+  {
+    "text": "    with-hyphena",
+    "width": 25,
+    "hang": 6,
+    "lines": ["      with-hyphena"]
+  },
+  { "text": "", "width": 28, "hang": 3, "lines": [] },
+  { "text": "\t", "width": 27, "hang": 0, "lines": [] },
+  {
+    "text": "é …longlonglonglonglongé\tlonglonglonglonglonglonglonglonglonglong  ",
+    "width": 15,
+    "hang": 5,
+    "lines": [
+      "  é …longlonglo",
+      "     nglonglong",
+      "     é        l",
+      "     onglonglon",
+      "     glonglongl",
+      "     onglonglon",
+      "     glonglong"
+    ]
+  },
+  {
+    "text": " longlonglonglonglong\t",
+    "width": 38,
+    "hang": 0,
+    "lines": ["   longlonglonglonglong"]
+  },
+  {
+    "text": "word…éaword\tlonglonglonglonglong …a\t",
+    "width": 24,
+    "hang": 1,
+    "lines": ["  word…éaword", " longlonglonglonglong …a"]
+  },
+  { "text": "    a ", "width": 27, "hang": 6, "lines": ["      a"] },
+  { "text": "…", "width": 37, "hang": 1, "lines": ["  …"] },
+  {
+    "text": "wordwordawith-hyphen-  ",
+    "width": 30,
+    "hang": 6,
+    "lines": ["  wordwordawith-hyphen-"]
+  },
+  { "text": "-  \t…", "width": 17, "hang": 1, "lines": ["  -       …"] },
+  {
+    "text": "a\t --\t-aalonglonglonglonglonglonglonglonglonglongwith-hyphen …",
+    "width": 23,
+    "hang": 6,
+    "lines": [
+      "  a        --     -aalo",
+      "      nglonglonglonglon",
+      "      glonglonglonglong",
+      "      longwith-hyphen …"
+    ]
+  },
+  {
+    "text": "wordalonglonglonglonglonglonglonglonglonglongé\té-   é-",
+    "width": 30,
+    "hang": 6,
+    "lines": [
+      "  wordalonglonglonglonglonglon",
+      "      glonglonglonglongé  é-",
+      "      é-"
+    ]
+  },
+  { "text": "  ", "width": 11, "hang": 0, "lines": [] },
+  {
+    "text": "  with-hyphen word  - \twith-hyphena ",
+    "width": 27,
+    "hang": 1,
+    "lines": ["    with-hyphen word  - ", " with-hyphena"]
+  },
+  {
+    "text": "……\twordword",
+    "width": 34,
+    "hang": 1,
+    "lines": ["  ……      wordword"]
+  },
+  {
+    "text": " wordlonglonglonglonglong wordwith-hyphen…é \twith-hyphen…",
+    "width": 28,
+    "hang": 1,
+    "lines": [
+      "   wordlonglonglonglonglong",
+      " wordwith-hyphen…é",
+      " with-hyphen…"
+    ]
+  },
+  {
+    "text": "awith-hyphen  longlonglonglonglongwordé  \t… word\twith-hyphenlonglonglonglonglong",
+    "width": 31,
+    "hang": 4,
+    "lines": [
+      "  awith-hyphen",
+      "    longlonglonglonglongwordé",
+      "    … word  with-hyphenlonglong",
+      "    longlonglong"
+    ]
+  },
+  { "text": "é-", "width": 23, "hang": 3, "lines": ["  é-"] },
+  { "text": "…   ", "width": 13, "hang": 3, "lines": ["  …"] },
+  { "text": "a-\taaé", "width": 28, "hang": 0, "lines": ["  a-      aaé"] },
+  {
+    "text": "with-hyphen with-hyphen\t longlonglonglonglong",
+    "width": 14,
+    "hang": 1,
+    "lines": ["  with-hyphen ", " with-hyphen ", " longlonglongl", " onglong"]
+  },
+  {
+    "text": "longlonglonglonglong\t…a    a longlonglonglonglong-",
+    "width": 19,
+    "hang": 6,
+    "lines": [
+      "  longlonglonglongl",
+      "      ong    …a",
+      "        a longlongl",
+      "      onglonglong-"
+    ]
+  },
+  {
+    "text": "with-hyphen",
+    "width": 11,
+    "hang": 5,
+    "lines": ["  with-hyph", "     en"]
+  },
+  { "text": "", "width": 25, "hang": 3, "lines": [] },
+  {
+    "text": "\tlonglonglonglonglong\t",
+    "width": 34,
+    "hang": 0,
+    "lines": ["          longlonglonglonglong"]
+  },
+  { "text": "é word-é\t", "width": 14, "hang": 6, "lines": ["  é word-é"] },
+  { "text": "  word", "width": 30, "hang": 0, "lines": ["    word"] },
+  {
+    "text": "  longlonglonglonglong …aélonglonglonglonglong-with-hyphen\t  worda…",
+    "width": 20,
+    "hang": 4,
+    "lines": [
+      "    longlonglonglong",
+      "    long …aélonglong",
+      "    longlonglong-wit",
+      "    h-hyphen",
+      "    worda…"
+    ]
+  },
+  {
+    "text": "word   \t -wordlonglonglonglonglong",
+    "width": 36,
+    "hang": 3,
+    "lines": ["  word     -wordlonglonglonglonglong"]
+  },
+  {
+    "text": "word… wordwith-hyphen   word",
+    "width": 19,
+    "hang": 3,
+    "lines": ["  word… wordwith-hy", "   phen   word"]
+  },
+  {
+    "text": "ééwith-hyphen… a…--…-word  ",
+    "width": 28,
+    "hang": 6,
+    "lines": ["  ééwith-hyphen… a…--…-word"]
+  },
+  {
+    "text": "éword  a -word…a- a\t",
+    "width": 21,
+    "hang": 0,
+    "lines": ["  éword  a -word…a- a"]
+  },
+  { "text": " \t  ", "width": 40, "hang": 4, "lines": ["   "] },
+  { "text": " ", "width": 18, "hang": 1, "lines": [] },
+  {
+    "text": "with-hyphen…é-   ",
+    "width": 13,
+    "hang": 5,
+    "lines": ["  with-hyphen", "     …é-"]
+  },
+  {
+    "text": "with-hyphen\t…a",
+    "width": 29,
+    "hang": 1,
+    "lines": ["  with-hyphen     …a"]
+  },
+  {
+    "text": "a  é \t\t …with-hyphen  \t",
+    "width": 12,
+    "hang": 6,
+    "lines": ["  a  é", "      …with-", "      hyphen"]
+  },
+  {
+    "text": "   with-hyphen…élonglonglonglonglongwith-hyphen",
+    "width": 37,
+    "hang": 3,
+    "lines": ["     with-hyphen…élonglonglonglonglon", "   gwith-hyphen"]
+  },
+  {
+    "text": "a…longlonglonglonglongwordlonglonglonglonglongaéa",
+    "width": 24,
+    "hang": 3,
+    "lines": [
+      "  a…longlonglonglonglong",
+      "   wordlonglonglonglongl",
+      "   ongaéa"
+    ]
+  },
+  {
+    "text": "wordword wordword … - ",
+    "width": 24,
+    "hang": 4,
+    "lines": ["  wordword wordword … -"]
+  },
+  {
+    "text": "longlonglonglonglongalonglonglonglonglong  --a-a……word  word",
+    "width": 18,
+    "hang": 0,
+    "lines": [
+      "  longlonglonglong",
+      "longalonglonglongl",
+      "onglong",
+      "--a-a……word  word"
+    ]
+  },
+  {
+    "text": "-with-hyphena… a-   \tlonglonglonglonglongé\t",
+    "width": 24,
+    "hang": 2,
+    "lines": ["  -with-hyphena… a-", "  longlonglonglonglongé"]
+  },
+  {
+    "text": "with-hyphen-wordwordwith-hyphené\té  wordaa ",
+    "width": 36,
+    "hang": 3,
+    "lines": ["  with-hyphen-wordwordwith-hyphené", "   é  wordaa"]
+  },
+  {
+    "text": "\t word…éa longlonglonglonglongword…word",
+    "width": 31,
+    "hang": 6,
+    "lines": ["           word…éa longlonglong", "      longlongword…word"]
+  },
+  {
+    "text": "wordé   word……longlonglonglonglongé",
+    "width": 40,
+    "hang": 4,
+    "lines": ["  wordé   word……longlonglonglonglongé"]
+  },
+  {
+    "text": " longlonglonglonglong ",
+    "width": 40,
+    "hang": 4,
+    "lines": ["   longlonglonglonglong"]
+  },
+  { "text": "", "width": 26, "hang": 1, "lines": [] },
+  {
+    "text": "éwith-hyphena",
+    "width": 25,
+    "hang": 5,
+    "lines": ["  éwith-hyphena"]
+  },
+  {
+    "text": "  word  …with-hyphen éa--…longlonglonglonglong-longlonglonglonglong",
+    "width": 9,
+    "hang": 1,
+    "lines": [
+      "    word",
+      " …with-hy",
+      " phen éa-",
+      " -…longlo",
+      " nglonglo",
+      " nglong-l",
+      " onglongl",
+      " onglongl",
+      " ong"
+    ]
+  },
+  {
+    "text": "    …é with-hyphen…with-hyphen\t",
+    "width": 39,
+    "hang": 6,
+    "lines": ["      …é with-hyphen…with-hyphen"]
+  },
+  {
+    "text": "……\té\talonglonglonglonglongwith-hyphen  wordaa",
+    "width": 20,
+    "hang": 1,
+    "lines": [
+      "  ……      é       al",
+      " onglonglonglonglong",
+      " with-hyphen  wordaa"
+    ]
+  },
+  {
+    "text": "a\téé  longlonglonglonglong-\t-",
+    "width": 32,
+    "hang": 5,
+    "lines": ["  a       éé", "     longlonglonglonglong-", "     -"]
+  },
+  {
+    "text": "longlonglonglonglong -a\t…-alonglonglonglonglong-   ",
+    "width": 36,
+    "hang": 6,
+    "lines": ["  longlonglonglonglong -a", "      …-alonglonglonglonglong-  "]
+  },
+  { "text": "é", "width": 39, "hang": 4, "lines": ["  é"] },
+  {
+    "text": "longlonglonglonglong\t\twith-hyphen\t…é ",
+    "width": 17,
+    "hang": 2,
+    "lines": ["  longlonglonglon", "  glong", "  with-hyphen", "  …é"]
+  },
+  {
+    "text": "   with-hyphenword",
+    "width": 15,
+    "hang": 5,
+    "lines": ["     with-hyphe", "     nword"]
+  },
+  { "text": "", "width": 36, "hang": 3, "lines": [] },
+  {
+    "text": "with-hyphenwordwith-hyphen ",
+    "width": 15,
+    "hang": 3,
+    "lines": ["  with-hyphenwo", "   rdwith-hyphe", "   n"]
+  },
+  { "text": " ", "width": 21, "hang": 2, "lines": [] },
+  {
+    "text": "with-hyphen  with-hyphen…",
+    "width": 17,
+    "hang": 6,
+    "lines": ["  with-hyphen", "      with-hyphen", "      …"]
+  },
+  { "text": "-é-", "width": 28, "hang": 5, "lines": ["  -é-"] },
+  { "text": "…é…", "width": 16, "hang": 5, "lines": ["  …é…"] },
+  {
+    "text": "longlonglonglonglongword",
+    "width": 25,
+    "hang": 6,
+    "lines": ["  longlonglonglonglongwor", "      d"]
+  },
+  {
+    "text": "-with-hyphenwith-hyphen…aéé\té-",
+    "width": 12,
+    "hang": 0,
+    "lines": ["  -with-hyph", "enwith-hyphe", "n…aéé     é-"]
+  },
+  { "text": "…", "width": 37, "hang": 6, "lines": ["  …"] },
+  { "text": "-…", "width": 33, "hang": 0, "lines": ["  -…"] },
+  {
+    "text": "      élonglonglonglonglongwordwith-hyphen",
+    "width": 26,
+    "hang": 3,
+    "lines": ["        élonglonglonglongl", "   ongwordwith-hyphen"]
+  },
+  {
+    "text": "with-hyphen   with-hyphenwith-hyphenwith-hyphen with-hyphen",
+    "width": 34,
+    "hang": 1,
+    "lines": [
+      "  with-hyphen   with-hyphenwith-hy",
+      " phenwith-hyphen with-hyphen"
+    ]
+  },
+  {
+    "text": "-wordlonglonglonglonglong",
+    "width": 37,
+    "hang": 2,
+    "lines": ["  -wordlonglonglonglonglong"]
+  },
+  {
+    "text": "\t  …-  …é\té\té a ",
+    "width": 8,
+    "hang": 6,
+    "lines": ["      …-", "      …é", "      é", "      é", "      a "]
+  },
+  {
+    "text": "wordword…longlonglonglonglonglonglonglonglonglong  longlonglonglonglong aa",
+    "width": 40,
+    "hang": 0,
+    "lines": [
+      "  wordword…longlonglonglonglonglonglongl",
+      "onglonglong  longlonglonglonglong aa"
+    ]
+  },
+  { "text": "", "width": 36, "hang": 4, "lines": [] },
+  {
+    "text": " …  with-hyphenword… ",
+    "width": 12,
+    "hang": 3,
+    "lines": ["   …  with-h", "   yphenword", "   …"]
+  },
+  {
+    "text": "with-hyphenwordwordlonglonglonglonglong-worda",
+    "width": 27,
+    "hang": 3,
+    "lines": ["  with-hyphenwordwordlonglo", "   nglonglonglong-worda"]
+  },
+  {
+    "text": "  --longlonglonglonglong    …-a… \twith-hyphen  ",
+    "width": 13,
+    "hang": 0,
+    "lines": ["    --longlon", "glonglonglong", "…-a… ", "with-hyphen"]
+  },
+  {
+    "text": " é-  longlonglonglonglong\t…  longlonglonglonglong-     ",
+    "width": 29,
+    "hang": 6,
+    "lines": [
+      "   é-  longlonglonglonglong",
+      "      …",
+      "      longlonglonglonglong-"
+    ]
+  },
+  { "text": "\tword", "width": 27, "hang": 6, "lines": ["          word"] },
+  {
+    "text": "  longlonglonglonglong",
+    "width": 18,
+    "hang": 3,
+    "lines": ["    longlonglonglo", "   nglong"]
+  },
+  {
+    "text": "…aword  \t…",
+    "width": 37,
+    "hang": 3,
+    "lines": ["  …aword          …"]
+  },
+  {
+    "text": "  with-hyphen … ",
+    "width": 17,
+    "hang": 5,
+    "lines": ["    with-hyphen …"]
+  },
+  { "text": "", "width": 22, "hang": 1, "lines": [] },
+  {
+    "text": "a- longlonglonglonglong",
+    "width": 37,
+    "hang": 5,
+    "lines": ["  a- longlonglonglonglong"]
+  },
+  {
+    "text": "é-word\tlonglonglonglonglongawith-hyphenaa   with-hyphenéé",
+    "width": 8,
+    "hang": 5,
+    "lines": [
+      "  é-word",
+      "     lon",
+      "     glo",
+      "     ngl",
+      "     ong",
+      "     lon",
+      "     glo",
+      "     nga",
+      "     wit",
+      "     h-h",
+      "     yph",
+      "     ena",
+      "     a",
+      "     wit",
+      "     h-h",
+      "     yph",
+      "     ené",
+      "     é"
+    ]
+  },
+  {
+    "text": "\twith-hyphenwith-hyphen word\tlonglonglonglonglong",
+    "width": 38,
+    "hang": 2,
+    "lines": ["          with-hyphenwith-hyphen word", "  longlonglonglonglong"]
+  },
+  {
+    "text": "  word longlonglonglonglongé-aword…----with-hyphen",
+    "width": 13,
+    "hang": 6,
+    "lines": [
+      "    word long",
+      "      longlon",
+      "      glonglo",
+      "      ngé-awo",
+      "      rd…----",
+      "      with-hy",
+      "      phen"
+    ]
+  },
+  {
+    "text": "a -éaword ……",
+    "width": 34,
+    "hang": 3,
+    "lines": ["  a -éaword ……"]
+  },
+  { "text": "with-hyphen", "width": 23, "hang": 2, "lines": ["  with-hyphen"] },
+  {
+    "text": "\tword\t  -with-hyphenword",
+    "width": 37,
+    "hang": 2,
+    "lines": ["          word      -with-hyphenword"]
+  },
+  {
+    "text": "aéword   longlonglonglonglong  a",
+    "width": 20,
+    "hang": 3,
+    "lines": ["  aéword   longlongl", "   onglonglong  a"]
+  },
+  {
+    "text": " with-hyphenword\t",
+    "width": 37,
+    "hang": 0,
+    "lines": ["   with-hyphenword"]
+  },
+  {
+    "text": "\t  …longlonglonglonglonga\té…é   é",
+    "width": 26,
+    "hang": 6,
+    "lines": ["  …longlonglonglonglonga", "      é…é   é"]
+  },
+  {
+    "text": "éwith-hyphen\téa   ",
+    "width": 10,
+    "hang": 6,
+    "lines": ["  éwith-hy", "      phen", "      éa"]
+  },
+  {
+    "text": "with-hyphenawith-hyphen",
+    "width": 18,
+    "hang": 0,
+    "lines": ["  with-hyphenawith", "-hyphen"]
+  },
+  { "text": " - ", "width": 10, "hang": 5, "lines": ["   - "] },
+  {
+    "text": "é…awith-hyphen- a",
+    "width": 23,
+    "hang": 4,
+    "lines": ["  é…awith-hyphen- a"]
+  },
+  {
+    "text": "longlonglonglonglongwordword a…",
+    "width": 39,
+    "hang": 0,
+    "lines": ["  longlonglonglonglongwordword a…"]
+  },
+  {
+    "text": "-longlonglonglonglongwordlonglonglonglonglong-élonglonglonglonglong  ",
+    "width": 33,
+    "hang": 2,
+    "lines": [
+      "  -longlonglonglonglongwordlonglo",
+      "  nglonglonglong-élonglonglonglon",
+      "  glong "
+    ]
+  },
+  {
+    "text": "   \t  a   …with-hyphena -\t",
+    "width": 13,
+    "hang": 3,
+    "lines": ["            a", "   …with-hyph", "   ena -"]
+  },
+  {
+    "text": "with-hyphen…-word  \t…é …longlonglonglonglong  ",
+    "width": 38,
+    "hang": 3,
+    "lines": ["  with-hyphen…-word       …é", "   …longlonglonglonglong"]
+  },
+  {
+    "text": "é\tawith-hyphenlonglonglonglonglong…éwith-hyphen-worda",
+    "width": 23,
+    "hang": 2,
+    "lines": [
+      "  é       awith-hyphenl",
+      "  onglonglonglonglong…é",
+      "  with-hyphen-worda"
+    ]
+  },
+  {
+    "text": "longlonglonglonglongwith-hyphen -aword",
+    "width": 24,
+    "hang": 5,
+    "lines": ["  longlonglonglonglongwi", "     th-hyphen -aword"]
+  },
+  {
+    "text": "  with-hyphena",
+    "width": 25,
+    "hang": 6,
+    "lines": ["    with-hyphena"]
+  },
+  {
+    "text": " a  … awith-hyphen",
+    "width": 37,
+    "hang": 3,
+    "lines": ["   a  … awith-hyphen"]
+  },
+  { "text": " é …-…", "width": 35, "hang": 0, "lines": ["   é …-…"] },
+  {
+    "text": "… é   with-hyphen\taé …\t   ",
+    "width": 18,
+    "hang": 4,
+    "lines": ["  … é", "    with-hyphen", "    aé …     "]
+  },
+  {
+    "text": "é a…wordlonglonglonglonglonglonglonglonglonglonga ",
+    "width": 33,
+    "hang": 4,
+    "lines": ["  é a…wordlonglonglonglonglonglon", "    glonglonglonglonga"]
+  },
+  { "text": "word", "width": 27, "hang": 5, "lines": ["  word"] },
+  { "text": "    -…", "width": 32, "hang": 2, "lines": ["      -…"] },
+  { "text": "…   ", "width": 39, "hang": 6, "lines": ["  …  "] },
+  {
+    "text": "  \t …   -  longlonglonglonglonglonglonglonglonglong",
+    "width": 30,
+    "hang": 6,
+    "lines": [
+      "           …   -  longlonglong",
+      "      longlonglonglonglonglong",
+      "      long"
+    ]
+  },
+  {
+    "text": "longlonglonglonglong\t… \t--with-hyphenlonglonglonglonglong…-  ",
+    "width": 14,
+    "hang": 0,
+    "lines": [
+      "  longlonglong",
+      "longlong    … ",
+      "--with-hyphenl",
+      "onglonglonglon",
+      "glong…-"
+    ]
+  },
+  { "text": "é ", "width": 13, "hang": 3, "lines": ["  é"] },
+  {
+    "text": "a  …é wordwith-hyphen longlonglonglonglonglonglonglonglonglongaé…",
+    "width": 20,
+    "hang": 5,
+    "lines": [
+      "  a",
+      "     …é wordwith-hyp",
+      "     hen longlonglon",
+      "     glonglonglonglo",
+      "     nglonglonglonga",
+      "     é…"
+    ]
+  },
+  {
+    "text": "…longlonglonglonglongwith-hyphen",
+    "width": 11,
+    "hang": 5,
+    "lines": [
+      "  …longlong",
+      "     longlo",
+      "     nglong",
+      "     with-h",
+      "     yphen"
+    ]
+  },
+  { "text": "", "width": 36, "hang": 4, "lines": [] },
+  {
+    "text": " …a-\télonglonglonglonglong with-hyphen ",
+    "width": 28,
+    "hang": 1,
+    "lines": ["   …a-    élonglonglonglongl", " ong with-hyphen"]
+  },
+  { "text": "    \t", "width": 15, "hang": 4, "lines": [] },
+  {
+    "text": "with-hyphenwith-hyphenawordwith-hyphen… …with-hyphena…\t",
+    "width": 35,
+    "hang": 3,
+    "lines": ["  with-hyphenwith-hyphenawordwith-h", "   yphen… …with-hyphena…"]
+  },
+  {
+    "text": "alonglonglonglonglongéworda-longlonglonglonglong",
+    "width": 39,
+    "hang": 1,
+    "lines": ["  alonglonglonglonglongéworda-longlongl", " onglonglong"]
+  },
+  { "text": " ", "width": 20, "hang": 0, "lines": [] },
+  {
+    "text": "longlonglonglonglong  a …",
+    "width": 34,
+    "hang": 0,
+    "lines": ["  longlonglonglonglong  a …"]
+  },
+  { "text": "", "width": 17, "hang": 6, "lines": [] },
+  {
+    "text": "  … a     longlonglonglonglonglonglonglonglonglong…-…",
+    "width": 12,
+    "hang": 6,
+    "lines": [
+      "    … a  ",
+      "      longlo",
+      "      nglong",
+      "      longlo",
+      "      nglong",
+      "      longlo",
+      "      nglong",
+      "      long…-",
+      "      …"
+    ]
+  },
+  { "text": "-\t", "width": 15, "hang": 6, "lines": ["  -"] },
+  {
+    "text": "-  awordlonglonglonglonglonglonglonglonglonglong",
+    "width": 22,
+    "hang": 2,
+    "lines": ["  -  awordlonglonglong", "  longlonglonglonglong", "  longlong"]
+  },
+  { "text": "", "width": 17, "hang": 3, "lines": [] },
+  { "text": " word", "width": 40, "hang": 2, "lines": ["   word"] },
+  {
+    "text": "with-hyphené",
+    "width": 33,
+    "hang": 3,
+    "lines": ["  with-hyphené"]
+  },
+  {
+    "text": "  longlonglonglonglongawith-hyphenwordé  -alonglonglonglonglong…",
+    "width": 23,
+    "hang": 4,
+    "lines": [
+      "    longlonglonglonglon",
+      "    gawith-hyphenwordé",
+      "    -alonglonglonglongl",
+      "    ong…"
+    ]
+  },
+  {
+    "text": "wordaéwith-hyphenwith-hyphena  with-hyphenword  a  ",
+    "width": 18,
+    "hang": 2,
+    "lines": [
+      "  wordaéwith-hyphe",
+      "  nwith-hyphena",
+      "  with-hyphenword",
+      "  a"
+    ]
+  },
+  {
+    "text": "alonglonglonglonglonglonglonglonglonglongword-éwith-hyphen\tlonglonglonglonglong",
+    "width": 20,
+    "hang": 6,
+    "lines": [
+      "  alonglonglonglongl",
+      "      onglonglonglon",
+      "      glonglongword-",
+      "      éwith-hyphen",
+      "      longlonglonglo",
+      "      nglong"
+    ]
+  },
+  {
+    "text": "word  longlonglonglonglonga …with-hyphen",
+    "width": 37,
+    "hang": 2,
+    "lines": ["  word  longlonglonglonglonga", "  …with-hyphen"]
+  },
+  {
+    "text": "-longlonglonglonglongwordlonglonglonglonglong\té  é",
+    "width": 25,
+    "hang": 6,
+    "lines": [
+      "  -longlonglonglonglongwo",
+      "      rdlonglonglonglongl",
+      "      ong   é  é"
+    ]
+  },
+  {
+    "text": "longlonglonglonglongwith-hyphen-a",
+    "width": 30,
+    "hang": 0,
+    "lines": ["  longlonglonglonglongwith-hyp", "hen-a"]
+  },
+  { "text": " \taa", "width": 27, "hang": 6, "lines": ["          aa"] },
+  {
+    "text": "  -aawith-hyphenwith-hyphenwith-hyphené",
+    "width": 16,
+    "hang": 3,
+    "lines": ["    -aawith-hyph", "   enwith-hyphen", "   with-hyphené"]
+  },
+  {
+    "text": "  élonglonglonglonglonga longlonglonglonglong-a  \t word ",
+    "width": 27,
+    "hang": 6,
+    "lines": [
+      "    élonglonglonglonglonga ",
+      "      longlonglonglonglong-",
+      "      a          word"
+    ]
+  },
+  { "text": "", "width": 39, "hang": 0, "lines": [] },
+  { "text": "a", "width": 24, "hang": 2, "lines": ["  a"] },
+  { "text": " a  \t", "width": 30, "hang": 6, "lines": ["   a"] },
+  {
+    "text": "   \t \t…",
+    "width": 29,
+    "hang": 5,
+    "lines": ["                  …"]
+  },
+  {
+    "text": "  -é  \t  with-hyphen\t  é…-word",
+    "width": 34,
+    "hang": 2,
+    "lines": ["    -é      with-hyphen", "  é…-word"]
+  },
+  {
+    "text": " wordé a\t\t éwordé",
+    "width": 38,
+    "hang": 4,
+    "lines": ["   wordé a                 éwordé"]
+  },
+  {
+    "text": "longlonglonglonglongwith-hyphen… with-hyphen-",
+    "width": 34,
+    "hang": 6,
+    "lines": ["  longlonglonglonglongwith-hyphen…", "      with-hyphen-"]
+  },
+  {
+    "text": "-…with-hyphenwith-hyphenword aéawith-hyphen\t",
+    "width": 12,
+    "hang": 5,
+    "lines": [
+      "  -…with-hyp",
+      "     henwith",
+      "     -hyphen",
+      "     word aé",
+      "     awith-h",
+      "     yphen"
+    ]
+  },
+  {
+    "text": "\twith-hyphen\t  -longlonglonglonglonga",
+    "width": 39,
+    "hang": 3,
+    "lines": ["          with-hyphen", "   -longlonglonglonglonga"]
+  },
+  { "text": "", "width": 27, "hang": 6, "lines": [] },
+  {
+    "text": "longlonglonglonglonglonglonglonglonglong",
+    "width": 33,
+    "hang": 4,
+    "lines": ["  longlonglonglonglonglonglonglon", "    glonglong"]
+  },
+  {
+    "text": "longlonglonglonglonga\t word-  ",
+    "width": 28,
+    "hang": 6,
+    "lines": ["  longlonglonglonglonga", "       word-"]
+  },
+  {
+    "text": " \t-\t é longlonglonglonglong-longlonglonglonglong",
+    "width": 27,
+    "hang": 4,
+    "lines": [
+      "          -        é longlo",
+      "    nglonglonglong-longlong",
+      "    longlonglong"
+    ]
+  },
+  {
+    "text": " with-hyphena",
+    "width": 36,
+    "hang": 5,
+    "lines": ["   with-hyphena"]
+  },
+  {
+    "text": "a \t  wordlonglonglonglonglongaé",
+    "width": 34,
+    "hang": 1,
+    "lines": ["  a ", " wordlonglonglonglonglongaé"]
+  },
+  {
+    "text": "…with-hyphenwith-hyphenalonglonglonglonglong word\tword longlonglonglonglongwith-hyphenwith-hyphené",
+    "width": 23,
+    "hang": 2,
+    "lines": [
+      "  …with-hyphenwith-hyph",
+      "  enalonglonglonglonglo",
+      "  ng word       word lo",
+      "  nglonglonglonglongwit",
+      "  h-hyphenwith-hyphené"
+    ]
+  },
+  {
+    "text": " word \tlonglonglonglonglong   ",
+    "width": 27,
+    "hang": 0,
+    "lines": ["   word", "longlonglonglonglong  "]
+  },
+  {
+    "text": "word  -longlonglonglonglong\t ",
+    "width": 23,
+    "hang": 4,
+    "lines": ["  word", "    -longlonglonglonglo", "    ng"]
+  },
+  { "text": "", "width": 32, "hang": 5, "lines": [] },
+  {
+    "text": "…élonglonglonglonglongaé word  wordlonglonglonglonglonga\t\t",
+    "width": 8,
+    "hang": 1,
+    "lines": [
+      "  …élong",
+      " longlon",
+      " glonglo",
+      " ngaé wo",
+      " rd  wor",
+      " dlonglo",
+      " nglongl",
+      " onglong",
+      " a"
+    ]
+  },
+  {
+    "text": "wordwith-hyphenwith-hyphen  longlonglonglonglong  é ",
+    "width": 33,
+    "hang": 5,
+    "lines": ["  wordwith-hyphenwith-hyphen", "     longlonglonglonglong  é"]
+  },
+  {
+    "text": " with-hyphen\t a  ",
+    "width": 29,
+    "hang": 5,
+    "lines": ["   with-hyphen     a"]
+  },
+  {
+    "text": "longlonglonglonglongword",
+    "width": 26,
+    "hang": 0,
+    "lines": ["  longlonglonglonglongword"]
+  },
+  { "text": "", "width": 40, "hang": 3, "lines": [] },
+  {
+    "text": "a…longlonglonglonglong word  wordlonglonglonglonglong",
+    "width": 10,
+    "hang": 4,
+    "lines": [
+      "  a…longlo",
+      "    nglong",
+      "    longlo",
+      "    ng wor",
+      "    d  wor",
+      "    dlongl",
+      "    onglon",
+      "    glongl",
+      "    ong"
+    ]
+  },
+  {
+    "text": " with-hyphenwith-hyphen with-hyphen  longlonglonglonglongawith-hyphen ",
+    "width": 17,
+    "hang": 4,
+    "lines": [
+      "   with-hyphenwit",
+      "    h-hyphen with",
+      "    -hyphen  long",
+      "    longlonglongl",
+      "    ongawith-hyph",
+      "    en"
+    ]
+  },
+  {
+    "text": "word -longlonglonglonglong……     longlonglonglonglongwith-hyphenword\t\t",
+    "width": 40,
+    "hang": 5,
+    "lines": [
+      "  word -longlonglonglonglong……   ",
+      "     longlonglonglonglongwith-hyphenword"
+    ]
+  },
+  {
+    "text": "with-hyphen…\t  \t",
+    "width": 37,
+    "hang": 5,
+    "lines": ["  with-hyphen…      "]
+  },
+  {
+    "text": "…with-hyphenwith-hyphen-longlonglonglonglong      ",
+    "width": 13,
+    "hang": 1,
+    "lines": ["  …with-hyphe", " nwith-hyphen", " -longlonglon", " glonglong"]
+  },
+  {
+    "text": "\t word\ta longlonglonglonglong…\t…",
+    "width": 30,
+    "hang": 2,
+    "lines": ["           word", "  a longlonglonglonglong… …"]
+  },
+  {
+    "text": "-longlonglonglonglong",
+    "width": 25,
+    "hang": 4,
+    "lines": ["  -longlonglonglonglong"]
+  },
+  { "text": " éa", "width": 40, "hang": 1, "lines": ["   éa"] },
+  {
+    "text": " longlonglonglonglong  -longlonglonglonglongé-\twordword    word",
+    "width": 29,
+    "hang": 1,
+    "lines": [
+      "   longlonglonglonglong",
+      " -longlonglonglonglongé-",
+      " wordword    word"
+    ]
+  },
+  { "text": "é…word   ", "width": 26, "hang": 4, "lines": ["  é…word "] },
+  {
+    "text": " -…with-hyphen  longlonglonglonglongwith-hyphen ",
+    "width": 20,
+    "hang": 5,
+    "lines": [
+      "   -…with-hyphen  lo",
+      "     nglonglonglongl",
+      "     ongwith-hyphen"
+    ]
+  },
+  {
+    "text": "wordlonglonglonglonglongé… ",
+    "width": 40,
+    "hang": 6,
+    "lines": ["  wordlonglonglonglonglongé… "]
+  },
+  {
+    "text": "\t…\t é\twith-hyphen   -",
+    "width": 36,
+    "hang": 2,
+    "lines": ["          …        é", "  with-hyphen   -"]
+  },
+  { "text": "- ……é", "width": 21, "hang": 4, "lines": ["  - ……é"] },
+  {
+    "text": "  awith-hyphen ",
+    "width": 11,
+    "hang": 1,
+    "lines": ["    awith-h", " yphen "]
+  },
+  {
+    "text": "éaword-…-\t-\t…\t…",
+    "width": 27,
+    "hang": 1,
+    "lines": ["  éaword-…-       -       …", " …"]
+  },
+  { "text": "", "width": 37, "hang": 2, "lines": [] },
+  {
+    "text": "with-hyphenwith-hyphen …  \t",
+    "width": 30,
+    "hang": 0,
+    "lines": ["  with-hyphenwith-hyphen …"]
+  },
+  { "text": "", "width": 24, "hang": 5, "lines": [] },
+  {
+    "text": "  longlonglonglonglong\t- a\ta with-hyphenlonglonglonglonglong",
+    "width": 11,
+    "hang": 4,
+    "lines": [
+      "    longlon",
+      "    glonglo",
+      "    nglong",
+      "    - a",
+      "    a with-",
+      "    hyphenl",
+      "    onglong",
+      "    longlon",
+      "    glong"
+    ]
+  },
+  {
+    "text": " with-hyphenword ",
+    "width": 8,
+    "hang": 4,
+    "lines": ["   with-", "    hyph", "    enwo", "    rd"]
+  },
+  {
+    "text": "aword  aa-é  é",
+    "width": 14,
+    "hang": 1,
+    "lines": ["  aword  aa-é", " é"]
+  },
+  {
+    "text": "wordé \té  a-a\t…",
+    "width": 35,
+    "hang": 3,
+    "lines": ["  wordé   é  a-a  …"]
+  },
+  {
+    "text": "  -  longlonglonglonglong-word…   with-hyphen ",
+    "width": 12,
+    "hang": 6,
+    "lines": [
+      "    -  longl",
+      "      onglon",
+      "      glongl",
+      "      ong-wo",
+      "      rd…  ",
+      "      with-h",
+      "      yphen "
+    ]
+  },
+  { "text": " word", "width": 31, "hang": 0, "lines": ["   word"] },
+  { "text": "éword\t", "width": 17, "hang": 2, "lines": ["  éword"] },
+  {
+    "text": "aéa   \t--…-longlonglonglonglong…longlonglonglonglong",
+    "width": 18,
+    "hang": 2,
+    "lines": [
+      "  aéa     --…-long",
+      "  longlonglonglong",
+      "  …longlonglonglon",
+      "  glong"
+    ]
+  },
+  {
+    "text": "aa\tword-word  with-hyphenawith-hyphen",
+    "width": 36,
+    "hang": 0,
+    "lines": ["  aa      word-word", "with-hyphenawith-hyphen"]
+  },
+  { "text": "", "width": 30, "hang": 1, "lines": [] },
+  { "text": "-", "width": 18, "hang": 0, "lines": ["  -"] },
+  {
+    "text": "   …-word…  …  a",
+    "width": 34,
+    "hang": 0,
+    "lines": ["     …-word…  …  a"]
+  },
+  {
+    "text": "--aawith-hyphen",
+    "width": 40,
+    "hang": 3,
+    "lines": ["  --aawith-hyphen"]
+  },
+  {
+    "text": "with-hyphenwordwith-hyphen  -wordwith-hyphenlonglonglonglonglonga …",
+    "width": 34,
+    "hang": 4,
+    "lines": [
+      "  with-hyphenwordwith-hyphen  -wor",
+      "    dwith-hyphenlonglonglonglonglo",
+      "    nga …"
+    ]
+  },
+  { "text": "a\twordé", "width": 17, "hang": 3, "lines": ["  a       wordé"] },
+  {
+    "text": " -longlonglonglonglong…with-hyphenlonglonglonglonglonglonglonglonglonglongé\t wordaé",
+    "width": 20,
+    "hang": 5,
+    "lines": [
+      "   -longlonglonglong",
+      "     long…with-hyphe",
+      "     nlonglonglonglo",
+      "     nglonglonglongl",
+      "     onglonglongé",
+      "      wordaé"
+    ]
+  },
+  { "text": "  ", "width": 36, "hang": 1, "lines": [] },
+  {
+    "text": "longlonglonglonglong\t",
+    "width": 32,
+    "hang": 1,
+    "lines": ["  longlonglonglonglong"]
+  },
+  {
+    "text": "\ta  longlonglonglonglonglonglonglonglonglongwith-hyphenword",
+    "width": 25,
+    "hang": 1,
+    "lines": [
+      "          a  longlonglong",
+      " longlonglonglonglonglong",
+      " longwith-hyphenword"
+    ]
+  },
+  {
+    "text": "\téa…a  awith-hyphenword",
+    "width": 14,
+    "hang": 0,
+    "lines": ["          éa…a", "awith-hyphenwo", "rd"]
+  },
+  {
+    "text": "with-hyphen--with-hyphen…  éwith-hyphenword\ta",
+    "width": 15,
+    "hang": 4,
+    "lines": [
+      "  with-hyphen--",
+      "    with-hyphen",
+      "    …  éwith-hy",
+      "    phenword",
+      "    a"
+    ]
+  },
+  {
+    "text": "-with-hyphen\t     \ta- ",
+    "width": 18,
+    "hang": 0,
+    "lines": ["  -with-hyphen", "a- "]
+  },
+  {
+    "text": "longlonglonglonglong",
+    "width": 13,
+    "hang": 2,
+    "lines": ["  longlonglon", "  glonglong"]
+  },
+  {
+    "text": "awith-hyphen--…",
+    "width": 36,
+    "hang": 3,
+    "lines": ["  awith-hyphen--…"]
+  },
+  { "text": "", "width": 33, "hang": 6, "lines": [] },
+  {
+    "text": "-…-wordlonglonglonglonglong\t  é-\twith-hyphen\t",
+    "width": 13,
+    "hang": 6,
+    "lines": [
+      "  -…-wordlong",
+      "      longlon",
+      "      glonglo",
+      "      ng",
+      "       é-",
+      "      with-hy",
+      "      phen"
+    ]
+  },
+  {
+    "text": "longlonglonglonglong    with-hyphen… …\tlonglonglonglonglongéword-",
+    "width": 9,
+    "hang": 0,
+    "lines": [
+      "  longlon",
+      "glonglong",
+      "long    w",
+      "ith-hyphe",
+      "n… …  lon",
+      "glonglong",
+      "longlongé",
+      "word-"
+    ]
+  },
+  { "text": "…      ", "width": 20, "hang": 2, "lines": ["  …"] },
+  {
+    "text": "-…    longlonglonglonglongélonglonglonglonglong-  ",
+    "width": 26,
+    "hang": 4,
+    "lines": [
+      "  -…    longlonglonglonglo",
+      "    ngélonglonglonglonglon",
+      "    g-"
+    ]
+  },
+  {
+    "text": "…aélonglonglonglonglong  word",
+    "width": 22,
+    "hang": 5,
+    "lines": ["  …aélonglonglonglongl", "     ong  word"]
+  },
+  {
+    "text": "é  \t-é  longlonglonglonglong ",
+    "width": 10,
+    "hang": 4,
+    "lines": ["  é", "    -é  lo", "    nglong", "    longlo", "    nglong"]
+  },
+  { "text": "", "width": 9, "hang": 5, "lines": [] },
+  {
+    "text": "with-hyphenword…a…  ",
+    "width": 38,
+    "hang": 0,
+    "lines": ["  with-hyphenword…a… "]
+  },
+  { "text": "", "width": 30, "hang": 4, "lines": [] },
+  { "text": "\t", "width": 35, "hang": 3, "lines": [] },
+  {
+    "text": "é -a-with-hyphenéwordwordlonglonglonglonglongwith-hyphen ",
+    "width": 31,
+    "hang": 2,
+    "lines": [
+      "  é -a-with-hyphenéwordwordlong",
+      "  longlonglonglongwith-hyphen"
+    ]
+  },
+  { "text": "\t", "width": 35, "hang": 6, "lines": [] },
+  { "text": "\t", "width": 14, "hang": 6, "lines": [] },
+  {
+    "text": "\t  -  -longlonglonglonglongword-  aa\t  ",
+    "width": 23,
+    "hang": 2,
+    "lines": ["            -  -longlon", "  glonglonglongword-", "  aa"]
+  },
+  { "text": "", "width": 20, "hang": 0, "lines": [] },
+  {
+    "text": "word\tlonglonglonglonglong…longlonglonglonglong with-hyphenlonglonglonglonglonga",
+    "width": 14,
+    "hang": 3,
+    "lines": [
+      "  word    long",
+      "   longlonglon",
+      "   glong…longl",
+      "   onglonglong",
+      "   long with-h",
+      "   yphenlonglo",
+      "   nglonglongl",
+      "   onga"
+    ]
+  },
+  {
+    "text": "  with-hyphen with-hyphenword… word é",
+    "width": 18,
+    "hang": 1,
+    "lines": ["    with-hyphen wi", " th-hyphenword…", " word é"]
+  },
+  { "text": "… ", "width": 26, "hang": 4, "lines": ["  … "] },
+  { "text": "é", "width": 17, "hang": 3, "lines": ["  é"] },
+  { "text": "", "width": 34, "hang": 3, "lines": [] },
+  {
+    "text": "--longlonglonglonglong\t a…é",
+    "width": 9,
+    "hang": 2,
+    "lines": ["  --longl", "  onglong", "  longlon", "  g   a…é"]
+  },
+  {
+    "text": " longlonglonglonglong--\t \t",
+    "width": 8,
+    "hang": 4,
+    "lines": [
+      "   longl",
+      "    ongl",
+      "    ongl",
+      "    ongl",
+      "    ong-",
+      "    -  "
+    ]
+  },
+  {
+    "text": "aword  é  \t    ",
+    "width": 9,
+    "hang": 6,
+    "lines": ["  aword ", "      é "]
+  },
+  {
+    "text": "   éword\t-alonglonglonglonglong alonglonglonglonglong\t",
+    "width": 33,
+    "hang": 0,
+    "lines": [
+      "     éword        -alonglonglongl",
+      "onglong alonglonglonglonglong"
+    ]
+  },
+  {
+    "text": "worda\t  … longlonglonglonglong  é…éa",
+    "width": 22,
+    "hang": 5,
+    "lines": ["  worda     … longlong", "     longlonglong", "     é…éa"]
+  },
+  {
+    "text": " é-  longlonglonglonglong",
+    "width": 23,
+    "hang": 4,
+    "lines": ["   é-", "    longlonglonglonglon", "    g"]
+  },
+  {
+    "text": "word aélonglonglonglonglong\t",
+    "width": 10,
+    "hang": 4,
+    "lines": ["  word aél", "    onglon", "    glongl", "    onglon", "    g"]
+  },
+  {
+    "text": " \ta with-hyphen \téwith-hyphen-    éwith-hyphen",
+    "width": 22,
+    "hang": 3,
+    "lines": ["   ", "   a with-hyphen", "   éwith-hyphen-", "   éwith-hyphen"]
+  },
+  { "text": "   ", "width": 31, "hang": 0, "lines": [] },
+  {
+    "text": " with-hyphen",
+    "width": 32,
+    "hang": 1,
+    "lines": ["   with-hyphen"]
+  },
+  {
+    "text": "   é wordlonglonglonglonglong… é",
+    "width": 16,
+    "hang": 1,
+    "lines": ["     é wordlongl", " onglonglonglong", " … é"]
+  },
+  {
+    "text": " with-hyphenééwith-hyphenélonglonglonglonglong ",
+    "width": 28,
+    "hang": 3,
+    "lines": ["   with-hyphenééwith-hyphené", "   longlonglonglonglong"]
+  },
+  { "text": "", "width": 40, "hang": 6, "lines": [] },
+  {
+    "text": "  with-hyphenélonglonglonglonglongword  wordwith-hyphen\t  ",
+    "width": 24,
+    "hang": 0,
+    "lines": ["    with-hyphenélonglong", "longlonglongword", "wordwith-hyphen"]
+  },
+  {
+    "text": "  awith-hyphen ",
+    "width": 30,
+    "hang": 4,
+    "lines": ["    awith-hyphen"]
+  },
+  { "text": "…-", "width": 9, "hang": 6, "lines": ["  …-"] },
+  { "text": "with-hyphen", "width": 21, "hang": 6, "lines": ["  with-hyphen"] },
+  {
+    "text": "\t-with-hyphenwith-hyphenaé-a    longlonglonglonglongwith-hyphen\t-",
+    "width": 24,
+    "hang": 5,
+    "lines": [
+      "          -with-hyphenwi",
+      "     th-hyphenaé-a    lo",
+      "     nglonglonglonglongw",
+      "     ith-hyphen  -"
+    ]
+  },
+  {
+    "text": "… longlonglonglonglong\t…longlonglonglonglongword  with-hyphen",
+    "width": 32,
+    "hang": 3,
+    "lines": [
+      "  … longlonglonglonglong",
+      "   …longlonglonglonglongword",
+      "   with-hyphen"
+    ]
+  },
+  {
+    "text": "…with-hyphen\t-   longlonglonglonglong \twith-hyphené",
+    "width": 20,
+    "hang": 4,
+    "lines": [
+      "  …with-hyphen    -",
+      "    longlonglonglong",
+      "    long",
+      "    with-hyphené"
+    ]
+  },
+  { "text": "", "width": 9, "hang": 6, "lines": [] },
+  {
+    "text": "with-hyphen  \té ",
+    "width": 18,
+    "hang": 6,
+    "lines": ["  with-hyphen", "      é "]
+  },
+  {
+    "text": "-wordwordlonglonglonglonglong…longlonglonglonglongword a-a",
+    "width": 11,
+    "hang": 6,
+    "lines": [
+      "  -wordword",
+      "      longl",
+      "      onglo",
+      "      nglon",
+      "      glong",
+      "      …long",
+      "      longl",
+      "      onglo",
+      "      nglon",
+      "      gword",
+      "      a-a"
+    ]
+  },
+  {
+    "text": "longlonglonglonglong…é-a…a",
+    "width": 20,
+    "hang": 0,
+    "lines": ["  longlonglonglonglo", "ng…é-a…a"]
+  },
+  { "text": "a…", "width": 34, "hang": 5, "lines": ["  a…"] },
+  {
+    "text": " word\twith-hyphen alonglonglonglonglong",
+    "width": 23,
+    "hang": 5,
+    "lines": ["   word   with-hyphen a", "     longlonglonglonglo", "     ng"]
+  },
+  { "text": "word", "width": 25, "hang": 4, "lines": ["  word"] },
+  {
+    "text": "-é…with-hyphen",
+    "width": 28,
+    "hang": 5,
+    "lines": ["  -é…with-hyphen"]
+  },
+  {
+    "text": "……  éword…-é-…   ",
+    "width": 12,
+    "hang": 1,
+    "lines": ["  ……", " éword…-é-…"]
+  },
+  {
+    "text": "…with-hyphenlonglonglonglonglonglonglonglonglonglongé ",
+    "width": 23,
+    "hang": 6,
+    "lines": [
+      "  …with-hyphenlonglongl",
+      "      onglonglonglonglo",
+      "      nglonglonglongé"
+    ]
+  },
+  {
+    "text": "- with-hyphen\t-alonglonglonglonglonglonglonglonglonglongélonglonglonglonglong",
+    "width": 16,
+    "hang": 6,
+    "lines": [
+      "  - with-hyphen",
+      "      -alonglong",
+      "      longlonglo",
+      "      nglonglong",
+      "      longlonglo",
+      "      ngélonglon",
+      "      glonglongl",
+      "      ong"
+    ]
+  },
+  { "text": "", "width": 30, "hang": 0, "lines": [] },
+  {
+    "text": "é-é wordwith-hyphen-é…with-hyphen\t",
+    "width": 40,
+    "hang": 6,
+    "lines": ["  é-é wordwith-hyphen-é…with-hyphen"]
+  },
+  { "text": "…  ", "width": 31, "hang": 1, "lines": ["  …"] },
+  {
+    "text": "éa a  -élonglonglonglonglong … é",
+    "width": 31,
+    "hang": 1,
+    "lines": ["  éa a  -élonglonglonglonglong", " … é"]
+  },
+  {
+    "text": " longlonglonglonglongwith-hyphenword word with-hyphen  é é",
+    "width": 13,
+    "hang": 0,
+    "lines": [
+      "   longlonglo",
+      "nglonglongwit",
+      "h-hyphenword",
+      "word with-hyp",
+      "hen  é é"
+    ]
+  },
+  { "text": " …", "width": 27, "hang": 4, "lines": ["   …"] },
+  {
+    "text": "longlonglonglonglong longlonglonglonglonga-    -élonglonglonglonglong longlonglonglonglongwith-hyphen",
+    "width": 31,
+    "hang": 3,
+    "lines": [
+      "  longlonglonglonglong longlong",
+      "   longlonglonga-",
+      "     -élonglonglonglonglong lon",
+      "   glonglonglonglongwith-hyphen"
+    ]
+  },
+  { "text": "a", "width": 34, "hang": 1, "lines": ["  a"] },
+  {
+    "text": "  a  a  with-hyphen\t- ",
+    "width": 25,
+    "hang": 4,
+    "lines": ["    a  a  with-hyphen", "    - "]
+  },
+  {
+    "text": "\t\twith-hyphen  ",
+    "width": 32,
+    "hang": 4,
+    "lines": ["                  with-hyphen"]
+  },
+  { "text": "", "width": 16, "hang": 1, "lines": [] },
+  {
+    "text": "longlonglonglonglongwith-hyphené a…with-hyphen…a… ",
+    "width": 25,
+    "hang": 3,
+    "lines": [
+      "  longlonglonglonglongwit",
+      "   h-hyphené a…with-hyphe",
+      "   n…a…"
+    ]
+  },
+  { "text": "   a ", "width": 22, "hang": 2, "lines": ["     a"] },
+  {
+    "text": "é\twordwith-hyphen with-hyphen…   ",
+    "width": 18,
+    "hang": 3,
+    "lines": ["  é", "   wordwith-hyphen", "   with-hyphen…  "]
+  },
+  {
+    "text": "longlonglonglonglongwith-hyphen\t\tword……wordlonglonglonglonglongé with-hyphenwith-hyphena",
+    "width": 33,
+    "hang": 4,
+    "lines": [
+      "  longlonglonglonglongwith-hyphen",
+      "    word……wordlonglonglonglonglon",
+      "    gé with-hyphenwith-hyphena"
+    ]
+  },
+  {
+    "text": "longlonglonglonglong  -é … a",
+    "width": 9,
+    "hang": 0,
+    "lines": ["  longlon", "glonglong", "long", "-é … a"]
+  },
+  {
+    "text": "-aa  é  … with-hyphena",
+    "width": 13,
+    "hang": 3,
+    "lines": ["  -aa  é  … w", "   ith-hyphen", "   a"]
+  },
+  { "text": "--", "width": 15, "hang": 2, "lines": ["  --"] },
+  { "text": "word\tword", "width": 32, "hang": 0, "lines": ["  word    word"] },
+  {
+    "text": "- word -   \t …with-hyphen    ",
+    "width": 21,
+    "hang": 6,
+    "lines": ["  - word -   ", "      …with-hyphen "]
+  },
+  { "text": "a \t-", "width": 29, "hang": 2, "lines": ["  a       -"] },
+  {
+    "text": "…\twith-hyphenwordé    with-hyphené",
+    "width": 29,
+    "hang": 6,
+    "lines": ["  …       with-hyphenwordé", "        with-hyphené"]
+  },
+  {
+    "text": "longlonglonglonglong-awith-hyphenlonglonglonglonglongaa awith-hyphen",
+    "width": 9,
+    "hang": 5,
+    "lines": [
+      "  longlon",
+      "     glon",
+      "     glon",
+      "     glon",
+      "     g-aw",
+      "     ith-",
+      "     hyph",
+      "     enlo",
+      "     nglo",
+      "     nglo",
+      "     nglo",
+      "     nglo",
+      "     ngaa",
+      "     awit",
+      "     h-hy",
+      "     phen"
+    ]
+  },
+  {
+    "text": " with-hyphen aéa\twith-hyphen…",
+    "width": 14,
+    "hang": 6,
+    "lines": ["   with-hyphen", "       aéa", "      with-hyp", "      hen…"]
+  },
+  {
+    "text": "alonglonglonglonglongword  -  word longlonglonglonglongwith-hyphen éwith-hyphen",
+    "width": 19,
+    "hang": 1,
+    "lines": [
+      "  alonglonglonglong",
+      " longword  -  word",
+      " longlonglonglonglo",
+      " ngwith-hyphen éwit",
+      " h-hyphen"
+    ]
+  },
+  {
+    "text": "-\t wordwith-hyphen  …longlonglonglonglongé  ",
+    "width": 31,
+    "hang": 6,
+    "lines": ["  -        wordwith-hyphen", "      …longlonglonglonglongé "]
+  },
+  {
+    "text": "…    \t  -with-hyphenwordlonglonglonglonglong\t  word-",
+    "width": 39,
+    "hang": 0,
+    "lines": ["  …", "-with-hyphenwordlonglonglonglonglong", "word-"]
+  },
+  {
+    "text": "\tlonglonglonglonglonglonglonglonglonglong",
+    "width": 24,
+    "hang": 2,
+    "lines": ["          longlonglonglo", "  nglonglonglonglonglong", "  long"]
+  },
+  {
+    "text": "word-longlonglonglonglong",
+    "width": 18,
+    "hang": 1,
+    "lines": ["  word-longlonglon", " glonglong"]
+  },
+  { "text": " ", "width": 13, "hang": 0, "lines": [] },
+  {
+    "text": "with-hyphen…… with-hyphen -\twith-hyphen…  word… ",
+    "width": 28,
+    "hang": 6,
+    "lines": [
+      "  with-hyphen…… with-hyphen",
+      "      -     with-hyphen…",
+      "      word…"
+    ]
+  },
+  {
+    "text": "word\téééa …   with-hyphenwith-hyphen ",
+    "width": 13,
+    "hang": 6,
+    "lines": [
+      "  word",
+      "      éééa …",
+      "      with-hy",
+      "      phenwit",
+      "      h-hyphe",
+      "      n "
+    ]
+  },
+  { "text": "-- ", "width": 9, "hang": 4, "lines": ["  -- "] },
+  {
+    "text": "longlonglonglonglong   -é   with-hyphen",
+    "width": 40,
+    "hang": 4,
+    "lines": ["  longlonglonglonglong   -é", "    with-hyphen"]
+  },
+  { "text": "", "width": 40, "hang": 5, "lines": [] },
+  {
+    "text": "       é…with-hyphen",
+    "width": 18,
+    "hang": 3,
+    "lines": ["       ", "   é…with-hyphen"]
+  },
+  {
+    "text": " éwordwith-hyphen longlonglonglonglong-\t",
+    "width": 29,
+    "hang": 1,
+    "lines": ["   éwordwith-hyphen longlongl", " onglonglong-"]
+  },
+  { "text": "", "width": 19, "hang": 5, "lines": [] },
+  {
+    "text": "éwordlonglonglonglonglong  é…",
+    "width": 23,
+    "hang": 3,
+    "lines": ["  éwordlonglonglonglong", "   long  é…"]
+  },
+  {
+    "text": "aé   é\t- -\t  -",
+    "width": 33,
+    "hang": 3,
+    "lines": ["  aé   é  - -       -"]
+  },
+  {
+    "text": "\t  \twith-hyphen é  wordwith-hyphen",
+    "width": 28,
+    "hang": 3,
+    "lines": ["  with-hyphen é ", "   wordwith-hyphen"]
+  },
+  {
+    "text": "  …  \télonglonglonglonglong   - ",
+    "width": 30,
+    "hang": 6,
+    "lines": ["    …", "      élonglonglonglonglong ", "      -"]
+  },
+  {
+    "text": "élonglonglonglonglong-é-wordwith-hyphen  ",
+    "width": 31,
+    "hang": 3,
+    "lines": ["  élonglonglonglonglong-é-wordw", "   ith-hyphen"]
+  },
+  { "text": " ", "width": 26, "hang": 5, "lines": [] },
+  {
+    "text": "a-wordaworda  \t  a-",
+    "width": 13,
+    "hang": 5,
+    "lines": ["  a-wordaword", "     a", "     a-"]
+  },
+  {
+    "text": "word\twith-hyphen",
+    "width": 25,
+    "hang": 3,
+    "lines": ["  word    with-hyphen"]
+  },
+  {
+    "text": "é\t…alonglonglonglonglong  longlonglonglonglonglonglonglonglonglong\t- …",
+    "width": 12,
+    "hang": 4,
+    "lines": [
+      "  é       …a",
+      "    longlong",
+      "    longlong",
+      "    long  lo",
+      "    nglonglo",
+      "    nglonglo",
+      "    nglonglo",
+      "    nglonglo",
+      "    nglong",
+      "    - …"
+    ]
+  },
+  { "text": "é\t -…\t", "width": 34, "hang": 4, "lines": ["  é        -…"] },
+  {
+    "text": "  wordlonglonglonglonglong  ",
+    "width": 24,
+    "hang": 2,
+    "lines": ["    wordlonglonglonglong", "  long"]
+  },
+  {
+    "text": "é…  with-hyphen\t",
+    "width": 22,
+    "hang": 5,
+    "lines": ["  é…  with-hyphen"]
+  },
+  {
+    "text": " with-hyphenéélonglonglonglonglongword  longlonglonglonglong",
+    "width": 32,
+    "hang": 4,
+    "lines": [
+      "   with-hyphenéélonglonglonglong",
+      "    longword",
+      "    longlonglonglonglong"
+    ]
+  },
+  {
+    "text": "aword\twordlonglonglonglonglongwith-hyphen awith-hyphené",
+    "width": 36,
+    "hang": 0,
+    "lines": ["  aword   wordlonglonglonglonglongwi", "th-hyphen awith-hyphené"]
+  },
+  {
+    "text": "  word-with-hyphen  word--éé   aa",
+    "width": 10,
+    "hang": 4,
+    "lines": [
+      "    word-w",
+      "    ith-hy",
+      "    phen",
+      "    word--",
+      "    éé",
+      "    aa"
+    ]
+  },
+  {
+    "text": "longlonglonglonglongé…\t",
+    "width": 28,
+    "hang": 2,
+    "lines": ["  longlonglonglonglongé…"]
+  },
+  {
+    "text": "…- aé  …\tlonglonglonglonglong -longlonglonglonglong",
+    "width": 23,
+    "hang": 4,
+    "lines": [
+      "  …- aé  …",
+      "    longlonglonglonglon",
+      "    g -longlonglonglong",
+      "    long"
+    ]
+  },
+  { "text": "… ", "width": 29, "hang": 5, "lines": ["  …"] },
+  {
+    "text": "élonglonglonglonglong   - é longlonglonglonglong with-hyphen",
+    "width": 25,
+    "hang": 0,
+    "lines": [
+      "  élonglonglonglonglong",
+      "- é longlonglonglonglong",
+      "with-hyphen"
+    ]
+  },
+  { "text": "\t", "width": 30, "hang": 5, "lines": [] },
+  { "text": "é…", "width": 18, "hang": 5, "lines": ["  é…"] },
+  {
+    "text": " -…-\tlonglonglonglonglongwordwith-hyphen… longlonglonglonglong",
+    "width": 20,
+    "hang": 5,
+    "lines": [
+      "   -…-    longlonglo",
+      "     nglonglongwordw",
+      "     ith-hyphen… lon",
+      "     glonglonglonglo",
+      "     ng"
+    ]
+  },
+  {
+    "text": "longlonglonglonglonga\t\twordwordword   ",
+    "width": 39,
+    "hang": 3,
+    "lines": ["  longlonglonglonglonga", "   wordwordword  "]
+  },
+  { "text": "é …   ", "width": 13, "hang": 6, "lines": ["  é …"] },
+  {
+    "text": "with-hyphena  -…",
+    "width": 40,
+    "hang": 6,
+    "lines": ["  with-hyphena  -…"]
+  },
+  {
+    "text": "awith-hyphenlonglonglonglonglong-with-hyphen- word -\tword ",
+    "width": 18,
+    "hang": 4,
+    "lines": [
+      "  awith-hyphenlong",
+      "    longlonglonglo",
+      "    ng-with-hyphen",
+      "    - word -",
+      "    word"
+    ]
+  },
+  { "text": "word  …é \t", "width": 15, "hang": 4, "lines": ["  word  …é "] },
+  {
+    "text": "éé…-alonglonglonglonglong  -",
+    "width": 31,
+    "hang": 5,
+    "lines": ["  éé…-alonglonglonglonglong  -"]
+  },
+  {
+    "text": "wordéa   … a…",
+    "width": 9,
+    "hang": 0,
+    "lines": ["  wordéa ", "… a…"]
+  },
+  {
+    "text": "  longlonglonglonglong \té\t",
+    "width": 31,
+    "hang": 4,
+    "lines": ["    longlonglonglonglong  é"]
+  },
+  { "text": "a \ta-", "width": 34, "hang": 2, "lines": ["  a       a-"] },
+  { "text": "a é     …", "width": 11, "hang": 6, "lines": ["  a é     …"] },
+  { "text": "\ta  ", "width": 38, "hang": 1, "lines": ["          a  "] },
+  {
+    "text": "with-hyphen…  \té   word-",
+    "width": 32,
+    "hang": 5,
+    "lines": ["  with-hyphen…    é   word-"]
+  },
+  {
+    "text": "a élonglonglonglonglong-élonglonglonglonglonga",
+    "width": 16,
+    "hang": 1,
+    "lines": ["  a élonglonglon", " glonglong-élong", " longlonglonglon", " ga"]
+  },
+  {
+    "text": "with-hyphen  a éawordalonglonglonglonglong",
+    "width": 20,
+    "hang": 4,
+    "lines": ["  with-hyphen  a éaw", "    ordalonglonglong", "    longlong"]
+  },
+  {
+    "text": "--…    …   a-with-hyphen",
+    "width": 13,
+    "hang": 2,
+    "lines": ["  --…    …", "  a-with-hyph", "  en"]
+  },
+  { "text": "", "width": 25, "hang": 2, "lines": [] },
+  {
+    "text": "longlonglonglonglongééword  \t",
+    "width": 15,
+    "hang": 3,
+    "lines": ["  longlonglongl", "   onglongééwor", "   d"]
+  },
+  { "text": "\t…", "width": 26, "hang": 2, "lines": ["          …"] },
+  {
+    "text": " -longlonglonglonglongwith-hyphen  …-",
+    "width": 28,
+    "hang": 0,
+    "lines": ["   -longlonglonglonglongwith", "-hyphen  …-"]
+  },
+  { "text": "é word\t- ", "width": 23, "hang": 4, "lines": ["  é word  - "] },
+  {
+    "text": "wordlonglonglonglonglongé\talonglonglonglonglong  a",
+    "width": 11,
+    "hang": 0,
+    "lines": [
+      "  wordlongl",
+      "onglonglong",
+      "longé",
+      "alonglonglo",
+      "nglonglong ",
+      " a"
+    ]
+  },
+  {
+    "text": "\twith-hyphen",
+    "width": 26,
+    "hang": 3,
+    "lines": ["          with-hyphen"]
+  },
+  {
+    "text": " word\ta-a…aé-word",
+    "width": 39,
+    "hang": 2,
+    "lines": ["   word   a-a…aé-word"]
+  },
+  { "text": " --\t\té -", "width": 9, "hang": 0, "lines": ["   --", "é -"] },
+  {
+    "text": "\t - wordwith-hyphenword éwith-hyphen",
+    "width": 21,
+    "hang": 0,
+    "lines": ["           - wordwith", "-hyphenword éwith-hyp", "hen"]
+  },
+  {
+    "text": "with-hyphenaé  longlonglonglonglong -…   ",
+    "width": 26,
+    "hang": 5,
+    "lines": ["  with-hyphenaé  longlongl", "     onglonglong -… "]
+  },
+  {
+    "text": "with-hyphenaa\twith-hyphen…    ",
+    "width": 30,
+    "hang": 0,
+    "lines": ["  with-hyphenaa   with-hyphen…"]
+  },
+  { "text": "\twordé", "width": 28, "hang": 0, "lines": ["          wordé"] },
+  {
+    "text": "longlonglonglonglong  ",
+    "width": 39,
+    "hang": 2,
+    "lines": ["  longlonglonglonglong "]
+  },
+  { "text": "with-hyphen", "width": 21, "hang": 4, "lines": ["  with-hyphen"] },
+  {
+    "text": " \tworda…longlonglonglonglong\tlonglonglonglonglong ",
+    "width": 18,
+    "hang": 2,
+    "lines": [
+      "          worda…lo",
+      "  nglonglonglonglo",
+      "  ng      longlong",
+      "  longlonglong"
+    ]
+  },
+  {
+    "text": " \t awith-hyphené\t-with-hyphen…",
+    "width": 29,
+    "hang": 1,
+    "lines": ["           awith-hyphené", " -with-hyphen…"]
+  },
+  {
+    "text": "longlonglonglonglong\t--a--\t …-",
+    "width": 25,
+    "hang": 5,
+    "lines": ["  longlonglonglonglong", "     --a--    …-"]
+  },
+  {
+    "text": " word   \tword…  ",
+    "width": 22,
+    "hang": 4,
+    "lines": ["   word", "    word…"]
+  },
+  { "text": "\t", "width": 10, "hang": 4, "lines": [] },
+  {
+    "text": "with-hyphen -with-hyphen \télonglonglonglonglong\ta",
+    "width": 10,
+    "hang": 2,
+    "lines": [
+      "  with-hyp",
+      "  hen -wit",
+      "  h-hyphen",
+      "         é",
+      "  longlong",
+      "  longlong",
+      "  long   a"
+    ]
+  },
+  { "text": "", "width": 14, "hang": 6, "lines": [] },
+  { "text": "wordword…", "width": 39, "hang": 3, "lines": ["  wordword…"] },
+  { "text": "word--\t", "width": 10, "hang": 3, "lines": ["  word--"] },
+  { "text": "word  é ", "width": 11, "hang": 0, "lines": ["  word  é "] },
+  { "text": "    \t-…", "width": 8, "hang": 2, "lines": ["  -…"] },
+  { "text": "éé…  ", "width": 24, "hang": 4, "lines": ["  éé…"] },
+  { "text": "é……- word ", "width": 14, "hang": 3, "lines": ["  é……- word "] },
+  {
+    "text": "word  éwith-hyphen  …\tlonglonglonglonglong\t",
+    "width": 38,
+    "hang": 5,
+    "lines": ["  word  éwith-hyphen  …", "     longlonglonglonglong"]
+  },
+  {
+    "text": "-… éwith-hyphen…with-hyphen",
+    "width": 10,
+    "hang": 1,
+    "lines": ["  -… éwith", " -hyphen…w", " ith-hyphe", " n"]
+  },
+  {
+    "text": "word\téa\tlonglonglonglonglong\twith-hyphen…",
+    "width": 23,
+    "hang": 5,
+    "lines": [
+      "  word    éa",
+      "     longlonglonglonglo",
+      "     ng    with-hyphen…"
+    ]
+  },
+  { "text": "    word  \t", "width": 17, "hang": 5, "lines": ["      word "] },
+  {
+    "text": "-with-hyphen \t  worda…-longlonglonglonglongwordwith-hyphen\twith-hyphen",
+    "width": 12,
+    "hang": 1,
+    "lines": [
+      "  -with-hyph",
+      " en      wor",
+      " da…-longlon",
+      " glonglonglo",
+      " ngwordwith-",
+      " hyphen",
+      " with-hyphen"
+    ]
+  },
+  {
+    "text": "\téword longlonglonglonglongé-éwith-hyphena  ",
+    "width": 21,
+    "hang": 1,
+    "lines": ["          éword longl", " onglonglonglongé-éwi", " th-hyphena"]
+  },
+  {
+    "text": "éaword …   éwordword",
+    "width": 22,
+    "hang": 0,
+    "lines": ["  éaword …   éwordword"]
+  },
+  {
+    "text": "longlonglonglonglong aéwith-hyphen  …a a  longlonglonglonglong  ",
+    "width": 12,
+    "hang": 0,
+    "lines": [
+      "  longlonglo",
+      "nglonglong a",
+      "éwith-hyphen",
+      "…a a  longlo",
+      "nglonglonglo",
+      "ng"
+    ]
+  },
+  { "text": "a-\t  ", "width": 34, "hang": 6, "lines": ["  a-       "] },
+  {
+    "text": "…élonglonglonglonglong éwith-hyphen\té  with-hyphen",
+    "width": 21,
+    "hang": 0,
+    "lines": ["  …élonglonglonglongl", "ong éwith-hyphen", "é  with-hyphen"]
+  },
+  {
+    "text": "é  -\t-  \tword…wordword",
+    "width": 8,
+    "hang": 3,
+    "lines": ["  é  -", "   -", "   word…", "   wordw", "   ord"]
+  },
+  {
+    "text": "longlonglonglonglong  …\t- a",
+    "width": 14,
+    "hang": 1,
+    "lines": ["  longlonglong", " longlong  …", " - a"]
+  },
+  { "text": "aword a", "width": 38, "hang": 4, "lines": ["  aword a"] },
+  {
+    "text": "a word   é-…\t éa  ",
+    "width": 17,
+    "hang": 3,
+    "lines": ["  a word   é-…", "    éa "]
+  },
+  { "text": "a  a", "width": 29, "hang": 0, "lines": ["  a  a"] },
+  {
+    "text": " é …word…longlonglonglonglong\t  é…",
+    "width": 19,
+    "hang": 6,
+    "lines": ["   é …word…longlong", "      longlonglong", "      é…"]
+  },
+  { "text": "\t", "width": 17, "hang": 6, "lines": [] },
+  {
+    "text": "with-hyphen-with-hyphen-éwith-hyphenwordwith-hyphenlonglonglonglonglongé…longlonglonglonglong ",
+    "width": 34,
+    "hang": 0,
+    "lines": [
+      "  with-hyphen-with-hyphen-éwith-hy",
+      "phenwordwith-hyphenlonglonglonglon",
+      "glongé…longlonglonglonglong "
+    ]
+  },
+  { "text": "   a -\t -", "width": 36, "hang": 0, "lines": ["     a -   -"] },
+  {
+    "text": "…longlonglonglonglong-  - é \téword",
+    "width": 23,
+    "hang": 3,
+    "lines": ["  …longlonglonglonglong", "   -  - é     éword"]
+  },
+  {
+    "text": "  longlonglonglonglong…with-hyphen…",
+    "width": 19,
+    "hang": 3,
+    "lines": ["    longlonglonglon", "   glong…with-hyphe", "   n…"]
+  },
+  { "text": "\t …é  ", "width": 11, "hang": 6, "lines": ["  …é"] },
+  { "text": "", "width": 21, "hang": 6, "lines": [] },
+  { "text": "", "width": 25, "hang": 6, "lines": [] },
+  { "text": "     a…", "width": 21, "hang": 3, "lines": ["       a…"] },
+  {
+    "text": "with-hyphenéélonglonglonglonglongé\twith-hyphenword-  \t",
+    "width": 39,
+    "hang": 4,
+    "lines": ["  with-hyphenéélonglonglonglonglongé", "    with-hyphenword-"]
+  },
+  {
+    "text": " …-longlonglonglonglong…\t\t \ta…é ",
+    "width": 18,
+    "hang": 0,
+    "lines": ["   …-longlonglongl", "onglong…", "        a…é "]
+  },
+  {
+    "text": "with-hyphen \tlonglonglonglonglongé\t élonglonglonglonglong-with-hyphen\tlonglonglonglonglong  ",
+    "width": 11,
+    "hang": 5,
+    "lines": [
+      "  with-hyph",
+      "     en ",
+      "     longlo",
+      "     nglong",
+      "     longlo",
+      "     ngé",
+      "     élongl",
+      "     onglon",
+      "     glongl",
+      "     ong-wi",
+      "     th-hyp",
+      "     hen",
+      "     longlo",
+      "     nglong",
+      "     longlo",
+      "     ng"
+    ]
+  },
+  {
+    "text": "a \t with-hyphen       -é\tlonglonglonglonglong",
+    "width": 34,
+    "hang": 6,
+    "lines": ["  a        with-hyphen       -é", "      longlonglonglonglong"]
+  },
+  {
+    "text": "\t longlonglonglonglong-…word",
+    "width": 17,
+    "hang": 2,
+    "lines": ["           longlo", "  nglonglonglong-", "  …word"]
+  },
+  { "text": "a ", "width": 20, "hang": 1, "lines": ["  a"] },
+  {
+    "text": "\tlonglonglonglonglong\t\tlonglonglonglonglongé…- a",
+    "width": 26,
+    "hang": 4,
+    "lines": ["  longlonglonglonglong", "    longlonglonglonglongé…", "    - a"]
+  },
+  {
+    "text": "-wordlonglonglonglonglong………\t\téword",
+    "width": 14,
+    "hang": 4,
+    "lines": ["  -wordlonglon", "    glonglongl", "    ong………", "    éword"]
+  },
+  { "text": "wordaa\t", "width": 8, "hang": 5, "lines": ["  wordaa"] },
+  {
+    "text": "éwordwith-hyphen",
+    "width": 32,
+    "hang": 3,
+    "lines": ["  éwordwith-hyphen"]
+  },
+  {
+    "text": "- word- with-hyphen\t-  longlonglonglonglongé word",
+    "width": 31,
+    "hang": 1,
+    "lines": ["  - word- with-hyphen", " -  longlonglonglonglongé word"]
+  },
+  { "text": "éword", "width": 26, "hang": 0, "lines": ["  éword"] },
+  { "text": "… é…", "width": 28, "hang": 4, "lines": ["  … é…"] },
+  { "text": "", "width": 25, "hang": 3, "lines": [] },
+  {
+    "text": "--éwith-hyphenword-é longlonglonglonglong-word-\t ",
+    "width": 21,
+    "hang": 5,
+    "lines": [
+      "  --éwith-hyphenword-",
+      "     é longlonglonglo",
+      "     nglong-word- "
+    ]
+  },
+  {
+    "text": "word  …\t…with-hyphen",
+    "width": 34,
+    "hang": 4,
+    "lines": ["  word  … …with-hyphen"]
+  },
+  {
+    "text": "wordwordlonglonglonglonglong  ",
+    "width": 31,
+    "hang": 0,
+    "lines": ["  wordwordlonglonglonglonglong"]
+  },
+  { "text": "aa-", "width": 18, "hang": 0, "lines": ["  aa-"] },
+  {
+    "text": "a -longlonglonglonglong   with-hyphen   …é",
+    "width": 29,
+    "hang": 5,
+    "lines": ["  a -longlonglonglonglong ", "     with-hyphen   …é"]
+  },
+  {
+    "text": "wordwith-hyphené\t a\t-é   ",
+    "width": 11,
+    "hang": 5,
+    "lines": ["  wordwith-", "     hyphen", "     é", "     a", "     -é  "]
+  },
+  {
+    "text": "   -  …word …",
+    "width": 37,
+    "hang": 5,
+    "lines": ["     -  …word …"]
+  },
+  {
+    "text": "word-with-hyphen\t- longlonglonglonglongaa-",
+    "width": 8,
+    "hang": 2,
+    "lines": [
+      "  word-w",
+      "  ith-hy",
+      "  phen",
+      "  - long",
+      "  longlo",
+      "  nglong",
+      "  longaa",
+      "  -"
+    ]
+  },
+  {
+    "text": " word  longlonglonglonglongword",
+    "width": 39,
+    "hang": 1,
+    "lines": ["   word  longlonglonglonglongword"]
+  },
+  { "text": "-é ", "width": 15, "hang": 4, "lines": ["  -é "] },
+  {
+    "text": "é……longlonglonglonglong",
+    "width": 11,
+    "hang": 5,
+    "lines": ["  é……longlo", "     nglong", "     longlo", "     ng"]
+  },
+  {
+    "text": " -\t  a  …-a -with-hyphen",
+    "width": 26,
+    "hang": 6,
+    "lines": ["   -", "      a  …-a -with-hyphen"]
+  },
+  { "text": "", "width": 26, "hang": 4, "lines": [] },
+  {
+    "text": "with-hyphen- …",
+    "width": 14,
+    "hang": 5,
+    "lines": ["  with-hyphen-", "      …"]
+  },
+  {
+    "text": "…   aé\t   a",
+    "width": 10,
+    "hang": 4,
+    "lines": ["  …   aé", "    a"]
+  },
+  {
+    "text": "-  wordaé  \t    …",
+    "width": 20,
+    "hang": 4,
+    "lines": ["  -  wordaé", "    …"]
+  },
+  {
+    "text": "longlonglonglonglong with-hyphen",
+    "width": 30,
+    "hang": 5,
+    "lines": ["  longlonglonglonglong", "     with-hyphen"]
+  },
+  {
+    "text": "\t…é - longlonglonglonglong-  ",
+    "width": 17,
+    "hang": 1,
+    "lines": ["          …é - lo", " nglonglonglonglo", " ng- "]
+  },
+  { "text": "\tword ", "width": 11, "hang": 5, "lines": ["  word "] },
+  {
+    "text": "longlonglonglonglong",
+    "width": 17,
+    "hang": 2,
+    "lines": ["  longlonglonglon", "  glong"]
+  },
+  { "text": "-", "width": 14, "hang": 1, "lines": ["  -"] },
+  {
+    "text": "with-hyphen…longlonglonglonglongworda\twith-hyphenwith-hyphenword",
+    "width": 29,
+    "hang": 5,
+    "lines": [
+      "  with-hyphen…longlonglonglon",
+      "     glongworda   with-hyphen",
+      "     with-hyphenword"
+    ]
+  },
+  {
+    "text": "é  a… wordwordlonglonglonglonglong",
+    "width": 34,
+    "hang": 2,
+    "lines": ["  é  a…", "  wordwordlonglonglonglonglong"]
+  },
+  {
+    "text": "word…longlonglonglonglong…-a-with-hyphenword ",
+    "width": 13,
+    "hang": 0,
+    "lines": ["  word…longlo", "nglonglonglon", "g…-a-with-hyp", "henword"]
+  },
+  {
+    "text": "a  \ta\twordé  ",
+    "width": 32,
+    "hang": 1,
+    "lines": ["  a       a       wordé  "]
+  },
+  {
+    "text": "-longlonglonglonglongwith-hyphen…longlonglonglonglong-word",
+    "width": 24,
+    "hang": 4,
+    "lines": [
+      "  -longlonglonglonglongw",
+      "    ith-hyphen…longlongl",
+      "    onglonglong-word"
+    ]
+  },
+  {
+    "text": "-…  word…",
+    "width": 8,
+    "hang": 6,
+    "lines": ["  -…", "      wo", "      rd", "      …"]
+  },
+  {
+    "text": "\taa    a",
+    "width": 39,
+    "hang": 6,
+    "lines": ["          aa    a"]
+  },
+  {
+    "text": "word …ééé\tword…-wordlonglonglonglonglong",
+    "width": 29,
+    "hang": 5,
+    "lines": ["  word …ééé       word…-wordl", "     onglonglonglonglong"]
+  },
+  {
+    "text": "…  -\t… \té élonglonglonglonglong  é",
+    "width": 21,
+    "hang": 3,
+    "lines": ["  …  -    …       é é", "   longlonglonglonglo", "   ng  é"]
+  },
+  {
+    "text": "  é-éawith-hyphena é",
+    "width": 14,
+    "hang": 6,
+    "lines": ["    é-éawith-h", "      yphena é"]
+  },
+  {
+    "text": "wordwordélonglonglonglonglongwith-hyphen ",
+    "width": 34,
+    "hang": 0,
+    "lines": ["  wordwordélonglonglonglonglongwit", "h-hyphen "]
+  },
+  { "text": "aa \ta", "width": 40, "hang": 0, "lines": ["  aa      a"] },
+  {
+    "text": "…longlonglonglonglongwordwith-hyphen…wordlonglonglonglonglongword  with-hyphen",
+    "width": 16,
+    "hang": 5,
+    "lines": [
+      "  …longlonglongl",
+      "     onglongword",
+      "     with-hyphen",
+      "     …wordlonglo",
+      "     nglonglongl",
+      "     ongword  wi",
+      "     th-hyphen"
+    ]
+  },
+  { "text": "\t…", "width": 9, "hang": 3, "lines": ["   …"] },
+  { "text": "", "width": 9, "hang": 2, "lines": [] },
+  { "text": "éa", "width": 11, "hang": 6, "lines": ["  éa"] },
+  {
+    "text": "éé awordworda\t é\t",
+    "width": 26,
+    "hang": 1,
+    "lines": ["  éé awordworda    é"]
+  },
+  {
+    "text": " word  …worda longlonglonglonglongword…",
+    "width": 27,
+    "hang": 6,
+    "lines": ["   word  …worda longlonglon", "      glonglongword…"]
+  },
+  {
+    "text": "a a\t\t  longlonglonglonglong …\tword",
+    "width": 24,
+    "hang": 3,
+    "lines": ["  a a", "   longlonglonglonglong ", "   …        word"]
+  },
+  { "text": "-éword", "width": 29, "hang": 2, "lines": ["  -éword"] },
+  {
+    "text": " with-hyphen-a-  …  ",
+    "width": 22,
+    "hang": 4,
+    "lines": ["   with-hyphen-a-  … "]
+  },
+  {
+    "text": "longlonglonglonglongé with-hyphen\taéword-with-hyphenaalonglonglonglonglong ",
+    "width": 18,
+    "hang": 0,
+    "lines": [
+      "  longlonglonglong",
+      "longé with-hyphen",
+      "aéword-with-hyphen",
+      "aalonglonglonglong",
+      "long "
+    ]
+  },
+  { "text": "éword", "width": 28, "hang": 2, "lines": ["  éword"] },
+  { "text": " é  word\t", "width": 18, "hang": 0, "lines": ["   é  word"] },
+  {
+    "text": "longlonglonglonglong… ",
+    "width": 22,
+    "hang": 5,
+    "lines": ["  longlonglonglonglong", "     …"]
+  },
+  {
+    "text": "wordwith-hyphen-  …aa a  longlonglonglonglong",
+    "width": 8,
+    "hang": 3,
+    "lines": [
+      "  wordwi",
+      "   th-hy",
+      "   phen-",
+      "   …aa a",
+      "   longl",
+      "   onglo",
+      "   nglon",
+      "   glong"
+    ]
+  },
+  {
+    "text": "wordlonglonglonglonglong\taa  \t",
+    "width": 24,
+    "hang": 1,
+    "lines": ["  wordlonglonglonglonglo", " ng        aa  "]
+  },
+  {
+    "text": "  é\t  wordé ",
+    "width": 24,
+    "hang": 1,
+    "lines": ["    é       wordé "]
+  },
+  { "text": "-aword…", "width": 15, "hang": 6, "lines": ["  -aword…"] },
+  {
+    "text": "longlonglonglonglong    longlonglonglonglong\t\t …with-hyphenword",
+    "width": 10,
+    "hang": 5,
+    "lines": [
+      "  longlong",
+      "     longl",
+      "     onglo",
+      "     ng  ",
+      "     longl",
+      "     onglo",
+      "     nglon",
+      "     glong",
+      "     …with",
+      "     -hyph",
+      "     enwor",
+      "     d"
+    ]
+  },
+  {
+    "text": "with-hyphen  -…longlonglonglonglong",
+    "width": 36,
+    "hang": 5,
+    "lines": ["  with-hyphen", "     -…longlonglonglonglong"]
+  },
+  {
+    "text": "longlonglonglonglongwith-hyphen   \t-with-hyphenword-",
+    "width": 39,
+    "hang": 2,
+    "lines": ["  longlonglonglonglongwith-hyphen", "  -with-hyphenword-"]
+  },
+  {
+    "text": "\t   awordwordaword\t…-…word",
+    "width": 39,
+    "hang": 0,
+    "lines": ["             awordwordaword", "…-…word"]
+  },
+  {
+    "text": "éé…wordlonglonglonglonglong word   ",
+    "width": 13,
+    "hang": 1,
+    "lines": ["  éé…wordlong", " longlonglong", " long word"]
+  },
+  {
+    "text": " a…élonglonglonglonglongéé\twith-hyphen\tlonglonglonglonglong-longlonglonglonglong",
+    "width": 12,
+    "hang": 5,
+    "lines": [
+      "   a…élonglo",
+      "     nglongl",
+      "     onglong",
+      "     éé",
+      "     with-hy",
+      "     phen",
+      "     longlon",
+      "     glonglo",
+      "     nglong-",
+      "     longlon",
+      "     glonglo",
+      "     nglong"
+    ]
+  },
+  {
+    "text": "word…longlonglonglonglong-…longlonglonglonglonga…",
+    "width": 26,
+    "hang": 3,
+    "lines": [
+      "  word…longlonglonglonglon",
+      "   g-…longlonglonglonglong",
+      "   a…"
+    ]
+  },
+  {
+    "text": "…-\t………é…  longlonglonglonglongalonglonglonglonglong",
+    "width": 22,
+    "hang": 3,
+    "lines": [
+      "  …-      ………é…  longl",
+      "   onglonglonglongalon",
+      "   glonglonglonglong"
+    ]
+  },
+  { "text": " -wordé é", "width": 21, "hang": 0, "lines": ["   -wordé é"] },
+  { "text": "", "width": 31, "hang": 2, "lines": [] },
+  {
+    "text": "longlonglonglonglongéwith-hyphena  longlonglonglonglong \t ",
+    "width": 30,
+    "hang": 3,
+    "lines": [
+      "  longlonglonglonglongéwith-hy",
+      "   phena  longlonglonglonglong"
+    ]
+  },
+  {
+    "text": "longlonglonglonglongword é-…worda--",
+    "width": 20,
+    "hang": 1,
+    "lines": ["  longlonglonglonglo", " ngword é-…worda--"]
+  },
+  {
+    "text": "     …with-hyphen\t",
+    "width": 32,
+    "hang": 1,
+    "lines": ["       …with-hyphen"]
+  },
+  { "text": "--", "width": 9, "hang": 6, "lines": ["  --"] },
+  { "text": "word-word", "width": 39, "hang": 4, "lines": ["  word-word"] },
+  {
+    "text": "-a-wordlonglonglonglonglong ",
+    "width": 21,
+    "hang": 6,
+    "lines": ["  -a-wordlonglonglong", "      longlong"]
+  },
+  {
+    "text": " with-hyphen\twordwith-hyphen  a-with-hyphen    -  ",
+    "width": 34,
+    "hang": 1,
+    "lines": ["   with-hyphen    wordwith-hyphen", " a-with-hyphen    -"]
+  },
+  { "text": "word…-aé\t", "width": 22, "hang": 2, "lines": ["  word…-aé"] },
+  {
+    "text": "with-hyphenwith-hyphenwith-hyphen   longlonglonglonglong\t  -wordword-  with-hyphen",
+    "width": 39,
+    "hang": 5,
+    "lines": [
+      "  with-hyphenwith-hyphenwith-hyphen",
+      "     longlonglonglonglong",
+      "     -wordword-  with-hyphen"
+    ]
+  },
+  {
+    "text": "-élonglonglonglonglongélonglonglonglonglongword…-éword-a",
+    "width": 27,
+    "hang": 1,
+    "lines": [
+      "  -élonglonglonglonglongélo",
+      " nglonglonglonglongword…-éw",
+      " ord-a"
+    ]
+  },
+  {
+    "text": "ééaword\tawith-hyphenawith-hyphen\twith-hyphené",
+    "width": 28,
+    "hang": 4,
+    "lines": ["  ééaword", "    awith-hyphenawith-hyphen", "    with-hyphené"]
+  },
+  {
+    "text": "with-hyphen\t…wordword\t…longlonglonglonglong\té  aa  ",
+    "width": 19,
+    "hang": 5,
+    "lines": [
+      "  with-hyphen",
+      "     …wordword",
+      "     …longlonglongl",
+      "     onglong   é",
+      "     aa"
+    ]
+  },
+  { "text": "", "width": 34, "hang": 6, "lines": [] },
+  {
+    "text": "--longlonglonglonglong longlonglonglonglonglonglonglonglonglong with-hyphen élonglonglonglonglongaé\t",
+    "width": 22,
+    "hang": 4,
+    "lines": [
+      "  --longlonglonglonglo",
+      "    ng longlonglonglon",
+      "    glonglonglonglongl",
+      "    onglong with-hyphe",
+      "    n élonglonglonglon",
+      "    glongaé"
+    ]
+  },
+  {
+    "text": "\t\t      longlonglonglonglongworda…",
+    "width": 11,
+    "hang": 3,
+    "lines": [
+      "         ",
+      "    longlon",
+      "   glonglon",
+      "   glongwor",
+      "   da…"
+    ]
+  },
+  {
+    "text": "- awith-hyphenéé……ééé\twordé",
+    "width": 36,
+    "hang": 1,
+    "lines": ["  - awith-hyphenéé……ééé   wordé"]
+  },
+  {
+    "text": "…\t  aéword …longlonglonglonglong",
+    "width": 40,
+    "hang": 4,
+    "lines": ["  …         aéword …longlonglonglonglong"]
+  },
+  {
+    "text": "-longlonglonglonglong     \twith-hyphen",
+    "width": 32,
+    "hang": 5,
+    "lines": ["  -longlonglonglonglong ", "     with-hyphen"]
+  },
+  { "text": " …  ", "width": 8, "hang": 4, "lines": ["   …"] },
+  {
+    "text": "word word-…a\t\twith-hyphen-longlonglonglonglong ",
+    "width": 40,
+    "hang": 1,
+    "lines": ["  word word-…a", " with-hyphen-longlonglonglonglong"]
+  },
+  {
+    "text": "é\twordwith-hyphen… longlonglonglonglongwith-hyphen",
+    "width": 37,
+    "hang": 3,
+    "lines": [
+      "  é       wordwith-hyphen…",
+      "   longlonglonglonglongwith-hyphen"
+    ]
+  },
+  {
+    "text": "\t  éwith-hyphen\t longlonglonglonglonglonglonglonglonglongwith-hyphenaéwordword",
+    "width": 37,
+    "hang": 2,
+    "lines": [
+      "            éwith-hyphen   longlonglo",
+      "  nglonglonglonglonglonglonglongwith-",
+      "  hyphenaéwordword"
+    ]
+  },
+  {
+    "text": "with-hyphené   …  with-hyphena  \t",
+    "width": 37,
+    "hang": 1,
+    "lines": ["  with-hyphené   …  with-hyphena"]
+  },
+  { "text": "-é…aword\t\t", "width": 34, "hang": 2, "lines": ["  -é…aword"] },
+  { "text": "", "width": 14, "hang": 0, "lines": [] },
+  {
+    "text": "é\t    longlonglonglonglong",
+    "width": 13,
+    "hang": 4,
+    "lines": ["  é", "    longlongl", "    onglonglo", "    ng"]
+  },
+  { "text": "", "width": 27, "hang": 5, "lines": [] },
+  { "text": "", "width": 8, "hang": 1, "lines": [] },
+  {
+    "text": "longlonglonglonglong élonglonglonglonglong… longlonglonglonglong",
+    "width": 21,
+    "hang": 0,
+    "lines": [
+      "  longlonglonglonglon",
+      "g élonglonglonglonglo",
+      "ng… longlonglonglongl",
+      "ong"
+    ]
+  },
+  {
+    "text": "longlonglonglonglong ",
+    "width": 14,
+    "hang": 0,
+    "lines": ["  longlonglong", "longlong "]
+  },
+  {
+    "text": " \t\twith-hyphenwordlonglonglonglonglong",
+    "width": 12,
+    "hang": 0,
+    "lines": ["        with", "-hyphenwordl", "onglonglongl", "onglong"]
+  },
+  { "text": "word  ", "width": 39, "hang": 4, "lines": ["  word"] },
+  { "text": "word-- \t", "width": 24, "hang": 6, "lines": ["  word-- "] },
+  {
+    "text": "\tword éwordwith-hyphenword… longlonglonglonglong-",
+    "width": 34,
+    "hang": 1,
+    "lines": [
+      "          word",
+      " éwordwith-hyphenword…",
+      " longlonglonglonglong-"
+    ]
+  },
+  { "text": "- a", "width": 32, "hang": 5, "lines": ["  - a"] },
+  {
+    "text": "word-word\twith-hyphenwordé   with-hyphen…with-hyphen",
+    "width": 24,
+    "hang": 3,
+    "lines": [
+      "  word-word",
+      "   with-hyphenwordé   wi",
+      "   th-hyphen…with-hyphen"
+    ]
+  },
+  {
+    "text": "\tlonglonglonglonglonglonglonglonglonglonglonglonglonglonglongwith-hyphen éaa…éwith-hyphen",
+    "width": 18,
+    "hang": 2,
+    "lines": [
+      "          longlong",
+      "  longlonglonglong",
+      "  longlonglonglong",
+      "  longlonglonglong",
+      "  longwith-hyphen ",
+      "  éaa…éwith-hyphen"
+    ]
+  },
+  {
+    "text": " with-hyphenword  …é with-hyphenwith-hyphen word  ",
+    "width": 22,
+    "hang": 5,
+    "lines": [
+      "   with-hyphenword  …é",
+      "      with-hyphenwith-",
+      "     hyphen word"
+    ]
+  },
+  { "text": "  ", "width": 27, "hang": 6, "lines": [] },
+  {
+    "text": "… … \télonglonglonglonglonga-",
+    "width": 32,
+    "hang": 5,
+    "lines": ["  … …", "     élonglonglonglonglonga-"]
+  },
+  {
+    "text": "…\tawith-hyphen -longlonglonglonglongword",
+    "width": 21,
+    "hang": 3,
+    "lines": ["  …", "   awith-hyphen -long", "   longlonglonglongwo", "   rd"]
+  },
+  { "text": "é  …  ", "width": 29, "hang": 2, "lines": ["  é  …"] },
+  {
+    "text": "- longlonglonglonglongé- with-hyphen  -",
+    "width": 16,
+    "hang": 0,
+    "lines": ["  - longlonglong", "longlongé-", "with-hyphen  -"]
+  },
+  {
+    "text": "\tword  \tword\t … …a  …with-hyphen",
+    "width": 20,
+    "hang": 6,
+    "lines": ["          word", "      word     … …a", "      …with-hyphen"]
+  },
+  {
+    "text": "  with-hyphen   \t---  word",
+    "width": 20,
+    "hang": 5,
+    "lines": ["    with-hyphen", "     ---  word"]
+  },
+  {
+    "text": "longlonglonglonglong\t  longlonglonglonglongé",
+    "width": 32,
+    "hang": 1,
+    "lines": ["  longlonglonglonglong", " longlonglonglonglongé"]
+  },
+  { "text": "\ta", "width": 20, "hang": 6, "lines": ["          a"] },
+  {
+    "text": "-with-hyphen   éwith-hyphena\tlonglonglonglonglong  ",
+    "width": 23,
+    "hang": 1,
+    "lines": ["  -with-hyphen", " éwith-hyphena", " longlonglonglonglong"]
+  },
+  {
+    "text": "with-hyphen  wordwith-hyphen\t    \t",
+    "width": 21,
+    "hang": 4,
+    "lines": ["  with-hyphen", "    wordwith-hyphen"]
+  },
+  {
+    "text": "aawordlonglonglonglonglonga with-hyphen-  longlonglonglonglong\twordé",
+    "width": 32,
+    "hang": 1,
+    "lines": [
+      "  aawordlonglonglonglonglonga wi",
+      " th-hyphen-",
+      " longlonglonglonglong  wordé"
+    ]
+  },
+  {
+    "text": "longlonglonglonglong",
+    "width": 32,
+    "hang": 3,
+    "lines": ["  longlonglonglonglong"]
+  },
+  { "text": " é-", "width": 25, "hang": 2, "lines": ["   é-"] },
+  {
+    "text": " with-hyphenworda\t - \twordwith-hyphen",
+    "width": 10,
+    "hang": 4,
+    "lines": [
+      "   with-hy",
+      "    phenwo",
+      "    rda",
+      "    - ",
+      "    wordwi",
+      "    th-hyp",
+      "    hen"
+    ]
+  },
+  {
+    "text": "  …word with-hyphen --",
+    "width": 22,
+    "hang": 2,
+    "lines": ["    …word with-hyphen", "  --"]
+  },
+  {
+    "text": " longlonglonglonglong…longlonglonglonglong \t with-hyphen--aword a",
+    "width": 22,
+    "hang": 2,
+    "lines": [
+      "   longlonglonglonglon",
+      "  g…longlonglonglonglo",
+      "  ng",
+      "  with-hyphen--aword a"
+    ]
+  },
+  {
+    "text": "longlonglonglonglong\t-a-wordwith-hyphen   \ta a",
+    "width": 34,
+    "hang": 2,
+    "lines": ["  longlonglonglonglong", "  -a-wordwith-hyphen      a a"]
+  },
+  {
+    "text": "word    -longlonglonglonglongé\t ……   ",
+    "width": 15,
+    "hang": 6,
+    "lines": [
+      "  word    -long",
+      "      longlongl",
+      "      onglongé",
+      "       …… "
+    ]
+  },
+  {
+    "text": "…   …with-hyphenwith-hyphenlonglonglonglonglong",
+    "width": 35,
+    "hang": 5,
+    "lines": ["  …   …with-hyphenwith-hyphenlonglo", "     nglonglonglong"]
+  },
+  {
+    "text": "…\ta\té…  longlonglonglonglong… word",
+    "width": 29,
+    "hang": 2,
+    "lines": ["  …       a       é…", "  longlonglonglonglong… word"]
+  },
+  {
+    "text": "   …with-hyphen-with-hyphen…",
+    "width": 16,
+    "hang": 2,
+    "lines": ["     …with-hyphe", "  n-with-hyphen…"]
+  },
+  {
+    "text": "\t  \t-éa",
+    "width": 34,
+    "hang": 4,
+    "lines": ["                  -éa"]
+  },
+  { "text": "-", "width": 40, "hang": 0, "lines": ["  -"] },
+  {
+    "text": "  é\té aawith-hyphen   -word",
+    "width": 16,
+    "hang": 0,
+    "lines": ["    é     é aawi", "th-hyphen", " -word"]
+  },
+  {
+    "text": "-word longlonglonglonglong  … ",
+    "width": 36,
+    "hang": 2,
+    "lines": ["  -word longlonglonglonglong  … "]
+  },
+  {
+    "text": "wordéé -\twordlonglonglonglonglong…-\t   longlonglonglonglong",
+    "width": 32,
+    "hang": 5,
+    "lines": [
+      "  wordéé -",
+      "     wordlonglonglonglonglong…-",
+      "        longlonglonglonglong"
+    ]
+  },
+  {
+    "text": "éé longlonglonglonglong  with-hyphenlonglonglonglonglong  wordalonglonglonglonglongword…",
+    "width": 20,
+    "hang": 2,
+    "lines": [
+      "  éé longlonglonglon",
+      "  glong  with-hyphen",
+      "  longlonglonglonglo",
+      "  ng  wordalonglongl",
+      "  onglonglongword…"
+    ]
+  },
+  {
+    "text": "   \tword…\t\t with-hyphen\t",
+    "width": 23,
+    "hang": 0,
+    "lines": ["          word…", "with-hyphen"]
+  },
+  {
+    "text": " word with-hyphen  with-hyphena  ",
+    "width": 29,
+    "hang": 5,
+    "lines": ["   word with-hyphen", "     with-hyphena "]
+  },
+  { "text": "with-hyphen", "width": 27, "hang": 3, "lines": ["  with-hyphen"] },
+  {
+    "text": "   \tlonglonglonglonglong-…longlonglonglonglong longlonglonglonglong with-hyphen\t",
+    "width": 33,
+    "hang": 5,
+    "lines": [
+      "          longlonglonglonglong-…l",
+      "     onglonglonglonglong longlong",
+      "     longlonglong with-hyphen"
+    ]
+  },
+  {
+    "text": "word…with-hyphen",
+    "width": 40,
+    "hang": 2,
+    "lines": ["  word…with-hyphen"]
+  },
+  { "text": " -wordé", "width": 39, "hang": 3, "lines": ["   -wordé"] },
+  {
+    "text": "a\t with-hyphen … ",
+    "width": 40,
+    "hang": 4,
+    "lines": ["  a        with-hyphen … "]
+  },
+  {
+    "text": "\t\ta    ",
+    "width": 36,
+    "hang": 2,
+    "lines": ["                  a  "]
+  },
+  {
+    "text": "-  longlonglonglonglong\t a\t-with-hyphen-",
+    "width": 19,
+    "hang": 2,
+    "lines": ["  -  longlonglonglo", "  nglong  a", "  -with-hyphen-"]
+  },
+  { "text": "-  word", "width": 17, "hang": 4, "lines": ["  -  word"] },
+  {
+    "text": "worda  word a longlonglonglonglonga",
+    "width": 34,
+    "hang": 5,
+    "lines": ["  worda  word", "     a longlonglonglonglonga"]
+  },
+  {
+    "text": "a\t\tword",
+    "width": 22,
+    "hang": 2,
+    "lines": ["  a               word"]
+  },
+  {
+    "text": " with-hyphenwith-hyphenwith-hyphené…\t word-longlonglonglonglong…",
+    "width": 8,
+    "hang": 2,
+    "lines": [
+      "   with-",
+      "  hyphen",
+      "  with-h",
+      "  yphenw",
+      "  ith-hy",
+      "  phené…",
+      "  word-l",
+      "  onglon",
+      "  glongl",
+      "  onglon",
+      "  g…"
+    ]
+  },
+  {
+    "text": "\taa… -  with-hyphen\t\t",
+    "width": 13,
+    "hang": 0,
+    "lines": ["  aa… -", "with-hyphen"]
+  },
+  {
+    "text": "…é--word-wordwith-hyphen…é",
+    "width": 37,
+    "hang": 4,
+    "lines": ["  …é--word-wordwith-hyphen…é"]
+  },
+  {
+    "text": "   \t   …with-hyphen  -…awith-hyphen…longlonglonglonglong",
+    "width": 29,
+    "hang": 5,
+    "lines": [
+      "             …with-hyphen  -…",
+      "     awith-hyphen…longlonglon",
+      "     glonglong"
+    ]
+  },
+  {
+    "text": "   longlonglonglonglonglonglonglonglonglongword",
+    "width": 20,
+    "hang": 0,
+    "lines": ["     longlonglonglon", "glonglonglonglonglon", "glongword"]
+  },
+  { "text": "", "width": 22, "hang": 3, "lines": [] },
+  {
+    "text": " longlonglonglonglong longlonglonglonglong --\t\twith-hyphenlonglonglonglonglong…",
+    "width": 25,
+    "hang": 4,
+    "lines": [
+      "   longlonglonglonglong l",
+      "    onglonglonglonglong -",
+      "    -           with-hyph",
+      "    enlonglonglonglonglon",
+      "    g…"
+    ]
+  },
+  { "text": "é……", "width": 9, "hang": 2, "lines": ["  é……"] },
+  { "text": " é…- -", "width": 26, "hang": 3, "lines": ["   é…- -"] },
+  { "text": "…aé\t é", "width": 33, "hang": 3, "lines": ["  …aé      é"] },
+  { "text": "…", "width": 35, "hang": 1, "lines": ["  …"] },
+  {
+    "text": "     word -  é    ",
+    "width": 15,
+    "hang": 1,
+    "lines": ["       word -", " é"]
+  },
+  { "text": " ", "width": 27, "hang": 0, "lines": [] },
+  { "text": "  é", "width": 8, "hang": 5, "lines": ["    é"] },
+  {
+    "text": "longlonglonglonglong…word …-…-",
+    "width": 21,
+    "hang": 1,
+    "lines": ["  longlonglonglonglon", " g…word …-…-"]
+  },
+  {
+    "text": "éwith-hyphenaawith-hyphen-a…… word",
+    "width": 25,
+    "hang": 4,
+    "lines": ["  éwith-hyphenaawith-hyph", "    en-a…… word"]
+  },
+  {
+    "text": "…élonglonglonglonglong-longlonglonglonglong  a…",
+    "width": 35,
+    "hang": 3,
+    "lines": ["  …élonglonglonglonglong-longlonglo", "   nglonglong  a…"]
+  },
+  { "text": "\t é ", "width": 36, "hang": 3, "lines": ["           é"] },
+  { "text": "  ", "width": 19, "hang": 1, "lines": [] },
+  {
+    "text": "   …\ta   a…-a",
+    "width": 16,
+    "hang": 0,
+    "lines": ["     …    a", " a…-a"]
+  },
+  {
+    "text": "    aword…with-hyphenwith-hyphen",
+    "width": 26,
+    "hang": 5,
+    "lines": ["      aword…with-hyphenwit", "     h-hyphen"]
+  },
+  {
+    "text": " longlonglonglonglongwith-hyphen-wordélonglonglonglonglongé\t",
+    "width": 15,
+    "hang": 6,
+    "lines": [
+      "   longlonglong",
+      "      longlongw",
+      "      ith-hyphe",
+      "      n-wordélo",
+      "      nglonglon",
+      "      glonglong",
+      "      é"
+    ]
+  },
+  {
+    "text": "awith-hyphenlonglonglonglonglong",
+    "width": 40,
+    "hang": 0,
+    "lines": ["  awith-hyphenlonglonglonglonglong"]
+  },
+  {
+    "text": "…with-hyphenwith-hyphenwordélonglonglonglonglong élonglonglonglonglongwith-hyphen word  ",
+    "width": 32,
+    "hang": 1,
+    "lines": [
+      "  …with-hyphenwith-hyphenwordélo",
+      " nglonglonglonglong élonglonglon",
+      " glonglongwith-hyphen word "
+    ]
+  },
+  {
+    "text": "      aalonglonglonglonglong  ",
+    "width": 21,
+    "hang": 3,
+    "lines": ["        aalonglonglon", "   glonglong"]
+  },
+  {
+    "text": "  longlonglonglonglong\tawith-hyphenlonglonglonglonglong-",
+    "width": 26,
+    "hang": 0,
+    "lines": [
+      "    longlonglonglonglong",
+      "awith-hyphenlonglonglonglo",
+      "nglong-"
+    ]
+  },
+  { "text": "word  word", "width": 23, "hang": 6, "lines": ["  word  word"] },
+  { "text": "\t", "width": 17, "hang": 5, "lines": [] },
+  {
+    "text": "with-hyphen-\ta  …",
+    "width": 13,
+    "hang": 0,
+    "lines": ["  with-hyphen", "-    a  …"]
+  },
+  {
+    "text": "-with-hyphen with-hyphenélonglonglonglonglong",
+    "width": 29,
+    "hang": 0,
+    "lines": ["  -with-hyphen with-hyphenélo", "nglonglonglonglong"]
+  },
+  {
+    "text": "-é\t\téaa  ",
+    "width": 32,
+    "hang": 4,
+    "lines": ["  -é              éaa"]
+  },
+  {
+    "text": " with-hyphenlonglonglonglonglong\t\t longlonglonglonglong…",
+    "width": 29,
+    "hang": 0,
+    "lines": ["   with-hyphenlonglonglonglon", "glong", "longlonglonglonglong…"]
+  },
+  {
+    "text": "\tlonglonglonglonglongwith-hyphen…  ",
+    "width": 38,
+    "hang": 6,
+    "lines": ["  longlonglonglonglongwith-hyphen… "]
+  },
+  {
+    "text": "with-hyphené ",
+    "width": 9,
+    "hang": 3,
+    "lines": ["  with-hy", "   phené "]
+  },
+  {
+    "text": "-longlonglonglonglongword…with-hyphenlonglonglonglonglong",
+    "width": 8,
+    "hang": 2,
+    "lines": [
+      "  -longl",
+      "  onglon",
+      "  glongl",
+      "  ongwor",
+      "  d…with",
+      "  -hyphe",
+      "  nlongl",
+      "  onglon",
+      "  glongl",
+      "  ong"
+    ]
+  },
+  {
+    "text": "with-hyphen\tlonglonglonglonglong-a",
+    "width": 37,
+    "hang": 3,
+    "lines": ["  with-hyphen", "   longlonglonglonglong-a"]
+  },
+  {
+    "text": " éwordé…longlonglonglonglongwordwith-hyphen\té\ta-",
+    "width": 29,
+    "hang": 3,
+    "lines": [
+      "   éwordé…longlonglonglonglon",
+      "   gwordwith-hyphen     é",
+      "   a-"
+    ]
+  },
+  { "text": "worda", "width": 25, "hang": 5, "lines": ["  worda"] },
+  {
+    "text": "…wordwith-hyphen  é-\té    …a  ",
+    "width": 31,
+    "hang": 1,
+    "lines": ["  …wordwith-hyphen  é-    é   ", " …a"]
+  },
+  { "text": "", "width": 29, "hang": 1, "lines": [] },
+  { "text": "", "width": 21, "hang": 2, "lines": [] },
+  {
+    "text": "word word\t word…",
+    "width": 14,
+    "hang": 0,
+    "lines": ["  word word", "word…"]
+  },
+  { "text": "", "width": 37, "hang": 1, "lines": [] },
+  {
+    "text": "\t\talonglonglonglonglonga\t\t-- longlonglonglonglong",
+    "width": 8,
+    "hang": 6,
+    "lines": [
+      "      al",
+      "      on",
+      "      gl",
+      "      on",
+      "      gl",
+      "      on",
+      "      gl",
+      "      on",
+      "      gl",
+      "      on",
+      "      ga",
+      "      --",
+      "      lo",
+      "      ng",
+      "      lo",
+      "      ng",
+      "      lo",
+      "      ng",
+      "      lo",
+      "      ng",
+      "      lo",
+      "      ng"
+    ]
+  },
+  {
+    "text": "  \tlonglonglonglonglong ",
+    "width": 26,
+    "hang": 3,
+    "lines": ["  longlonglonglonglong "]
+  },
+  { "text": "   ", "width": 17, "hang": 5, "lines": [] },
+  {
+    "text": "   with-hyphen -\t ",
+    "width": 10,
+    "hang": 5,
+    "lines": ["     with-", "     hyphe", "     n -"]
+  },
+  { "text": "   …éword", "width": 36, "hang": 4, "lines": ["     …éword"] },
+  {
+    "text": " \t…longlonglonglonglongwordwordé-a\twith-hyphen ",
+    "width": 33,
+    "hang": 3,
+    "lines": [
+      "          …longlonglonglonglongwo",
+      "   rdwordé-a        with-hyphen"
+    ]
+  },
+  { "text": "-  é -", "width": 12, "hang": 3, "lines": ["  -  é -"] },
+  {
+    "text": "longlonglonglonglong   \twith-hyphenwith-hyphenword é longlonglonglonglong",
+    "width": 10,
+    "hang": 4,
+    "lines": [
+      "  longlong",
+      "    longlo",
+      "    nglong",
+      "      with",
+      "    -hyphe",
+      "    nwith-",
+      "    hyphen",
+      "    word é",
+      "    longlo",
+      "    nglong",
+      "    longlo",
+      "    ng"
+    ]
+  },
+  { "text": " …- ", "width": 13, "hang": 4, "lines": ["   …- "] },
+  {
+    "text": "  é  with-hyphen  - …  ",
+    "width": 11,
+    "hang": 1,
+    "lines": ["    é  with", " -hyphen ", " - …"]
+  },
+  { "text": "-", "width": 33, "hang": 5, "lines": ["  -"] },
+  {
+    "text": " aalonglonglonglonglong\twith-hyphen é longlonglonglonglong… é",
+    "width": 24,
+    "hang": 2,
+    "lines": [
+      "   aalonglonglonglonglon",
+      "  g with-hyphen é longlo",
+      "  nglonglonglong… é"
+    ]
+  },
+  {
+    "text": "é- longlonglonglonglong",
+    "width": 27,
+    "hang": 2,
+    "lines": ["  é- longlonglonglonglong"]
+  },
+  {
+    "text": "  longlonglonglonglong",
+    "width": 24,
+    "hang": 0,
+    "lines": ["    longlonglonglonglong"]
+  },
+  {
+    "text": "with-hyphenword…a é \té \t a",
+    "width": 38,
+    "hang": 0,
+    "lines": ["  with-hyphenword…a é     é        a"]
+  },
+  {
+    "text": "……word a wordwith-hyphen\twith-hyphené",
+    "width": 29,
+    "hang": 0,
+    "lines": ["  ……word a wordwith-hyphen", "with-hyphené"]
+  },
+  {
+    "text": "  \twith-hyphen",
+    "width": 16,
+    "hang": 3,
+    "lines": ["    ", "   with-hyphen"]
+  },
+  {
+    "text": "wordawordwith-hyphen…word- longlonglonglonglong  ",
+    "width": 21,
+    "hang": 5,
+    "lines": [
+      "  wordawordwith-hyphe",
+      "     n…word- longlong",
+      "     longlonglong"
+    ]
+  },
+  { "text": "", "width": 13, "hang": 2, "lines": [] },
+  {
+    "text": "wordéwith-hyphenwith-hyphenword-a-word",
+    "width": 27,
+    "hang": 1,
+    "lines": ["  wordéwith-hyphenwith-hyph", " enword-a-word"]
+  },
+  {
+    "text": " … with-hyphen",
+    "width": 24,
+    "hang": 6,
+    "lines": ["   … with-hyphen"]
+  },
+  {
+    "text": "word with-hyphenword…    \tlonglonglonglonglong-",
+    "width": 34,
+    "hang": 6,
+    "lines": ["  word with-hyphenword…    ", "      longlonglonglonglong-"]
+  },
+  { "text": "  -", "width": 29, "hang": 5, "lines": ["    -"] },
+  {
+    "text": "with-hyphen\t\tword  with-hyphen  \t",
+    "width": 19,
+    "hang": 0,
+    "lines": ["  with-hyphen", "word  with-hyphen"]
+  },
+  {
+    "text": " with-hyphen",
+    "width": 24,
+    "hang": 3,
+    "lines": ["   with-hyphen"]
+  },
+  {
+    "text": "longlonglonglonglong…longlonglonglonglong-\t\t longlonglonglonglong…  \tlonglonglonglonglong",
+    "width": 37,
+    "hang": 1,
+    "lines": [
+      "  longlonglonglonglong…longlonglonglo",
+      " nglong-",
+      " longlonglonglonglong…",
+      " longlonglonglonglong"
+    ]
+  },
+  { "text": "word… -", "width": 34, "hang": 5, "lines": ["  word… -"] },
+  {
+    "text": "longlonglonglonglong-…  with-hyphen",
+    "width": 24,
+    "hang": 3,
+    "lines": ["  longlonglonglonglong-…", "    with-hyphen"]
+  },
+  {
+    "text": " word word a",
+    "width": 10,
+    "hang": 2,
+    "lines": ["   word wo", "  rd a"]
+  },
+  {
+    "text": "word… word-…longlonglonglonglong ",
+    "width": 34,
+    "hang": 2,
+    "lines": ["  word…", "  word-…longlonglonglonglong "]
+  },
+  {
+    "text": "word …--longlonglonglonglongé",
+    "width": 21,
+    "hang": 3,
+    "lines": ["  word …--longlonglon", "   glonglongé"]
+  },
+  { "text": "", "width": 21, "hang": 0, "lines": [] },
+  {
+    "text": "longlonglonglonglong …with-hyphenlonglonglonglonglong-a longlonglonglonglong",
+    "width": 22,
+    "hang": 1,
+    "lines": [
+      "  longlonglonglonglong",
+      " …with-hyphenlonglongl",
+      " onglonglong-a",
+      " longlonglonglonglong"
+    ]
+  },
+  {
+    "text": "wordlonglonglonglonglong   word …longlonglonglonglongword ",
+    "width": 14,
+    "hang": 1,
+    "lines": [
+      "  wordlonglong",
+      " longlonglong",
+      " word …longlon",
+      " glonglonglong",
+      " word "
+    ]
+  },
+  { "text": "", "width": 21, "hang": 5, "lines": [] },
+  { "text": "   - …é  ", "width": 17, "hang": 0, "lines": ["     - …é"] },
+  { "text": "   … ", "width": 8, "hang": 5, "lines": ["     …"] },
+  {
+    "text": "……longlonglonglonglong…longlonglonglonglong",
+    "width": 36,
+    "hang": 4,
+    "lines": ["  ……longlonglonglonglong…longlonglon", "    glonglong"]
+  },
+  {
+    "text": "  with-hyphen…longlonglonglonglong",
+    "width": 23,
+    "hang": 4,
+    "lines": ["    with-hyphen…longlon", "    glonglonglong"]
+  },
+  {
+    "text": "…é…   longlonglonglonglongwith-hyphen\t ",
+    "width": 34,
+    "hang": 5,
+    "lines": ["  …é…", "      longlonglonglonglongwith-hyp", "     hen"]
+  },
+  {
+    "text": "-…--\téword",
+    "width": 33,
+    "hang": 4,
+    "lines": ["  -…--    éword"]
+  },
+  {
+    "text": "alonglonglonglonglong  -",
+    "width": 40,
+    "hang": 3,
+    "lines": ["  alonglonglonglonglong  -"]
+  },
+  {
+    "text": "-  éwith-hyphenéword",
+    "width": 16,
+    "hang": 5,
+    "lines": ["  -  éwith-hyphe", "     néword"]
+  }
+]

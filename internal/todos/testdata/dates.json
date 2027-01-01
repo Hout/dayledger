@@ -1,0 +1,2218 @@
+[
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "none",
+    "resolved": { "ok": ["", []] },
+    "note": "got no date from 'plan: none #t'; write plan:none"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "today",
+    "resolved": { "ok": ["2026-12-28", []] },
+    "note": "got no date from 'plan: today #t'; write plan:today"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "TOMORROW",
+    "resolved": { "ok": ["2026-12-29", []] },
+    "note": "got no date from 'plan: TOMORROW #t'; write plan:tomorrow"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "day-after-tomorrow",
+    "resolved": { "ok": ["2026-12-30", []] },
+    "note": "got no date from 'plan: day-after-tomorrow #t'; write plan:day-after-tomorrow"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "mon",
+    "resolved": { "ok": ["2027-01-04", []] },
+    "note": "got no date from 'plan: mon #t'; write plan:mon"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "Friday",
+    "resolved": { "ok": ["2027-01-01", []] },
+    "note": "got no date from 'plan: Friday #t'; write plan:friday"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "sun",
+    "resolved": { "ok": ["2027-01-03", []] },
+    "note": "got no date from 'plan: sun #t'; write plan:sun"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "3d",
+    "resolved": { "ok": ["2026-12-31", []] },
+    "note": "got no date from 'plan: 3d #t'; write plan:3d"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "2w",
+    "resolved": { "ok": ["2027-01-11", []] },
+    "note": "got no date from 'plan: 2w #t'; write plan:2w"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "2m",
+    "resolved": {
+      "ok": [
+        "2027-02-28",
+        [
+          "due 2027-02-28 is a Sunday, not a workday; nearest: 2027-02-26, 2027-03-01"
+        ]
+      ]
+    },
+    "note": "got no date from 'plan: 2m #t'; write plan:2m"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "1y",
+    "resolved": { "ok": ["2027-12-28", []] },
+    "note": "got no date from 'plan: 1y #t'; write plan:1y"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "3-workdays",
+    "resolved": { "ok": ["2026-12-31", []] },
+    "note": "got no date from 'plan: 3-workdays #t'; write plan:3-workdays"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "three-days",
+    "resolved": { "ok": ["2026-12-31", []] },
+    "note": "got no date from 'plan: three-days #t'; write plan:three-days"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "in-one-week",
+    "resolved": {
+      "ok": [
+        "2027-01-04",
+        [
+          "due 2027-01-04 is a holiday, not a workday; nearest: 2026-12-31, 2027-01-05"
+        ]
+      ]
+    },
+    "note": "got no date from 'plan: in-one-week #t'; write plan:in-one-week"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "a-year",
+    "resolved": { "ok": ["2027-12-28", []] },
+    "note": "got no date from 'plan: a-year #t'; write plan:a-year"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "an-m",
+    "resolved": { "ok": ["2027-01-28", []] },
+    "note": "got no date from 'plan: an-m #t'; write plan:an-m"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "twelve-months",
+    "resolved": { "ok": ["2027-12-28", []] },
+    "note": "got no date from 'plan: twelve-months #t'; write plan:twelve-months"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "0d",
+    "resolved": {
+      "error": "Invalid due:0d; use a date (%Y-%m-%d or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "9999y",
+    "resolved": { "error": "Cannot compute a date 9999y from 2026-12-28" },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "9999w",
+    "resolved": { "ok": ["2218-08-17", []] },
+    "note": "got no date from 'plan: 9999w #t'; write plan:9999w"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "+1w",
+    "resolved": {
+      "error": "Invalid due:+1w; a todo line cannot shift a date, use 'dayledger todo edit <id> --due +1w'"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "-2d",
+    "resolved": {
+      "error": "Invalid due:-2d; a todo line cannot shift a date, use 'dayledger todo edit <id> --due -2d'"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "soon",
+    "resolved": {
+      "error": "Invalid due:soon; use a date (%Y-%m-%d or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "2027-01-04",
+    "resolved": { "ok": ["2027-01-04", []] },
+    "note": "got no date from 'plan: 2027-01-04 #t'; write plan:2027-01-04"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "04-01",
+    "resolved": {
+      "error": "Invalid due:04-01; use a date (%Y-%m-%d or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "29-02",
+    "resolved": {
+      "error": "Invalid due:29-02; use a date (%Y-%m-%d or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-28",
+    "value": "13m",
+    "resolved": { "ok": ["2028-01-28", []] },
+    "note": "got no date from 'plan: 13m #t'; write plan:13m"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "none",
+    "resolved": { "ok": ["", []] },
+    "note": "got no date from 'plan: none #t'; write plan:none"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "today",
+    "resolved": { "ok": ["2026-12-31", []] },
+    "note": "got no date from 'plan: today #t'; write plan:today"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "TOMORROW",
+    "resolved": {
+      "ok": [
+        "2027-01-01",
+        [
+          "due 2027-01-01 is a holiday, not a workday; nearest: 2026-12-31, 2027-01-05"
+        ]
+      ]
+    },
+    "note": "got no date from 'plan: TOMORROW #t'; write plan:tomorrow"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "day-after-tomorrow",
+    "resolved": {
+      "ok": [
+        "2027-01-02",
+        [
+          "due 2027-01-02 is a Saturday, not a workday; nearest: 2026-12-31, 2027-01-05"
+        ]
+      ]
+    },
+    "note": "got no date from 'plan: day-after-tomorrow #t'; write plan:day-after-tomorrow"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "mon",
+    "resolved": { "ok": ["2027-01-04", []] },
+    "note": "got no date from 'plan: mon #t'; write plan:mon"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "Friday",
+    "resolved": { "ok": ["2027-01-01", []] },
+    "note": "got no date from 'plan: Friday #t'; write plan:friday"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "sun",
+    "resolved": { "ok": ["2027-01-03", []] },
+    "note": "got no date from 'plan: sun #t'; write plan:sun"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "3d",
+    "resolved": {
+      "ok": [
+        "2027-01-03",
+        [
+          "due 2027-01-03 is a Sunday, not a workday; nearest: 2026-12-31, 2027-01-05"
+        ]
+      ]
+    },
+    "note": "got no date from 'plan: 3d #t'; write plan:3d"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "2w",
+    "resolved": { "ok": ["2027-01-14", []] },
+    "note": "got no date from 'plan: 2w #t'; write plan:2w"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "2m",
+    "resolved": {
+      "ok": [
+        "2027-02-28",
+        [
+          "due 2027-02-28: February has no day 31, used the 28th",
+          "due 2027-02-28 is a Sunday, not a workday; nearest: 2027-02-26, 2027-03-01"
+        ]
+      ]
+    },
+    "note": "got no date from 'plan: 2m #t'; write plan:2m"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "1y",
+    "resolved": { "ok": ["2027-12-31", []] },
+    "note": "got no date from 'plan: 1y #t'; write plan:1y"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "3-workdays",
+    "resolved": { "ok": ["2027-01-07", []] },
+    "note": "got no date from 'plan: 3-workdays #t'; write plan:3-workdays"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "three-days",
+    "resolved": {
+      "ok": [
+        "2027-01-03",
+        [
+          "due 2027-01-03 is a Sunday, not a workday; nearest: 2026-12-31, 2027-01-05"
+        ]
+      ]
+    },
+    "note": "got no date from 'plan: three-days #t'; write plan:three-days"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "in-one-week",
+    "resolved": { "ok": ["2027-01-07", []] },
+    "note": "got no date from 'plan: in-one-week #t'; write plan:in-one-week"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "a-year",
+    "resolved": { "ok": ["2027-12-31", []] },
+    "note": "got no date from 'plan: a-year #t'; write plan:a-year"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "an-m",
+    "resolved": {
+      "ok": [
+        "2027-01-31",
+        [
+          "due 2027-01-31 is a Sunday, not a workday; nearest: 2027-01-29, 2027-02-01"
+        ]
+      ]
+    },
+    "note": "got no date from 'plan: an-m #t'; write plan:an-m"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "twelve-months",
+    "resolved": { "ok": ["2027-12-31", []] },
+    "note": "got no date from 'plan: twelve-months #t'; write plan:twelve-months"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "0d",
+    "resolved": {
+      "error": "Invalid due:0d; use a date (%Y-%m-%d or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "9999y",
+    "resolved": { "error": "Cannot compute a date 9999y from 2026-12-31" },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "9999w",
+    "resolved": { "ok": ["2218-08-20", []] },
+    "note": "got no date from 'plan: 9999w #t'; write plan:9999w"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "+1w",
+    "resolved": {
+      "error": "Invalid due:+1w; a todo line cannot shift a date, use 'dayledger todo edit <id> --due +1w'"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "-2d",
+    "resolved": {
+      "error": "Invalid due:-2d; a todo line cannot shift a date, use 'dayledger todo edit <id> --due -2d'"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "soon",
+    "resolved": {
+      "error": "Invalid due:soon; use a date (%Y-%m-%d or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "2027-01-04",
+    "resolved": { "ok": ["2027-01-04", []] },
+    "note": "got no date from 'plan: 2027-01-04 #t'; write plan:2027-01-04"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "04-01",
+    "resolved": {
+      "error": "Invalid due:04-01; use a date (%Y-%m-%d or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "29-02",
+    "resolved": {
+      "error": "Invalid due:29-02; use a date (%Y-%m-%d or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2026-12-31",
+    "value": "13m",
+    "resolved": { "ok": ["2028-01-31", []] },
+    "note": "got no date from 'plan: 13m #t'; write plan:13m"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "none",
+    "resolved": { "ok": ["", []] },
+    "note": "got no date from 'plan: none #t'; write plan:none"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "today",
+    "resolved": { "ok": ["2027-01-31", []] },
+    "note": "got no date from 'plan: today #t'; write plan:today"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "TOMORROW",
+    "resolved": { "ok": ["2027-02-01", []] },
+    "note": "got no date from 'plan: TOMORROW #t'; write plan:tomorrow"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "day-after-tomorrow",
+    "resolved": { "ok": ["2027-02-02", []] },
+    "note": "got no date from 'plan: day-after-tomorrow #t'; write plan:day-after-tomorrow"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "mon",
+    "resolved": { "ok": ["2027-02-01", []] },
+    "note": "got no date from 'plan: mon #t'; write plan:mon"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "Friday",
+    "resolved": { "ok": ["2027-02-05", []] },
+    "note": "got no date from 'plan: Friday #t'; write plan:friday"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "sun",
+    "resolved": { "ok": ["2027-02-07", []] },
+    "note": "got no date from 'plan: sun #t'; write plan:sun"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "3d",
+    "resolved": { "ok": ["2027-02-03", []] },
+    "note": "got no date from 'plan: 3d #t'; write plan:3d"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "2w",
+    "resolved": {
+      "ok": [
+        "2027-02-14",
+        [
+          "due 2027-02-14 is a Sunday, not a workday; nearest: 2027-02-12, 2027-02-15"
+        ]
+      ]
+    },
+    "note": "got no date from 'plan: 2w #t'; write plan:2w"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "2m",
+    "resolved": { "ok": ["2027-03-31", []] },
+    "note": "got no date from 'plan: 2m #t'; write plan:2m"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "1y",
+    "resolved": { "ok": ["2028-01-31", []] },
+    "note": "got no date from 'plan: 1y #t'; write plan:1y"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "3-workdays",
+    "resolved": { "ok": ["2027-02-03", []] },
+    "note": "got no date from 'plan: 3-workdays #t'; write plan:3-workdays"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "three-days",
+    "resolved": { "ok": ["2027-02-03", []] },
+    "note": "got no date from 'plan: three-days #t'; write plan:three-days"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "in-one-week",
+    "resolved": {
+      "ok": [
+        "2027-02-07",
+        [
+          "due 2027-02-07 is a Sunday, not a workday; nearest: 2027-02-05, 2027-02-08"
+        ]
+      ]
+    },
+    "note": "got no date from 'plan: in-one-week #t'; write plan:in-one-week"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "a-year",
+    "resolved": { "ok": ["2028-01-31", []] },
+    "note": "got no date from 'plan: a-year #t'; write plan:a-year"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "an-m",
+    "resolved": {
+      "ok": [
+        "2027-02-28",
+        [
+          "due 2027-02-28: February has no day 31, used the 28th",
+          "due 2027-02-28 is a Sunday, not a workday; nearest: 2027-02-26, 2027-03-01"
+        ]
+      ]
+    },
+    "note": "got no date from 'plan: an-m #t'; write plan:an-m"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "twelve-months",
+    "resolved": { "ok": ["2028-01-31", []] },
+    "note": "got no date from 'plan: twelve-months #t'; write plan:twelve-months"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "0d",
+    "resolved": {
+      "error": "Invalid due:0d; use a date (%Y-%m-%d or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "9999y",
+    "resolved": { "error": "Cannot compute a date 9999y from 2027-01-31" },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "9999w",
+    "resolved": {
+      "ok": [
+        "2218-09-20",
+        [
+          "due 2218-09-20 is a Sunday, not a workday; nearest: 2218-09-18, 2218-09-21"
+        ]
+      ]
+    },
+    "note": "got no date from 'plan: 9999w #t'; write plan:9999w"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "+1w",
+    "resolved": {
+      "error": "Invalid due:+1w; a todo line cannot shift a date, use 'dayledger todo edit <id> --due +1w'"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "-2d",
+    "resolved": {
+      "error": "Invalid due:-2d; a todo line cannot shift a date, use 'dayledger todo edit <id> --due -2d'"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "soon",
+    "resolved": {
+      "error": "Invalid due:soon; use a date (%Y-%m-%d or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "2027-01-04",
+    "resolved": { "ok": ["2027-01-04", []] },
+    "note": "got no date from 'plan: 2027-01-04 #t'; write plan:2027-01-04"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "04-01",
+    "resolved": {
+      "error": "Invalid due:04-01; use a date (%Y-%m-%d or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "29-02",
+    "resolved": {
+      "error": "Invalid due:29-02; use a date (%Y-%m-%d or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2027-01-31",
+    "value": "13m",
+    "resolved": {
+      "ok": [
+        "2028-02-29",
+        ["due 2028-02-29: February has no day 31, used the 29th"]
+      ]
+    },
+    "note": "got no date from 'plan: 13m #t'; write plan:13m"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "none",
+    "resolved": { "ok": ["", []] },
+    "note": "got no date from 'plan: none #t'; write plan:none"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "today",
+    "resolved": { "ok": ["2028-02-29", []] },
+    "note": "got no date from 'plan: today #t'; write plan:today"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "TOMORROW",
+    "resolved": { "ok": ["2028-03-01", []] },
+    "note": "got no date from 'plan: TOMORROW #t'; write plan:tomorrow"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "day-after-tomorrow",
+    "resolved": { "ok": ["2028-03-02", []] },
+    "note": "got no date from 'plan: day-after-tomorrow #t'; write plan:day-after-tomorrow"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "mon",
+    "resolved": { "ok": ["2028-03-06", []] },
+    "note": "got no date from 'plan: mon #t'; write plan:mon"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "Friday",
+    "resolved": { "ok": ["2028-03-03", []] },
+    "note": "got no date from 'plan: Friday #t'; write plan:friday"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "sun",
+    "resolved": { "ok": ["2028-03-05", []] },
+    "note": "got no date from 'plan: sun #t'; write plan:sun"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "3d",
+    "resolved": { "ok": ["2028-03-03", []] },
+    "note": "got no date from 'plan: 3d #t'; write plan:3d"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "2w",
+    "resolved": { "ok": ["2028-03-14", []] },
+    "note": "got no date from 'plan: 2w #t'; write plan:2w"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "2m",
+    "resolved": {
+      "ok": [
+        "2028-04-29",
+        [
+          "due 2028-04-29 is a Saturday, not a workday; nearest: 2028-04-28, 2028-05-01"
+        ]
+      ]
+    },
+    "note": "got no date from 'plan: 2m #t'; write plan:2m"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "1y",
+    "resolved": {
+      "ok": [
+        "2029-02-28",
+        ["due 2029-02-28: February has no day 29, used the 28th"]
+      ]
+    },
+    "note": "got no date from 'plan: 1y #t'; write plan:1y"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "3-workdays",
+    "resolved": { "ok": ["2028-03-03", []] },
+    "note": "got no date from 'plan: 3-workdays #t'; write plan:3-workdays"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "three-days",
+    "resolved": { "ok": ["2028-03-03", []] },
+    "note": "got no date from 'plan: three-days #t'; write plan:three-days"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "in-one-week",
+    "resolved": { "ok": ["2028-03-07", []] },
+    "note": "got no date from 'plan: in-one-week #t'; write plan:in-one-week"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "a-year",
+    "resolved": {
+      "ok": [
+        "2029-02-28",
+        ["due 2029-02-28: February has no day 29, used the 28th"]
+      ]
+    },
+    "note": "got no date from 'plan: a-year #t'; write plan:a-year"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "an-m",
+    "resolved": { "ok": ["2028-03-29", []] },
+    "note": "got no date from 'plan: an-m #t'; write plan:an-m"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "twelve-months",
+    "resolved": {
+      "ok": [
+        "2029-02-28",
+        ["due 2029-02-28: February has no day 29, used the 28th"]
+      ]
+    },
+    "note": "got no date from 'plan: twelve-months #t'; write plan:twelve-months"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "0d",
+    "resolved": {
+      "error": "Invalid due:0d; use a date (%Y-%m-%d or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "9999y",
+    "resolved": { "error": "Cannot compute a date 9999y from 2028-02-29" },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "9999w",
+    "resolved": { "ok": ["2219-10-19", []] },
+    "note": "got no date from 'plan: 9999w #t'; write plan:9999w"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "+1w",
+    "resolved": {
+      "error": "Invalid due:+1w; a todo line cannot shift a date, use 'dayledger todo edit <id> --due +1w'"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "-2d",
+    "resolved": {
+      "error": "Invalid due:-2d; a todo line cannot shift a date, use 'dayledger todo edit <id> --due -2d'"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "soon",
+    "resolved": {
+      "error": "Invalid due:soon; use a date (%Y-%m-%d or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "2027-01-04",
+    "resolved": { "ok": ["2027-01-04", []] },
+    "note": "got no date from 'plan: 2027-01-04 #t'; write plan:2027-01-04"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "04-01",
+    "resolved": {
+      "error": "Invalid due:04-01; use a date (%Y-%m-%d or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "29-02",
+    "resolved": {
+      "error": "Invalid due:29-02; use a date (%Y-%m-%d or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "2028-02-29",
+    "value": "13m",
+    "resolved": { "ok": ["2029-03-29", []] },
+    "note": "got no date from 'plan: 13m #t'; write plan:13m"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "none",
+    "resolved": { "ok": ["", []] },
+    "note": "got no date from 'plan: none #t'; write plan:none"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "today",
+    "resolved": { "ok": ["9999-12-30", []] },
+    "note": "got no date from 'plan: today #t'; write plan:today"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "TOMORROW",
+    "resolved": { "ok": ["9999-12-31", []] },
+    "note": "got no date from 'plan: TOMORROW #t'; write plan:tomorrow"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "day-after-tomorrow",
+    "resolved": {
+      "error": "Cannot compute due date: 9999-12-30 is too close to 9999-12-31"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "mon",
+    "resolved": {
+      "error": "Cannot compute due date: 9999-12-30 is too close to 9999-12-31"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "Friday",
+    "resolved": { "ok": ["9999-12-31", []] },
+    "note": "got no date from 'plan: Friday #t'; write plan:friday"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "sun",
+    "resolved": {
+      "error": "Cannot compute due date: 9999-12-30 is too close to 9999-12-31"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "3d",
+    "resolved": { "error": "Cannot compute a date 3d from 9999-12-30" },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "2w",
+    "resolved": { "error": "Cannot compute a date 2w from 9999-12-30" },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "2m",
+    "resolved": { "error": "Cannot compute a date 2m from 9999-12-30" },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "1y",
+    "resolved": { "error": "Cannot compute a date 1y from 9999-12-30" },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "3-workdays",
+    "resolved": {
+      "error": "Cannot compute due date: 9999-12-30 is too close to 9999-12-31"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "three-days",
+    "resolved": { "error": "Cannot compute a date three-days from 9999-12-30" },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "in-one-week",
+    "resolved": {
+      "error": "Cannot compute a date in-one-week from 9999-12-30"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "a-year",
+    "resolved": { "error": "Cannot compute a date a-year from 9999-12-30" },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "an-m",
+    "resolved": { "error": "Cannot compute a date an-m from 9999-12-30" },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "twelve-months",
+    "resolved": {
+      "error": "Cannot compute a date twelve-months from 9999-12-30"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "0d",
+    "resolved": {
+      "error": "Invalid due:0d; use a date (%Y-%m-%d or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "9999y",
+    "resolved": { "error": "Cannot compute a date 9999y from 9999-12-30" },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "9999w",
+    "resolved": { "error": "Cannot compute a date 9999w from 9999-12-30" },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "+1w",
+    "resolved": {
+      "error": "Invalid due:+1w; a todo line cannot shift a date, use 'dayledger todo edit <id> --due +1w'"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "-2d",
+    "resolved": {
+      "error": "Invalid due:-2d; a todo line cannot shift a date, use 'dayledger todo edit <id> --due -2d'"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "soon",
+    "resolved": {
+      "error": "Invalid due:soon; use a date (%Y-%m-%d or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "2027-01-04",
+    "resolved": { "ok": ["2027-01-04", []] },
+    "note": "got no date from 'plan: 2027-01-04 #t'; write plan:2027-01-04"
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "04-01",
+    "resolved": {
+      "error": "Invalid due:04-01; use a date (%Y-%m-%d or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "29-02",
+    "resolved": {
+      "error": "Invalid due:29-02; use a date (%Y-%m-%d or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%Y-%m-%d",
+    "today": "9999-12-30",
+    "value": "13m",
+    "resolved": { "error": "Cannot compute a date 13m from 9999-12-30" },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "none",
+    "resolved": { "ok": ["", []] },
+    "note": "got no date from 'plan: none #t'; write plan:none"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "today",
+    "resolved": { "ok": ["2026-12-28", []] },
+    "note": "got no date from 'plan: today #t'; write plan:today"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "TOMORROW",
+    "resolved": { "ok": ["2026-12-29", []] },
+    "note": "got no date from 'plan: TOMORROW #t'; write plan:tomorrow"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "day-after-tomorrow",
+    "resolved": { "ok": ["2026-12-30", []] },
+    "note": "got no date from 'plan: day-after-tomorrow #t'; write plan:day-after-tomorrow"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "mon",
+    "resolved": { "ok": ["2027-01-04", []] },
+    "note": "got no date from 'plan: mon #t'; write plan:mon"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "Friday",
+    "resolved": { "ok": ["2027-01-01", []] },
+    "note": "got no date from 'plan: Friday #t'; write plan:friday"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "sun",
+    "resolved": { "ok": ["2027-01-03", []] },
+    "note": "got no date from 'plan: sun #t'; write plan:sun"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "3d",
+    "resolved": { "ok": ["2026-12-31", []] },
+    "note": "got no date from 'plan: 3d #t'; write plan:3d"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "2w",
+    "resolved": { "ok": ["2027-01-11", []] },
+    "note": "got no date from 'plan: 2w #t'; write plan:2w"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "2m",
+    "resolved": {
+      "ok": [
+        "2027-02-28",
+        ["due 28-02 is a Sunday, not a workday; nearest: 26-02, 01-03"]
+      ]
+    },
+    "note": "got no date from 'plan: 2m #t'; write plan:2m"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "1y",
+    "resolved": { "ok": ["2027-12-28", []] },
+    "note": "got no date from 'plan: 1y #t'; write plan:1y"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "3-workdays",
+    "resolved": { "ok": ["2026-12-31", []] },
+    "note": "got no date from 'plan: 3-workdays #t'; write plan:3-workdays"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "three-days",
+    "resolved": { "ok": ["2026-12-31", []] },
+    "note": "got no date from 'plan: three-days #t'; write plan:three-days"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "in-one-week",
+    "resolved": {
+      "ok": [
+        "2027-01-04",
+        ["due 04-01 is a holiday, not a workday; nearest: 31-12, 05-01"]
+      ]
+    },
+    "note": "got no date from 'plan: in-one-week #t'; write plan:in-one-week"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "a-year",
+    "resolved": { "ok": ["2027-12-28", []] },
+    "note": "got no date from 'plan: a-year #t'; write plan:a-year"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "an-m",
+    "resolved": { "ok": ["2027-01-28", []] },
+    "note": "got no date from 'plan: an-m #t'; write plan:an-m"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "twelve-months",
+    "resolved": { "ok": ["2027-12-28", []] },
+    "note": "got no date from 'plan: twelve-months #t'; write plan:twelve-months"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "0d",
+    "resolved": {
+      "error": "Invalid due:0d; use a date (%d-%m or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "9999y",
+    "resolved": { "error": "Cannot compute a date 9999y from 2026-12-28" },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "9999w",
+    "resolved": { "ok": ["2218-08-17", []] },
+    "note": "got no date from 'plan: 9999w #t'; write plan:9999w"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "+1w",
+    "resolved": {
+      "error": "Invalid due:+1w; a todo line cannot shift a date, use 'dayledger todo edit <id> --due +1w'"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "-2d",
+    "resolved": {
+      "error": "Invalid due:-2d; a todo line cannot shift a date, use 'dayledger todo edit <id> --due -2d'"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "soon",
+    "resolved": {
+      "error": "Invalid due:soon; use a date (%d-%m or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "2027-01-04",
+    "resolved": { "ok": ["2027-01-04", []] },
+    "note": "got no date from 'plan: 2027-01-04 #t'; write plan:2027-01-04"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "04-01",
+    "resolved": { "ok": ["2027-01-04", []] },
+    "note": "got no date from 'plan: 04-01 #t'; write plan:04-01"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "29-02",
+    "resolved": {
+      "error": "Invalid due:29-02: no 29 February within half a year; write YYYY-MM-DD"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-28",
+    "value": "13m",
+    "resolved": { "ok": ["2028-01-28", []] },
+    "note": "got no date from 'plan: 13m #t'; write plan:13m"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "none",
+    "resolved": { "ok": ["", []] },
+    "note": "got no date from 'plan: none #t'; write plan:none"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "today",
+    "resolved": { "ok": ["2026-12-31", []] },
+    "note": "got no date from 'plan: today #t'; write plan:today"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "TOMORROW",
+    "resolved": {
+      "ok": [
+        "2027-01-01",
+        ["due 01-01 is a holiday, not a workday; nearest: 31-12, 05-01"]
+      ]
+    },
+    "note": "got no date from 'plan: TOMORROW #t'; write plan:tomorrow"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "day-after-tomorrow",
+    "resolved": {
+      "ok": [
+        "2027-01-02",
+        ["due 02-01 is a Saturday, not a workday; nearest: 31-12, 05-01"]
+      ]
+    },
+    "note": "got no date from 'plan: day-after-tomorrow #t'; write plan:day-after-tomorrow"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "mon",
+    "resolved": { "ok": ["2027-01-04", []] },
+    "note": "got no date from 'plan: mon #t'; write plan:mon"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "Friday",
+    "resolved": { "ok": ["2027-01-01", []] },
+    "note": "got no date from 'plan: Friday #t'; write plan:friday"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "sun",
+    "resolved": { "ok": ["2027-01-03", []] },
+    "note": "got no date from 'plan: sun #t'; write plan:sun"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "3d",
+    "resolved": {
+      "ok": [
+        "2027-01-03",
+        ["due 03-01 is a Sunday, not a workday; nearest: 31-12, 05-01"]
+      ]
+    },
+    "note": "got no date from 'plan: 3d #t'; write plan:3d"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "2w",
+    "resolved": { "ok": ["2027-01-14", []] },
+    "note": "got no date from 'plan: 2w #t'; write plan:2w"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "2m",
+    "resolved": {
+      "ok": [
+        "2027-02-28",
+        [
+          "due 28-02: February has no day 31, used the 28th",
+          "due 28-02 is a Sunday, not a workday; nearest: 26-02, 01-03"
+        ]
+      ]
+    },
+    "note": "got no date from 'plan: 2m #t'; write plan:2m"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "1y",
+    "resolved": { "ok": ["2027-12-31", []] },
+    "note": "got no date from 'plan: 1y #t'; write plan:1y"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "3-workdays",
+    "resolved": { "ok": ["2027-01-07", []] },
+    "note": "got no date from 'plan: 3-workdays #t'; write plan:3-workdays"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "three-days",
+    "resolved": {
+      "ok": [
+        "2027-01-03",
+        ["due 03-01 is a Sunday, not a workday; nearest: 31-12, 05-01"]
+      ]
+    },
+    "note": "got no date from 'plan: three-days #t'; write plan:three-days"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "in-one-week",
+    "resolved": { "ok": ["2027-01-07", []] },
+    "note": "got no date from 'plan: in-one-week #t'; write plan:in-one-week"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "a-year",
+    "resolved": { "ok": ["2027-12-31", []] },
+    "note": "got no date from 'plan: a-year #t'; write plan:a-year"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "an-m",
+    "resolved": {
+      "ok": [
+        "2027-01-31",
+        ["due 31-01 is a Sunday, not a workday; nearest: 29-01, 01-02"]
+      ]
+    },
+    "note": "got no date from 'plan: an-m #t'; write plan:an-m"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "twelve-months",
+    "resolved": { "ok": ["2027-12-31", []] },
+    "note": "got no date from 'plan: twelve-months #t'; write plan:twelve-months"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "0d",
+    "resolved": {
+      "error": "Invalid due:0d; use a date (%d-%m or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "9999y",
+    "resolved": { "error": "Cannot compute a date 9999y from 2026-12-31" },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "9999w",
+    "resolved": { "ok": ["2218-08-20", []] },
+    "note": "got no date from 'plan: 9999w #t'; write plan:9999w"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "+1w",
+    "resolved": {
+      "error": "Invalid due:+1w; a todo line cannot shift a date, use 'dayledger todo edit <id> --due +1w'"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "-2d",
+    "resolved": {
+      "error": "Invalid due:-2d; a todo line cannot shift a date, use 'dayledger todo edit <id> --due -2d'"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "soon",
+    "resolved": {
+      "error": "Invalid due:soon; use a date (%d-%m or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "2027-01-04",
+    "resolved": { "ok": ["2027-01-04", []] },
+    "note": "got no date from 'plan: 2027-01-04 #t'; write plan:2027-01-04"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "04-01",
+    "resolved": { "ok": ["2027-01-04", []] },
+    "note": "got no date from 'plan: 04-01 #t'; write plan:04-01"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "29-02",
+    "resolved": {
+      "error": "Invalid due:29-02: no 29 February within half a year; write YYYY-MM-DD"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2026-12-31",
+    "value": "13m",
+    "resolved": { "ok": ["2028-01-31", []] },
+    "note": "got no date from 'plan: 13m #t'; write plan:13m"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "none",
+    "resolved": { "ok": ["", []] },
+    "note": "got no date from 'plan: none #t'; write plan:none"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "today",
+    "resolved": { "ok": ["2027-01-31", []] },
+    "note": "got no date from 'plan: today #t'; write plan:today"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "TOMORROW",
+    "resolved": { "ok": ["2027-02-01", []] },
+    "note": "got no date from 'plan: TOMORROW #t'; write plan:tomorrow"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "day-after-tomorrow",
+    "resolved": { "ok": ["2027-02-02", []] },
+    "note": "got no date from 'plan: day-after-tomorrow #t'; write plan:day-after-tomorrow"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "mon",
+    "resolved": { "ok": ["2027-02-01", []] },
+    "note": "got no date from 'plan: mon #t'; write plan:mon"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "Friday",
+    "resolved": { "ok": ["2027-02-05", []] },
+    "note": "got no date from 'plan: Friday #t'; write plan:friday"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "sun",
+    "resolved": { "ok": ["2027-02-07", []] },
+    "note": "got no date from 'plan: sun #t'; write plan:sun"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "3d",
+    "resolved": { "ok": ["2027-02-03", []] },
+    "note": "got no date from 'plan: 3d #t'; write plan:3d"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "2w",
+    "resolved": {
+      "ok": [
+        "2027-02-14",
+        ["due 14-02 is a Sunday, not a workday; nearest: 12-02, 15-02"]
+      ]
+    },
+    "note": "got no date from 'plan: 2w #t'; write plan:2w"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "2m",
+    "resolved": { "ok": ["2027-03-31", []] },
+    "note": "got no date from 'plan: 2m #t'; write plan:2m"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "1y",
+    "resolved": { "ok": ["2028-01-31", []] },
+    "note": "got no date from 'plan: 1y #t'; write plan:1y"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "3-workdays",
+    "resolved": { "ok": ["2027-02-03", []] },
+    "note": "got no date from 'plan: 3-workdays #t'; write plan:3-workdays"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "three-days",
+    "resolved": { "ok": ["2027-02-03", []] },
+    "note": "got no date from 'plan: three-days #t'; write plan:three-days"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "in-one-week",
+    "resolved": {
+      "ok": [
+        "2027-02-07",
+        ["due 07-02 is a Sunday, not a workday; nearest: 05-02, 08-02"]
+      ]
+    },
+    "note": "got no date from 'plan: in-one-week #t'; write plan:in-one-week"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "a-year",
+    "resolved": { "ok": ["2028-01-31", []] },
+    "note": "got no date from 'plan: a-year #t'; write plan:a-year"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "an-m",
+    "resolved": {
+      "ok": [
+        "2027-02-28",
+        [
+          "due 28-02: February has no day 31, used the 28th",
+          "due 28-02 is a Sunday, not a workday; nearest: 26-02, 01-03"
+        ]
+      ]
+    },
+    "note": "got no date from 'plan: an-m #t'; write plan:an-m"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "twelve-months",
+    "resolved": { "ok": ["2028-01-31", []] },
+    "note": "got no date from 'plan: twelve-months #t'; write plan:twelve-months"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "0d",
+    "resolved": {
+      "error": "Invalid due:0d; use a date (%d-%m or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "9999y",
+    "resolved": { "error": "Cannot compute a date 9999y from 2027-01-31" },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "9999w",
+    "resolved": {
+      "ok": [
+        "2218-09-20",
+        ["due 20-09 is a Sunday, not a workday; nearest: 18-09, 21-09"]
+      ]
+    },
+    "note": "got no date from 'plan: 9999w #t'; write plan:9999w"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "+1w",
+    "resolved": {
+      "error": "Invalid due:+1w; a todo line cannot shift a date, use 'dayledger todo edit <id> --due +1w'"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "-2d",
+    "resolved": {
+      "error": "Invalid due:-2d; a todo line cannot shift a date, use 'dayledger todo edit <id> --due -2d'"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "soon",
+    "resolved": {
+      "error": "Invalid due:soon; use a date (%d-%m or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "2027-01-04",
+    "resolved": { "ok": ["2027-01-04", []] },
+    "note": "got no date from 'plan: 2027-01-04 #t'; write plan:2027-01-04"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "04-01",
+    "resolved": { "ok": ["2027-01-04", []] },
+    "note": "got no date from 'plan: 04-01 #t'; write plan:04-01"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "29-02",
+    "resolved": {
+      "error": "Invalid due:29-02: no 29 February within half a year; write YYYY-MM-DD"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2027-01-31",
+    "value": "13m",
+    "resolved": {
+      "ok": ["2028-02-29", ["due 29-02: February has no day 31, used the 29th"]]
+    },
+    "note": "got no date from 'plan: 13m #t'; write plan:13m"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "none",
+    "resolved": { "ok": ["", []] },
+    "note": "got no date from 'plan: none #t'; write plan:none"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "today",
+    "resolved": { "ok": ["2028-02-29", []] },
+    "note": "got no date from 'plan: today #t'; write plan:today"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "TOMORROW",
+    "resolved": { "ok": ["2028-03-01", []] },
+    "note": "got no date from 'plan: TOMORROW #t'; write plan:tomorrow"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "day-after-tomorrow",
+    "resolved": { "ok": ["2028-03-02", []] },
+    "note": "got no date from 'plan: day-after-tomorrow #t'; write plan:day-after-tomorrow"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "mon",
+    "resolved": { "ok": ["2028-03-06", []] },
+    "note": "got no date from 'plan: mon #t'; write plan:mon"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "Friday",
+    "resolved": { "ok": ["2028-03-03", []] },
+    "note": "got no date from 'plan: Friday #t'; write plan:friday"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "sun",
+    "resolved": { "ok": ["2028-03-05", []] },
+    "note": "got no date from 'plan: sun #t'; write plan:sun"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "3d",
+    "resolved": { "ok": ["2028-03-03", []] },
+    "note": "got no date from 'plan: 3d #t'; write plan:3d"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "2w",
+    "resolved": { "ok": ["2028-03-14", []] },
+    "note": "got no date from 'plan: 2w #t'; write plan:2w"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "2m",
+    "resolved": {
+      "ok": [
+        "2028-04-29",
+        ["due 29-04 is a Saturday, not a workday; nearest: 28-04, 01-05"]
+      ]
+    },
+    "note": "got no date from 'plan: 2m #t'; write plan:2m"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "1y",
+    "resolved": {
+      "ok": ["2029-02-28", ["due 28-02: February has no day 29, used the 28th"]]
+    },
+    "note": "got no date from 'plan: 1y #t'; write plan:1y"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "3-workdays",
+    "resolved": { "ok": ["2028-03-03", []] },
+    "note": "got no date from 'plan: 3-workdays #t'; write plan:3-workdays"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "three-days",
+    "resolved": { "ok": ["2028-03-03", []] },
+    "note": "got no date from 'plan: three-days #t'; write plan:three-days"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "in-one-week",
+    "resolved": { "ok": ["2028-03-07", []] },
+    "note": "got no date from 'plan: in-one-week #t'; write plan:in-one-week"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "a-year",
+    "resolved": {
+      "ok": ["2029-02-28", ["due 28-02: February has no day 29, used the 28th"]]
+    },
+    "note": "got no date from 'plan: a-year #t'; write plan:a-year"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "an-m",
+    "resolved": { "ok": ["2028-03-29", []] },
+    "note": "got no date from 'plan: an-m #t'; write plan:an-m"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "twelve-months",
+    "resolved": {
+      "ok": ["2029-02-28", ["due 28-02: February has no day 29, used the 28th"]]
+    },
+    "note": "got no date from 'plan: twelve-months #t'; write plan:twelve-months"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "0d",
+    "resolved": {
+      "error": "Invalid due:0d; use a date (%d-%m or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "9999y",
+    "resolved": { "error": "Cannot compute a date 9999y from 2028-02-29" },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "9999w",
+    "resolved": { "ok": ["2219-10-19", []] },
+    "note": "got no date from 'plan: 9999w #t'; write plan:9999w"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "+1w",
+    "resolved": {
+      "error": "Invalid due:+1w; a todo line cannot shift a date, use 'dayledger todo edit <id> --due +1w'"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "-2d",
+    "resolved": {
+      "error": "Invalid due:-2d; a todo line cannot shift a date, use 'dayledger todo edit <id> --due -2d'"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "soon",
+    "resolved": {
+      "error": "Invalid due:soon; use a date (%d-%m or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "2027-01-04",
+    "resolved": { "ok": ["2027-01-04", []] },
+    "note": "got no date from 'plan: 2027-01-04 #t'; write plan:2027-01-04"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "04-01",
+    "resolved": { "ok": ["2028-01-04", []] },
+    "note": "got no date from 'plan: 04-01 #t'; write plan:04-01"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "29-02",
+    "resolved": { "ok": ["2028-02-29", []] },
+    "note": "got no date from 'plan: 29-02 #t'; write plan:29-02"
+  },
+  {
+    "format": "%d-%m",
+    "today": "2028-02-29",
+    "value": "13m",
+    "resolved": { "ok": ["2029-03-29", []] },
+    "note": "got no date from 'plan: 13m #t'; write plan:13m"
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "none",
+    "resolved": { "ok": ["", []] },
+    "note": "got no date from 'plan: none #t'; write plan:none"
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "today",
+    "resolved": { "ok": ["9999-12-30", []] },
+    "note": "got no date from 'plan: today #t'; write plan:today"
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "TOMORROW",
+    "resolved": { "ok": ["9999-12-31", []] },
+    "note": "got no date from 'plan: TOMORROW #t'; write plan:tomorrow"
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "day-after-tomorrow",
+    "resolved": {
+      "error": "Cannot compute due date: 9999-12-30 is too close to 9999-12-31"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "mon",
+    "resolved": {
+      "error": "Cannot compute due date: 9999-12-30 is too close to 9999-12-31"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "Friday",
+    "resolved": { "ok": ["9999-12-31", []] },
+    "note": "got no date from 'plan: Friday #t'; write plan:friday"
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "sun",
+    "resolved": {
+      "error": "Cannot compute due date: 9999-12-30 is too close to 9999-12-31"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "3d",
+    "resolved": { "error": "Cannot compute a date 3d from 9999-12-30" },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "2w",
+    "resolved": { "error": "Cannot compute a date 2w from 9999-12-30" },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "2m",
+    "resolved": { "error": "Cannot compute a date 2m from 9999-12-30" },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "1y",
+    "resolved": { "error": "Cannot compute a date 1y from 9999-12-30" },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "3-workdays",
+    "resolved": {
+      "error": "Cannot compute due date: 9999-12-30 is too close to 9999-12-31"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "three-days",
+    "resolved": { "error": "Cannot compute a date three-days from 9999-12-30" },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "in-one-week",
+    "resolved": {
+      "error": "Cannot compute a date in-one-week from 9999-12-30"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "a-year",
+    "resolved": { "error": "Cannot compute a date a-year from 9999-12-30" },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "an-m",
+    "resolved": { "error": "Cannot compute a date an-m from 9999-12-30" },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "twelve-months",
+    "resolved": {
+      "error": "Cannot compute a date twelve-months from 9999-12-30"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "0d",
+    "resolved": {
+      "error": "Invalid due:0d; use a date (%d-%m or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "9999y",
+    "resolved": { "error": "Cannot compute a date 9999y from 9999-12-30" },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "9999w",
+    "resolved": { "error": "Cannot compute a date 9999w from 9999-12-30" },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "+1w",
+    "resolved": {
+      "error": "Invalid due:+1w; a todo line cannot shift a date, use 'dayledger todo edit <id> --due +1w'"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "-2d",
+    "resolved": {
+      "error": "Invalid due:-2d; a todo line cannot shift a date, use 'dayledger todo edit <id> --due -2d'"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "soon",
+    "resolved": {
+      "error": "Invalid due:soon; use a date (%d-%m or YYYY-MM-DD), today, tomorrow, day-after-tomorrow, mon..sun, 3d, 2w, 2m, 1y or 3-workdays, or none"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "2027-01-04",
+    "resolved": { "ok": ["2027-01-04", []] },
+    "note": "got no date from 'plan: 2027-01-04 #t'; write plan:2027-01-04"
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "04-01",
+    "resolved": {
+      "error": "Invalid due:04-01: no 4 January within half a year; write YYYY-MM-DD"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "29-02",
+    "resolved": {
+      "error": "Invalid due:29-02: no 29 February within half a year; write YYYY-MM-DD"
+    },
+    "note": ""
+  },
+  {
+    "format": "%d-%m",
+    "today": "9999-12-30",
+    "value": "13m",
+    "resolved": { "error": "Cannot compute a date 13m from 9999-12-30" },
+    "note": ""
+  }
+]

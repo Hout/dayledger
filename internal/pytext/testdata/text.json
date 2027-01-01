@@ -1,0 +1,3202 @@
+[
+  {
+    "text": "\"\" Σ \u001faﬁΣ \" Σ ",
+    "lines": ["\"\" Σ \u001faﬁΣ \" Σ "],
+    "strip": "\"\" Σ \u001faﬁΣ \" Σ",
+    "lower": "\"\" σ \u001faﬁς \" σ ",
+    "casefold": "\"\" σ \u001fafiσ \" σ ",
+    "repr": "'\"\"\\xa0Σ \\x7f\\x1faﬁΣ \"\\xa0Σ '"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "\\  _#a\"ΟΔΟΣ",
+    "lines": ["\\ ", "_#a\"ΟΔΟΣ"],
+    "strip": "\\  _#a\"ΟΔΟΣ",
+    "lower": "\\  _#a\"οδος",
+    "casefold": "\\  _#a\"οδοσ",
+    "repr": "'\\\\ \\x7f\\u2028_#a\"ΟΔΟΣ'"
+  },
+  {
+    "text": "٣\r\n\u000b'٣\u0000\t\r\n",
+    "lines": ["٣", "", "'٣\u0000\t"],
+    "strip": "٣\r\n\u000b'٣\u0000",
+    "lower": "٣\r\n\u000b'٣\u0000\t\r\n",
+    "casefold": "٣\r\n\u000b'٣\u0000\t\r\n",
+    "repr": "\"٣\\r\\n\\x0b'٣\\x00\\t\\r\\n\""
+  },
+  {
+    "text": "\r\n",
+    "lines": [""],
+    "strip": "",
+    "lower": "\r\n",
+    "casefold": "\r\n",
+    "repr": "'\\r\\n'"
+  },
+  {
+    "text": "​\u0000",
+    "lines": ["​\u0000"],
+    "strip": "​\u0000",
+    "lower": "​\u0000",
+    "casefold": "​\u0000",
+    "repr": "'\\u200b\\x00'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "\n𝔘__\u0000\raß-\u0000 ΟΔΟΣ",
+    "lines": ["", "𝔘__\u0000", "aß-\u0000 ΟΔΟΣ"],
+    "strip": "𝔘__\u0000\raß-\u0000 ΟΔΟΣ",
+    "lower": "\n𝔘__\u0000\raß-\u0000 οδος",
+    "casefold": "\n𝔘__\u0000\rass-\u0000 οδοσ",
+    "repr": "'\\n𝔘__\\x00\\raß-\\x00 ΟΔΟΣ'"
+  },
+  {
+    "text": "\tΣ a\u000b𝔘",
+    "lines": ["\tΣ a", "𝔘"],
+    "strip": "Σ a\u000b𝔘",
+    "lower": "\tσ a\u000b𝔘",
+    "casefold": "\tσ a\u000b𝔘",
+    "repr": "'\\tΣ a\\x0b𝔘'"
+  },
+  {
+    "text": "  ZZ",
+    "lines": ["  ZZ"],
+    "strip": "ZZ",
+    "lower": "  zz",
+    "casefold": "  zz",
+    "repr": "'  ZZ'"
+  },
+  {
+    "text": "ΟΔΟΣ\"\\  \u000bΣ \u000b",
+    "lines": ["ΟΔΟΣ\"\\ ", "", "", "Σ "],
+    "strip": "ΟΔΟΣ\"\\  \u000bΣ",
+    "lower": "οδος\"\\  \u000bσ \u000b",
+    "casefold": "οδοσ\"\\  \u000bσ \u000b",
+    "repr": "'\\x7fΟΔΟΣ\"\\\\ \\u2028\\x85\\x0bΣ \\x0b'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "\naé٣",
+    "lines": ["", "aé٣"],
+    "strip": "aé٣",
+    "lower": "\naé٣",
+    "casefold": "\naé٣",
+    "repr": "'\\naé٣'"
+  },
+  {
+    "text": "\u0000-'ﬁ'Zaﬁ",
+    "lines": ["\u0000-'ﬁ'Zaﬁ"],
+    "strip": "\u0000-'ﬁ'Zaﬁ",
+    "lower": "\u0000-'ﬁ'zaﬁ",
+    "casefold": "\u0000-'fi'zafi",
+    "repr": "\"\\x00-'ﬁ'Zaﬁ\""
+  },
+  {
+    "text": "\u0000",
+    "lines": ["\u0000"],
+    "strip": "\u0000",
+    "lower": "\u0000",
+    "casefold": "\u0000",
+    "repr": "'\\x00'"
+  },
+  {
+    "text": "\r\n _ﬁ𝔘ΟΔΟΣaΟΔΟΣ\u001c",
+    "lines": ["", "", "_ﬁ𝔘ΟΔΟΣaΟΔΟΣ"],
+    "strip": "_ﬁ𝔘ΟΔΟΣaΟΔΟΣ",
+    "lower": "\r\n _ﬁ𝔘οδοσaοδος\u001c",
+    "casefold": "\r\n _fi𝔘οδοσaοδοσ\u001c",
+    "repr": "'\\r\\n\\u2028\\x7f_ﬁ𝔘ΟΔΟΣaΟΔΟΣ\\x1c'"
+  },
+  {
+    "text": "\u000b٣",
+    "lines": ["", "٣"],
+    "strip": "٣",
+    "lower": "\u000b٣",
+    "casefold": "\u000b٣",
+    "repr": "'\\x0b٣'"
+  },
+  {
+    "text": "\\\u000b\u0000\"",
+    "lines": ["\\", "\u0000\""],
+    "strip": "\\\u000b\u0000\"",
+    "lower": "\\\u000b\u0000\"",
+    "casefold": "\\\u000b\u0000\"",
+    "repr": "'\\\\\\x0b\\x00\"'"
+  },
+  {
+    "text": "\u001c\r\n",
+    "lines": ["", ""],
+    "strip": "",
+    "lower": "\u001c\r\n",
+    "casefold": "\u001c\r\n",
+    "repr": "'\\x1c\\r\\n'"
+  },
+  {
+    "text": "é\n ",
+    "lines": ["é", "", ""],
+    "strip": "é",
+    "lower": "é\n ",
+    "casefold": "é\n ",
+    "repr": "'é\\n\\x85\\u2028'"
+  },
+  {
+    "text": " -\u0000​  ﬁ\u001ca",
+    "lines": ["", "-\u0000​  ﬁ", "a"],
+    "strip": "-\u0000​  ﬁ\u001ca",
+    "lower": " -\u0000​  ﬁ\u001ca",
+    "casefold": " -\u0000​  fi\u001ca",
+    "repr": "'\\u2028-\\x00\\u200b\\xa0\\xa0ﬁ\\x1ca'"
+  },
+  {
+    "text": "aé\t",
+    "lines": ["aé\t"],
+    "strip": "aé",
+    "lower": "aé\t",
+    "casefold": "aé\t",
+    "repr": "'aé\\t'"
+  },
+  {
+    "text": "\r\fﬁ\n  ",
+    "lines": ["", "", "ﬁ", " "],
+    "strip": "ﬁ\n ",
+    "lower": "\r\fﬁ\n  ",
+    "casefold": "\r\ffi\n  ",
+    "repr": "'\\r\\x0cﬁ\\n \\x7f\\u2028'"
+  },
+  {
+    "text": "Z \" \f_",
+    "lines": ["Z", "\"", "", "_"],
+    "strip": "Z \" \f_",
+    "lower": "z \" \f_",
+    "casefold": "z \" \f_",
+    "repr": "'Z\\u2028\"\\u2028\\x0c_'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "\u0000 ß",
+    "lines": ["\u0000 ß"],
+    "strip": "\u0000 ß",
+    "lower": "\u0000 ß",
+    "casefold": "\u0000 ss",
+    "repr": "'\\x00\\xa0ß'"
+  },
+  {
+    "text": "\u0000 \u0000٣",
+    "lines": ["\u0000 ", "\u0000٣"],
+    "strip": "\u0000 \u0000٣",
+    "lower": "\u0000 \u0000٣",
+    "casefold": "\u0000 \u0000٣",
+    "repr": "'\\x00\\x7f\\xa0\\x7f\\x85\\x00٣'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "\r\n𝔘'",
+    "lines": ["", "𝔘'"],
+    "strip": "𝔘'",
+    "lower": "\r\n𝔘'",
+    "casefold": "\r\n𝔘'",
+    "repr": "\"\\r\\n𝔘'\""
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "\u0000ﬁ​-\\\t'",
+    "lines": ["", "\u0000ﬁ​-\\\t'"],
+    "strip": "\u0000ﬁ​-\\\t'",
+    "lower": "\u0000ﬁ​-\\\t'",
+    "casefold": "\u0000fi​-\\\t'",
+    "repr": "\"\\x85\\x7f\\x7f\\x00ﬁ\\u200b-\\\\\\t'\""
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "İΟΔΟΣ_#",
+    "lines": ["İΟΔΟΣ_#"],
+    "strip": "İΟΔΟΣ_#",
+    "lower": "i̇οδος_#",
+    "casefold": "i̇οδοσ_#",
+    "repr": "'İΟΔΟΣ_#'"
+  },
+  {
+    "text": "\u000b\"\n_\u001fZ\f\r\n'#\u001c ",
+    "lines": ["", "\"", "_\u001fZ", "", "'#", " "],
+    "strip": "\"\n_\u001fZ\f\r\n'#",
+    "lower": "\u000b\"\n_\u001fz\f\r\n'#\u001c ",
+    "casefold": "\u000b\"\n_\u001fz\f\r\n'#\u001c ",
+    "repr": "'\\x0b\"\\n_\\x1fZ\\x0c\\r\\n\\'#\\x1c\\xa0'"
+  },
+  {
+    "text": "\u000b-​\u001c",
+    "lines": ["", "-​"],
+    "strip": "-​",
+    "lower": "\u000b-​\u001c",
+    "casefold": "\u000b-​\u001c",
+    "repr": "'\\x0b-\\u200b\\x1c'"
+  },
+  {
+    "text": "٣٣ﬁ\u001faﬁ",
+    "lines": ["٣٣ﬁ\u001faﬁ"],
+    "strip": "٣٣ﬁ\u001faﬁ",
+    "lower": "٣٣ﬁ\u001faﬁ",
+    "casefold": "٣٣fi\u001fafi",
+    "repr": "'٣٣ﬁ\\x1faﬁ'"
+  },
+  {
+    "text": "\u000b_ß #\"Z\\\r",
+    "lines": ["", "_ß #\"Z\\"],
+    "strip": "_ß #\"Z\\",
+    "lower": "\u000b_ß #\"z\\\r",
+    "casefold": "\u000b_ss #\"z\\\r",
+    "repr": "'\\x0b_ß\\xa0#\\x7f\"Z\\\\\\r'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "\\𝔘 ß _Z-",
+    "lines": ["\\𝔘 ß", "", "_Z-"],
+    "strip": "\\𝔘 ß _Z-",
+    "lower": "\\𝔘 ß _z-",
+    "casefold": "\\𝔘 ss _z-",
+    "repr": "'\\\\𝔘\\xa0ß\\u2028\\x85_Z-'"
+  },
+  {
+    "text": "𝔘\"٣é",
+    "lines": ["𝔘\"", "٣é"],
+    "strip": "𝔘\"٣é",
+    "lower": "𝔘\"٣é",
+    "casefold": "𝔘\"٣é",
+    "repr": "'𝔘\"\\x85٣é'"
+  },
+  {
+    "text": "_Z",
+    "lines": ["_Z"],
+    "strip": "_Z",
+    "lower": "_z",
+    "casefold": "_z",
+    "repr": "'_Z'"
+  },
+  {
+    "text": "é\\ \u001c",
+    "lines": ["é\\", ""],
+    "strip": "é\\",
+    "lower": "é\\ \u001c",
+    "casefold": "é\\ \u001c",
+    "repr": "'é\\\\\\u2028\\x1c'"
+  },
+  {
+    "text": " ΟΔΟΣﬁ\r_",
+    "lines": [" ΟΔΟΣﬁ", "", "_"],
+    "strip": "ΟΔΟΣﬁ\r_",
+    "lower": " οδοσﬁ\r_",
+    "casefold": " οδοσfi\r_",
+    "repr": "'\\xa0ΟΔΟΣﬁ\\x85\\r_'"
+  },
+  {
+    "text": " Σ ",
+    "lines": [" Σ "],
+    "strip": "Σ ",
+    "lower": " σ ",
+    "casefold": " σ ",
+    "repr": "' Σ \\x7f'"
+  },
+  {
+    "text": "𝔘\u001c",
+    "lines": ["𝔘"],
+    "strip": "𝔘",
+    "lower": "𝔘\u001c",
+    "casefold": "𝔘\u001c",
+    "repr": "'𝔘\\x1c'"
+  },
+  {
+    "text": "# ΟΔΟΣ",
+    "lines": ["# ΟΔΟΣ"],
+    "strip": "# ΟΔΟΣ",
+    "lower": "# οδος",
+    "casefold": "# οδοσ",
+    "repr": "'#\\xa0ΟΔΟΣ'"
+  },
+  {
+    "text": "\r\n٣\u000béß",
+    "lines": ["", "٣", "", "éß"],
+    "strip": "٣\u000béß",
+    "lower": "\r\n٣\u000béß",
+    "casefold": "\r\n٣\u000béss",
+    "repr": "'\\r\\n٣\\x0b\\x85éß'"
+  },
+  {
+    "text": "\u001f'\n\f\u0000é\r\n\r\n ΟΔΟΣ\ta",
+    "lines": ["\u001f'", "", "\u0000é", "", "", "ΟΔΟΣ\ta"],
+    "strip": "'\n\f\u0000é\r\n\r\n ΟΔΟΣ\ta",
+    "lower": "\u001f'\n\f\u0000é\r\n\r\n οδος\ta",
+    "casefold": "\u001f'\n\f\u0000é\r\n\r\n οδοσ\ta",
+    "repr": "\"\\x1f'\\n\\x0c\\x00é\\r\\n\\r\\n\\u2028ΟΔΟΣ\\ta\""
+  },
+  {
+    "text": "ß\ré\"٣é​-\t",
+    "lines": ["ß", "é\"٣é​-\t"],
+    "strip": "ß\ré\"٣é​-",
+    "lower": "ß\ré\"٣é​-\t",
+    "casefold": "ss\ré\"٣é​-\t",
+    "repr": "'ß\\ré\"٣é\\u200b-\\t'"
+  },
+  {
+    "text": "𝔘\u001f\tZ",
+    "lines": ["𝔘\u001f\tZ"],
+    "strip": "𝔘\u001f\tZ",
+    "lower": "𝔘\u001f\tz",
+    "casefold": "𝔘\u001f\tz",
+    "repr": "'𝔘\\x1f\\tZ'"
+  },
+  {
+    "text": "#ΟΔΟΣ#",
+    "lines": ["#", "ΟΔΟΣ#"],
+    "strip": "#ΟΔΟΣ#",
+    "lower": "#οδος#",
+    "casefold": "#οδοσ#",
+    "repr": "'#\\x85ΟΔΟΣ#'"
+  },
+  {
+    "text": "ZZ\tΟΔΟΣﬁaΣ 𝔘ß\"\u001f",
+    "lines": ["ZZ\tΟΔΟΣﬁaΣ 𝔘ß\"\u001f"],
+    "strip": "ZZ\tΟΔΟΣﬁaΣ 𝔘ß\"",
+    "lower": "zz\tοδοσﬁaς 𝔘ß\"\u001f",
+    "casefold": "zz\tοδοσfiaσ 𝔘ss\"\u001f",
+    "repr": "'ZZ\\tΟΔΟΣﬁaΣ 𝔘ß\"\\x1f'"
+  },
+  {
+    "text": "İß ٣\rﬁ\t\r\n",
+    "lines": ["İß ٣", "ﬁ\t"],
+    "strip": "İß ٣\rﬁ",
+    "lower": "i̇ß ٣\rﬁ\t\r\n",
+    "casefold": "i̇ss ٣\rfi\t\r\n",
+    "repr": "'İß ٣\\rﬁ\\t\\r\\n'"
+  },
+  {
+    "text": " \u0000ß \u000bΟΔΟΣ#ﬁé",
+    "lines": [" \u0000ß ", "ΟΔΟΣ#ﬁé"],
+    "strip": "\u0000ß \u000bΟΔΟΣ#ﬁé",
+    "lower": " \u0000ß \u000bοδος#ﬁé",
+    "casefold": " \u0000ss \u000bοδοσ#fié",
+    "repr": "' \\x00ß \\x0bΟΔΟΣ#ﬁé'"
+  },
+  {
+    "text": "-ß\"",
+    "lines": ["-ß\""],
+    "strip": "-ß\"",
+    "lower": "-ß\"",
+    "casefold": "-ss\"",
+    "repr": "'\\x7f-ß\"'"
+  },
+  {
+    "text": "\r'_\"",
+    "lines": ["", "'_\""],
+    "strip": "'_\"",
+    "lower": "\r'_\"",
+    "casefold": "\r'_\"",
+    "repr": "'\\r\\'_\"'"
+  },
+  {
+    "text": "é\n​\t-éé\u000b",
+    "lines": ["é", "​\t-éé", "", ""],
+    "strip": "é\n​\t-éé",
+    "lower": "é\n​\t-éé\u000b",
+    "casefold": "é\n​\t-éé\u000b",
+    "repr": "'é\\n\\u200b\\t-é\\x7fé\\x85\\x0b\\x85'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "\\#",
+    "lines": ["\\#"],
+    "strip": "\\#",
+    "lower": "\\#",
+    "casefold": "\\#",
+    "repr": "'\\\\#'"
+  },
+  {
+    "text": "_Z\u001fﬁİ٣ \u000bß",
+    "lines": ["_Z\u001fﬁİ٣ ", "ß"],
+    "strip": "_Z\u001fﬁİ٣ \u000bß",
+    "lower": "_z\u001fﬁi̇٣ \u000bß",
+    "casefold": "_z\u001ffii̇٣ \u000bss",
+    "repr": "'_Z\\x1fﬁİ٣\\xa0\\x0bß'"
+  },
+  {
+    "text": "\r\n #\\",
+    "lines": ["", " #", "\\"],
+    "strip": "#\\",
+    "lower": "\r\n #\\",
+    "casefold": "\r\n #\\",
+    "repr": "'\\r\\n\\xa0#\\x85\\\\'"
+  },
+  {
+    "text": "\n ",
+    "lines": ["", " "],
+    "strip": "",
+    "lower": "\n ",
+    "casefold": "\n ",
+    "repr": "'\\n\\xa0'"
+  },
+  {
+    "text": "Z𝔘 \u0000\r\na​ Z\r",
+    "lines": ["Z𝔘", "\u0000", "a​ Z"],
+    "strip": "Z𝔘 \u0000\r\na​ Z",
+    "lower": "z𝔘 \u0000\r\na​ z\r",
+    "casefold": "z𝔘 \u0000\r\na​ z\r",
+    "repr": "'Z𝔘\\u2028\\x00\\r\\na\\u200b\\xa0Z\\r'"
+  },
+  {
+    "text": "\fa\r٣éZﬁ",
+    "lines": ["", "a", "٣éZﬁ"],
+    "strip": "a\r٣éZﬁ",
+    "lower": "\fa\r٣ézﬁ",
+    "casefold": "\fa\r٣ézfi",
+    "repr": "'\\x0ca\\r٣éZﬁ'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "ß \r\n ",
+    "lines": ["ß ", ""],
+    "strip": "ß ",
+    "lower": "ß \r\n ",
+    "casefold": "ss \r\n ",
+    "repr": "'ß \\x7f\\r\\n\\u2028'"
+  },
+  {
+    "text": "\\٣é\u001fﬁİΟΔΟΣ",
+    "lines": ["\\٣é\u001fﬁİΟΔΟΣ"],
+    "strip": "\\٣é\u001fﬁİΟΔΟΣ",
+    "lower": "\\٣é\u001fﬁi̇οδος",
+    "casefold": "\\٣é\u001ffii̇οδοσ",
+    "repr": "'\\\\٣é\\x1fﬁİΟΔΟΣ'"
+  },
+  {
+    "text": "\u001c\r\n\u000bﬁ _",
+    "lines": ["", "", "", "ﬁ _"],
+    "strip": "\u001c\r\n\u000bﬁ _",
+    "lower": "\u001c\r\n\u000bﬁ _",
+    "casefold": "\u001c\r\n\u000bfi _",
+    "repr": "'\\x7f\\x7f\\x1c\\r\\n\\x0bﬁ\\xa0_'"
+  },
+  {
+    "text": "ΟΔΟΣ\\٣𝔘\r\n \u001c\n",
+    "lines": ["ΟΔΟΣ\\٣𝔘", " ", ""],
+    "strip": "ΟΔΟΣ\\٣𝔘",
+    "lower": "οδος\\٣𝔘\r\n \u001c\n",
+    "casefold": "οδοσ\\٣𝔘\r\n \u001c\n",
+    "repr": "'ΟΔΟΣ\\\\٣𝔘\\r\\n \\x1c\\n'"
+  },
+  {
+    "text": "\nΣ ",
+    "lines": ["", "Σ "],
+    "strip": "Σ",
+    "lower": "\nσ ",
+    "casefold": "\nσ ",
+    "repr": "'\\n\\x7fΣ '"
+  },
+  {
+    "text": "ß_İ𝔘\nΣ \r",
+    "lines": ["ß_İ𝔘", "Σ "],
+    "strip": "ß_İ𝔘\nΣ",
+    "lower": "ß_i̇𝔘\nσ \r",
+    "casefold": "ss_i̇𝔘\nσ \r",
+    "repr": "'ß_İ𝔘\\nΣ \\r'"
+  },
+  {
+    "text": "Σ \u0000\réß\u000b\u001f​\u001c",
+    "lines": ["Σ \u0000", "éß", "\u001f​"],
+    "strip": "Σ \u0000\réß\u000b\u001f​",
+    "lower": "σ \u0000\réß\u000b\u001f​\u001c",
+    "casefold": "σ \u0000\réss\u000b\u001f​\u001c",
+    "repr": "'Σ \\x00\\réß\\x0b\\x1f\\u200b\\x1c'"
+  },
+  {
+    "text": "é'\"ﬁﬁ",
+    "lines": ["é'\"ﬁﬁ"],
+    "strip": "é'\"ﬁﬁ",
+    "lower": "é'\"ﬁﬁ",
+    "casefold": "é'\"fifi",
+    "repr": "'é\\'\"ﬁﬁ'"
+  },
+  {
+    "text": "-\r\u0000\r\r\n\"a\n\u001c",
+    "lines": ["-", "\u0000", "", "\"a", ""],
+    "strip": "-\r\u0000\r\r\n\"a\n",
+    "lower": "-\r\u0000\r\r\n\"a\n\u001c",
+    "casefold": "-\r\u0000\r\r\n\"a\n\u001c",
+    "repr": "'-\\r\\x00\\r\\r\\n\"a\\n\\x7f\\x1c'"
+  },
+  {
+    "text": "\f\r\n\r\n ",
+    "lines": ["", "", "", ""],
+    "strip": "",
+    "lower": "\f\r\n\r\n ",
+    "casefold": "\f\r\n\r\n ",
+    "repr": "'\\x0c\\r\\n\\r\\n\\u2028'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "Zaİ\u001f",
+    "lines": ["Zaİ\u001f"],
+    "strip": "Zaİ",
+    "lower": "zai̇\u001f",
+    "casefold": "zai̇\u001f",
+    "repr": "'Zaİ\\x1f'"
+  },
+  {
+    "text": "\té\n",
+    "lines": ["\té", ""],
+    "strip": "é",
+    "lower": "\té\n",
+    "casefold": "\té\n",
+    "repr": "'\\té\\x85\\n'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "é​éΟΔΟΣΣ #Z\u001cİ",
+    "lines": ["é​éΟΔΟΣΣ #Z", "", "İ"],
+    "strip": "é​éΟΔΟΣΣ #Z\u001cİ",
+    "lower": "é​éοδοσς #z\u001ci̇",
+    "casefold": "é​éοδοσσ #z\u001ci̇",
+    "repr": "'é\\u200béΟΔΟΣΣ #Z\\x1c\\x85İ'"
+  },
+  {
+    "text": "-\f \u001f\u001f\t\n\t'\u000bΣ ",
+    "lines": ["-", "", "\u001f\u001f\t", "\t'", "Σ "],
+    "strip": "-\f \u001f\u001f\t\n\t'\u000bΣ",
+    "lower": "-\f \u001f\u001f\t\n\t'\u000bσ ",
+    "casefold": "-\f \u001f\u001f\t\n\t'\u000bσ ",
+    "repr": "\"-\\x0c\\u2028\\x1f\\x1f\\t\\n\\t'\\x0bΣ \""
+  },
+  {
+    "text": "\\Σ ΟΔΟΣ",
+    "lines": ["\\Σ ΟΔΟΣ"],
+    "strip": "\\Σ ΟΔΟΣ",
+    "lower": "\\σ οδος",
+    "casefold": "\\σ οδοσ",
+    "repr": "'\\\\Σ ΟΔΟΣ'"
+  },
+  {
+    "text": "𝔘-٣٣​é",
+    "lines": ["𝔘-٣٣​é"],
+    "strip": "𝔘-٣٣​é",
+    "lower": "𝔘-٣٣​é",
+    "casefold": "𝔘-٣٣​é",
+    "repr": "'𝔘-٣٣\\u200bé'"
+  },
+  {
+    "text": " ",
+    "lines": [" "],
+    "strip": "",
+    "lower": " ",
+    "casefold": " ",
+    "repr": "' '"
+  },
+  {
+    "text": "-\u001c",
+    "lines": ["-"],
+    "strip": "-",
+    "lower": "-\u001c",
+    "casefold": "-\u001c",
+    "repr": "'-\\x1c'"
+  },
+  {
+    "text": "Zéß _İ\rΟΔΟΣ",
+    "lines": ["Zéß _İ", "ΟΔΟΣ"],
+    "strip": "Zéß _İ\rΟΔΟΣ",
+    "lower": "zéß _i̇\rοδος",
+    "casefold": "zéss _i̇\rοδοσ",
+    "repr": "'\\x7fZéß _İ\\rΟΔΟΣ'"
+  },
+  {
+    "text": " \f'",
+    "lines": [" ", "'"],
+    "strip": "'",
+    "lower": " \f'",
+    "casefold": " \f'",
+    "repr": "\"\\xa0\\x0c\\x7f'\""
+  },
+  {
+    "text": "İaΣ #\t",
+    "lines": ["İaΣ #\t"],
+    "strip": "İaΣ #",
+    "lower": "i̇aς #\t",
+    "casefold": "i̇aσ #\t",
+    "repr": "'İ\\x7faΣ #\\t'"
+  },
+  {
+    "text": "\u001cﬁ𝔘",
+    "lines": ["", "ﬁ𝔘"],
+    "strip": "ﬁ𝔘",
+    "lower": "\u001cﬁ𝔘",
+    "casefold": "\u001cfi𝔘",
+    "repr": "'\\x1cﬁ𝔘'"
+  },
+  {
+    "text": "İZ\u001c\\\"#a",
+    "lines": ["İZ", "\\\"#a"],
+    "strip": "İZ\u001c\\\"#a",
+    "lower": "i̇z\u001c\\\"#a",
+    "casefold": "i̇z\u001c\\\"#a",
+    "repr": "'İZ\\x1c\\\\\\x7f\"#a'"
+  },
+  {
+    "text": "\u000b \t\u000bﬁİß-\t\\",
+    "lines": ["", " \t", "ﬁİß-\t\\"],
+    "strip": "ﬁİß-\t\\",
+    "lower": "\u000b \t\u000bﬁi̇ß-\t\\",
+    "casefold": "\u000b \t\u000bfii̇ss-\t\\",
+    "repr": "'\\x0b \\t\\x0bﬁİß-\\t\\\\'"
+  },
+  {
+    "text": "aΣ ß٣\u000b𝔘\r\n\u000b𝔘_\t",
+    "lines": ["aΣ ß٣", "𝔘", "", "𝔘_\t"],
+    "strip": "aΣ ß٣\u000b𝔘\r\n\u000b𝔘_",
+    "lower": "aς ß٣\u000b𝔘\r\n\u000b𝔘_\t",
+    "casefold": "aσ ss٣\u000b𝔘\r\n\u000b𝔘_\t",
+    "repr": "'aΣ ß٣\\x0b𝔘\\r\\n\\x0b𝔘_\\t'"
+  },
+  {
+    "text": "\t\\ ",
+    "lines": ["\t\\ "],
+    "strip": "\\ ",
+    "lower": "\t\\ ",
+    "casefold": "\t\\ ",
+    "repr": "'\\t\\x7f\\\\\\xa0\\x7f'"
+  },
+  {
+    "text": "ΟΔΟΣ ΟΔΟΣﬁ \u001c\u001f\u001c-\u001fZ",
+    "lines": ["ΟΔΟΣ", "ΟΔΟΣﬁ", "", "\u001f", "-\u001fZ"],
+    "strip": "ΟΔΟΣ ΟΔΟΣﬁ \u001c\u001f\u001c-\u001fZ",
+    "lower": "οδος οδοσﬁ \u001c\u001f\u001c-\u001fz",
+    "casefold": "οδοσ οδοσfi \u001c\u001f\u001c-\u001fz",
+    "repr": "'ΟΔΟΣ\\u2028ΟΔΟΣﬁ\\u2028\\x1c\\x1f\\x1c-\\x1fZ'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": " ﬁ'𝔘'\" \rﬁ\r\n",
+    "lines": [" ﬁ'𝔘'\" ", "ﬁ", ""],
+    "strip": "ﬁ'𝔘'\" \rﬁ",
+    "lower": " ﬁ'𝔘'\" \rﬁ\r\n",
+    "casefold": " fi'𝔘'\" \rfi\r\n",
+    "repr": "' ﬁ\\'𝔘\\'\"\\xa0\\rﬁ\\r\\n\\x85'"
+  },
+  {
+    "text": "İ\u000b\fΣ Σ ß",
+    "lines": ["İ", "", "", "Σ Σ ß"],
+    "strip": "İ\u000b\fΣ Σ ß",
+    "lower": "i̇\u000b\fσ σ ß",
+    "casefold": "i̇\u000b\fσ σ ss",
+    "repr": "'İ\\x85\\x7f\\x0b\\x0cΣ Σ ß'"
+  },
+  {
+    "text": "\u001c  ß\rİ\"#\r",
+    "lines": ["", " ", "ß", "", "İ\"#"],
+    "strip": "ß\rİ\"#",
+    "lower": "\u001c  ß\ri̇\"#\r",
+    "casefold": "\u001c  ss\ri̇\"#\r",
+    "repr": "'\\x1c\\xa0\\u2028ß\\r\\x85İ\"#\\r'"
+  },
+  {
+    "text": "\r\f𝔘\u001c-",
+    "lines": ["", "", "𝔘", "-"],
+    "strip": "𝔘\u001c-",
+    "lower": "\r\f𝔘\u001c-",
+    "casefold": "\r\f𝔘\u001c-",
+    "repr": "'\\r\\x0c𝔘\\x1c-'"
+  },
+  {
+    "text": "Z _ΟΔΟΣ",
+    "lines": ["Z", "_ΟΔΟΣ"],
+    "strip": "Z _ΟΔΟΣ",
+    "lower": "z _οδος",
+    "casefold": "z _οδοσ",
+    "repr": "'Z\\u2028_ΟΔΟΣ'"
+  },
+  {
+    "text": "Z\u001f\"İ-\u001f\r\na\u001c\rß",
+    "lines": ["Z\u001f\"İ-\u001f", "a", "", "ß"],
+    "strip": "Z\u001f\"İ-\u001f\r\na\u001c\rß",
+    "lower": "z\u001f\"i̇-\u001f\r\na\u001c\rß",
+    "casefold": "z\u001f\"i̇-\u001f\r\na\u001c\rss",
+    "repr": "'Z\\x1f\"İ\\x7f-\\x1f\\r\\na\\x1c\\rß'"
+  },
+  {
+    "text": "\rZΣ aΟΔΟΣ\u0000",
+    "lines": ["", "ZΣ a", "ΟΔΟΣ\u0000"],
+    "strip": "ZΣ aΟΔΟΣ\u0000",
+    "lower": "\rzς aοδος\u0000",
+    "casefold": "\rzσ aοδοσ\u0000",
+    "repr": "'\\rZΣ a\\x85ΟΔΟΣ\\x00'"
+  },
+  {
+    "text": "\"ßZ\t\n",
+    "lines": ["\"ßZ\t"],
+    "strip": "\"ßZ",
+    "lower": "\"ßz\t\n",
+    "casefold": "\"ssz\t\n",
+    "repr": "'\"ßZ\\t\\n'"
+  },
+  {
+    "text": "İ\r ",
+    "lines": ["İ", ""],
+    "strip": "İ",
+    "lower": "i̇\r ",
+    "casefold": "i̇\r ",
+    "repr": "'İ\\r\\u2028'"
+  },
+  {
+    "text": "é\r \"𝔘\u001f𝔘",
+    "lines": ["", "é", "", "\"𝔘\u001f𝔘"],
+    "strip": "é\r \"𝔘\u001f𝔘",
+    "lower": "é\r \"𝔘\u001f𝔘",
+    "casefold": "é\r \"𝔘\u001f𝔘",
+    "repr": "'\\x85é\\r\\u2028\"𝔘\\x1f𝔘\\x85'"
+  },
+  {
+    "text": "ßZ٣\u000b \\ΟΔΟΣ",
+    "lines": ["ß", "Z٣", " \\ΟΔΟΣ"],
+    "strip": "ßZ٣\u000b \\ΟΔΟΣ",
+    "lower": "ßz٣\u000b \\οδος",
+    "casefold": "ssz٣\u000b \\οδοσ",
+    "repr": "'ß\\x85Z٣\\x0b\\xa0\\\\ΟΔΟΣ'"
+  },
+  {
+    "text": "\\𝔘 \u000bß\"",
+    "lines": ["\\𝔘 ", "", "ß\""],
+    "strip": "\\𝔘 \u000bß\"",
+    "lower": "\\𝔘 \u000bß\"",
+    "casefold": "\\𝔘 \u000bss\"",
+    "repr": "'\\x7f\\\\\\x7f𝔘 \\x85\\x0bß\"'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "a  \r\n\u0000𝔘  \t\u001f",
+    "lines": ["a", "  ", "\u0000𝔘  \t\u001f"],
+    "strip": "a  \r\n\u0000𝔘",
+    "lower": "a  \r\n\u0000𝔘  \t\u001f",
+    "casefold": "a  \r\n\u0000𝔘  \t\u001f",
+    "repr": "'a\\x7f\\x85\\xa0\\xa0\\r\\n\\x00𝔘  \\t\\x1f'"
+  },
+  {
+    "text": "\u001f\u001c\n",
+    "lines": ["\u001f", ""],
+    "strip": "",
+    "lower": "\u001f\u001c\n",
+    "casefold": "\u001f\u001c\n",
+    "repr": "'\\x1f\\x1c\\n'"
+  },
+  {
+    "text": "éﬁéﬁ",
+    "lines": ["éﬁéﬁ"],
+    "strip": "éﬁéﬁ",
+    "lower": "éﬁéﬁ",
+    "casefold": "éfiéfi",
+    "repr": "'éﬁéﬁ'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "𝔘\u000b٣ﬁ#'ﬁİ\n",
+    "lines": ["𝔘", "٣ﬁ#'ﬁİ"],
+    "strip": "𝔘\u000b٣ﬁ#'ﬁİ",
+    "lower": "𝔘\u000b٣ﬁ#'ﬁi̇\n",
+    "casefold": "𝔘\u000b٣fi#'fii̇\n",
+    "repr": "\"𝔘\\x0b٣\\x7fﬁ#'ﬁİ\\n\""
+  },
+  {
+    "text": "\t",
+    "lines": ["\t"],
+    "strip": "",
+    "lower": "\t",
+    "casefold": "\t",
+    "repr": "'\\t'"
+  },
+  {
+    "text": "\"\t\f_٣_\rß",
+    "lines": ["\"\t", "_٣_", "ß"],
+    "strip": "\"\t\f_٣_\rß",
+    "lower": "\"\t\f_٣_\rß",
+    "casefold": "\"\t\f_٣_\rss",
+    "repr": "'\"\\t\\x0c_٣_\\rß'"
+  },
+  {
+    "text": "ΟΔΟΣ-",
+    "lines": ["ΟΔΟΣ-"],
+    "strip": "ΟΔΟΣ-",
+    "lower": "οδος-",
+    "casefold": "οδοσ-",
+    "repr": "'ΟΔΟΣ-'"
+  },
+  {
+    "text": "𝔘\u000b#𝔘",
+    "lines": ["𝔘", "#𝔘"],
+    "strip": "𝔘\u000b#𝔘",
+    "lower": "𝔘\u000b#𝔘",
+    "casefold": "𝔘\u000b#𝔘",
+    "repr": "'𝔘\\x0b#𝔘'"
+  },
+  {
+    "text": " ﬁ٣𝔘\\ﬁ",
+    "lines": [" ", "ﬁ٣𝔘\\ﬁ"],
+    "strip": "ﬁ٣𝔘\\ﬁ",
+    "lower": " ﬁ٣𝔘\\ﬁ",
+    "casefold": " fi٣𝔘\\fi",
+    "repr": "'\\xa0\\x85ﬁ\\x7f٣𝔘\\\\ﬁ'"
+  },
+  {
+    "text": "\r",
+    "lines": ["", ""],
+    "strip": "",
+    "lower": "\r",
+    "casefold": "\r",
+    "repr": "'\\r\\x7f'"
+  },
+  {
+    "text": "-\"٣#é  Z",
+    "lines": ["-\"٣#é  Z"],
+    "strip": "-\"٣#é  Z",
+    "lower": "-\"٣#é  z",
+    "casefold": "-\"٣#é  z",
+    "repr": "'-\"٣#é  Z'"
+  },
+  {
+    "text": "٣\u001ca\u0000\u0000",
+    "lines": ["٣", "a\u0000\u0000"],
+    "strip": "٣\u001ca\u0000\u0000",
+    "lower": "٣\u001ca\u0000\u0000",
+    "casefold": "٣\u001ca\u0000\u0000",
+    "repr": "'٣\\x1ca\\x00\\x00'"
+  },
+  {
+    "text": "aZ#'ΟΔΟΣ\r𝔘\na\f",
+    "lines": ["aZ#'ΟΔΟΣ", "𝔘", "a"],
+    "strip": "aZ#'ΟΔΟΣ\r𝔘\na",
+    "lower": "az#'οδος\r𝔘\na\f",
+    "casefold": "az#'οδοσ\r𝔘\na\f",
+    "repr": "\"aZ#'ΟΔΟΣ\\r𝔘\\na\\x0c\""
+  },
+  {
+    "text": "Z\\\u001c​\t\r\n",
+    "lines": ["Z\\", "", "​\t"],
+    "strip": "Z\\\u001c​",
+    "lower": "z\\\u001c​\t\r\n",
+    "casefold": "z\\\u001c​\t\r\n",
+    "repr": "'Z\\\\\\x85\\x1c\\u200b\\t\\r\\n'"
+  },
+  {
+    "text": " ",
+    "lines": ["", ""],
+    "strip": "",
+    "lower": " ",
+    "casefold": " ",
+    "repr": "'\\u2028\\x85'"
+  },
+  {
+    "text": "\r\nZ𝔘𝔘Z#\u001cΣ \"a",
+    "lines": ["", "Z𝔘𝔘Z#", "", "Σ \"a"],
+    "strip": "Z𝔘𝔘Z#\u001cΣ \"a",
+    "lower": "\r\nz𝔘𝔘z#\u001cσ \"a",
+    "casefold": "\r\nz𝔘𝔘z#\u001cσ \"a",
+    "repr": "'\\r\\nZ𝔘𝔘Z#\\x85\\x1cΣ \"a'"
+  },
+  {
+    "text": "\n_",
+    "lines": ["", "_"],
+    "strip": "_",
+    "lower": "\n_",
+    "casefold": "\n_",
+    "repr": "'\\n_'"
+  },
+  {
+    "text": " é- #Σ éZ\u001f",
+    "lines": ["", "é-", "#Σ éZ\u001f"],
+    "strip": "é- #Σ éZ",
+    "lower": " é- #σ éz\u001f",
+    "casefold": " é- #σ éz\u001f",
+    "repr": "'\\u2028é-\\u2028#Σ éZ\\x1f'"
+  },
+  {
+    "text": "\u001f\"𝔘𝔘\u000b\u000b ٣\r\nß",
+    "lines": ["\u001f\"𝔘𝔘", "", " ٣", "ß"],
+    "strip": "\"𝔘𝔘\u000b\u000b ٣\r\nß",
+    "lower": "\u001f\"𝔘𝔘\u000b\u000b ٣\r\nß",
+    "casefold": "\u001f\"𝔘𝔘\u000b\u000b ٣\r\nss",
+    "repr": "'\\x1f\"𝔘𝔘\\x0b\\x0b ٣\\r\\nß'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "é\\",
+    "lines": ["é\\"],
+    "strip": "é\\",
+    "lower": "é\\",
+    "casefold": "é\\",
+    "repr": "'é\\\\'"
+  },
+  {
+    "text": "\r ",
+    "lines": ["", " "],
+    "strip": "",
+    "lower": "\r ",
+    "casefold": "\r ",
+    "repr": "'\\r\\xa0'"
+  },
+  {
+    "text": "\u0000Z-  \f\f​",
+    "lines": ["\u0000Z-  ", "", "​"],
+    "strip": "\u0000Z-  \f\f​",
+    "lower": "\u0000z-  \f\f​",
+    "casefold": "\u0000z-  \f\f​",
+    "repr": "'\\x00Z-\\xa0\\xa0\\x0c\\x0c\\u200b'"
+  },
+  {
+    "text": "\tß'\f\u000bZ",
+    "lines": ["\t", "ß'", "", "Z"],
+    "strip": "ß'\f\u000bZ",
+    "lower": "\tß'\f\u000bz",
+    "casefold": "\tss'\f\u000bz",
+    "repr": "\"\\t\\x85ß'\\x0c\\x0bZ\""
+  },
+  {
+    "text": "'\n",
+    "lines": ["'"],
+    "strip": "'",
+    "lower": "'\n",
+    "casefold": "'\n",
+    "repr": "\"'\\n\""
+  },
+  {
+    "text": "ﬁ\r\nİ",
+    "lines": ["", "ﬁ", "İ"],
+    "strip": "ﬁ\r\nİ",
+    "lower": "ﬁ\r\ni̇",
+    "casefold": "fi\r\ni̇",
+    "repr": "'\\x85ﬁ\\r\\nİ'"
+  },
+  {
+    "text": "'İ",
+    "lines": ["'İ"],
+    "strip": "'İ",
+    "lower": "'i̇",
+    "casefold": "'i̇",
+    "repr": "\"'İ\""
+  },
+  {
+    "text": " \"\u001f_ \tß",
+    "lines": ["", "\"\u001f_", "\tß"],
+    "strip": "\"\u001f_ \tß",
+    "lower": " \"\u001f_ \tß",
+    "casefold": " \"\u001f_ \tss",
+    "repr": "'\\u2028\"\\x1f_\\u2028\\tß'"
+  },
+  {
+    "text": "\u001f'\u001f",
+    "lines": ["\u001f'\u001f"],
+    "strip": "'",
+    "lower": "\u001f'\u001f",
+    "casefold": "\u001f'\u001f",
+    "repr": "\"\\x1f'\\x1f\""
+  },
+  {
+    "text": "é-Σ \r\nﬁ\r\néﬁ \f\r\n",
+    "lines": ["é-Σ ", "ﬁ", "éﬁ", " ", ""],
+    "strip": "é-Σ \r\nﬁ\r\néﬁ",
+    "lower": "é-σ \r\nﬁ\r\néﬁ \f\r\n",
+    "casefold": "é-σ \r\nfi\r\néfi \f\r\n",
+    "repr": "'é-Σ \\r\\nﬁ\\r\\néﬁ\\x85 \\x0c\\r\\n'"
+  },
+  {
+    "text": "ﬁ\u000b\u000béZ_\u000b",
+    "lines": ["ﬁ", "", "éZ_"],
+    "strip": "ﬁ\u000b\u000béZ_",
+    "lower": "ﬁ\u000b\u000béz_\u000b",
+    "casefold": "fi\u000b\u000béz_\u000b",
+    "repr": "'ﬁ\\x0b\\x0béZ_\\x0b'"
+  },
+  {
+    "text": "ﬁ٣ \u001c",
+    "lines": ["ﬁ٣", ""],
+    "strip": "ﬁ٣",
+    "lower": "ﬁ٣ \u001c",
+    "casefold": "fi٣ \u001c",
+    "repr": "'ﬁ٣\\u2028\\x1c'"
+  },
+  {
+    "text": "\r\n 𝔘٣",
+    "lines": ["", "", "𝔘٣"],
+    "strip": "𝔘٣",
+    "lower": "\r\n 𝔘٣",
+    "casefold": "\r\n 𝔘٣",
+    "repr": "'\\r\\n\\u2028𝔘٣'"
+  },
+  {
+    "text": " Σ \u001c​\u000b\u000b\t",
+    "lines": [" Σ ", "​", "", "\t"],
+    "strip": "Σ \u001c​\u000b",
+    "lower": " σ \u001c​\u000b\u000b\t",
+    "casefold": " σ \u001c​\u000b\u000b\t",
+    "repr": "' Σ \\x1c\\u200b\\x0b\\x7f\\x0b\\t'"
+  },
+  {
+    "text": "é\r\n\t\u001c ΟΔΟΣ\"",
+    "lines": ["é", "\t", " ΟΔΟΣ\""],
+    "strip": "é\r\n\t\u001c ΟΔΟΣ\"",
+    "lower": "é\r\n\t\u001c οδος\"",
+    "casefold": "é\r\n\t\u001c οδοσ\"",
+    "repr": "'é\\x7f\\r\\n\\t\\x1c\\xa0\\x7fΟΔΟΣ\"'"
+  },
+  {
+    "text": "_Σ \"ﬁΟΔΟΣ\n#a\r\nΟΔΟΣ",
+    "lines": ["_Σ \"ﬁΟΔΟΣ", "#a", "ΟΔΟΣ"],
+    "strip": "_Σ \"ﬁΟΔΟΣ\n#a\r\nΟΔΟΣ",
+    "lower": "_σ \"ﬁοδος\n#a\r\nοδος",
+    "casefold": "_σ \"fiοδοσ\n#a\r\nοδοσ",
+    "repr": "'_Σ \"ﬁΟΔΟΣ\\n#a\\r\\nΟΔΟΣ'"
+  },
+  {
+    "text": "--ΟΔΟΣ",
+    "lines": ["--ΟΔΟΣ"],
+    "strip": "--ΟΔΟΣ",
+    "lower": "--οδος",
+    "casefold": "--οδοσ",
+    "repr": "'--ΟΔΟΣ'"
+  },
+  {
+    "text": "\f \"\u001f -\n",
+    "lines": ["", "", "", "\"\u001f -"],
+    "strip": "\"\u001f -",
+    "lower": "\f \"\u001f -\n",
+    "casefold": "\f \"\u001f -\n",
+    "repr": "'\\x85\\x0c\\u2028\"\\x7f\\x1f -\\n'"
+  },
+  {
+    "text": "\r𝔘\n#é",
+    "lines": ["", "𝔘", "", "#é"],
+    "strip": "𝔘\n#é",
+    "lower": "\r𝔘\n#é",
+    "casefold": "\r𝔘\n#é",
+    "repr": "'\\r𝔘\\n\\x85#é\\x7f'"
+  },
+  {
+    "text": "-#é-Σ # #_\r\nZ",
+    "lines": ["-#é", "-Σ # #_", "Z"],
+    "strip": "-#é-Σ # #_\r\nZ",
+    "lower": "-#é-σ # #_\r\nz",
+    "casefold": "-#é-σ # #_\r\nz",
+    "repr": "'-#é\\x85-Σ # #_\\r\\nZ'"
+  },
+  {
+    "text": "\fΣ ΟΔΟΣΣ ",
+    "lines": ["", "Σ ΟΔΟΣΣ "],
+    "strip": "Σ ΟΔΟΣΣ",
+    "lower": "\fσ οδοσς ",
+    "casefold": "\fσ οδοσσ ",
+    "repr": "'\\x0cΣ ΟΔΟΣΣ '"
+  },
+  {
+    "text": "_ -_ ​",
+    "lines": ["_ -_ ​"],
+    "strip": "_ -_ ​",
+    "lower": "_ -_ ​",
+    "casefold": "_ -_ ​",
+    "repr": "'_\\xa0-_\\xa0\\u200b'"
+  },
+  {
+    "text": "a\u000b\\a\"\u0000\na\"٣",
+    "lines": ["a", "\\a\"\u0000", "a\"٣"],
+    "strip": "a\u000b\\a\"\u0000\na\"٣",
+    "lower": "a\u000b\\a\"\u0000\na\"٣",
+    "casefold": "a\u000b\\a\"\u0000\na\"٣",
+    "repr": "'a\\x0b\\\\a\"\\x7f\\x00\\na\"٣'"
+  },
+  {
+    "text": "İ\"ΟΔΟΣ\\éﬁ\n٣",
+    "lines": ["İ\"ΟΔΟΣ\\éﬁ", "", "٣"],
+    "strip": "İ\"ΟΔΟΣ\\éﬁ\n٣",
+    "lower": "i̇\"οδος\\éﬁ\n٣",
+    "casefold": "i̇\"οδοσ\\éfi\n٣",
+    "repr": "'İ\"ΟΔΟΣ\\\\éﬁ\\x85\\n٣'"
+  },
+  {
+    "text": "Z\u000b\u0000",
+    "lines": ["Z", "\u0000"],
+    "strip": "Z\u000b\u0000",
+    "lower": "z\u000b\u0000",
+    "casefold": "z\u000b\u0000",
+    "repr": "'Z\\x0b\\x00'"
+  },
+  {
+    "text": "𝔘\r\n\u000b\\\\\u0000 '",
+    "lines": ["𝔘", "", "\\\\\u0000 '"],
+    "strip": "𝔘\r\n\u000b\\\\\u0000 '",
+    "lower": "𝔘\r\n\u000b\\\\\u0000 '",
+    "casefold": "𝔘\r\n\u000b\\\\\u0000 '",
+    "repr": "\"𝔘\\r\\n\\x0b\\\\\\\\\\x00\\xa0'\""
+  },
+  {
+    "text": "éΟΔΟΣ\u001cΟΔΟΣ#\r\n\r\u0000'\f-",
+    "lines": ["éΟΔΟΣ", "ΟΔΟΣ#", "", "\u0000'", "-"],
+    "strip": "éΟΔΟΣ\u001cΟΔΟΣ#\r\n\r\u0000'\f-",
+    "lower": "éοδος\u001cοδος#\r\n\r\u0000'\f-",
+    "casefold": "éοδοσ\u001cοδοσ#\r\n\r\u0000'\f-",
+    "repr": "\"éΟΔΟΣ\\x1cΟΔΟΣ#\\r\\n\\r\\x00'\\x0c-\""
+  },
+  {
+    "text": "\\\fZ\n ",
+    "lines": ["\\", "Z", " "],
+    "strip": "\\\fZ",
+    "lower": "\\\fz\n ",
+    "casefold": "\\\fz\n ",
+    "repr": "'\\\\\\x7f\\x0cZ\\n\\xa0'"
+  },
+  {
+    "text": "ΟΔΟΣ\" ΟΔΟΣﬁ\u0000a\u0000_",
+    "lines": ["ΟΔΟΣ\" ΟΔΟΣﬁ\u0000a\u0000_"],
+    "strip": "ΟΔΟΣ\" ΟΔΟΣﬁ\u0000a\u0000_",
+    "lower": "οδος\" οδοσﬁ\u0000a\u0000_",
+    "casefold": "οδοσ\" οδοσfi\u0000a\u0000_",
+    "repr": "'ΟΔΟΣ\" \\x7fΟΔΟΣﬁ\\x00a\\x00_'"
+  },
+  {
+    "text": "\f𝔘#٣Zİ",
+    "lines": ["", "𝔘#٣Zİ"],
+    "strip": "𝔘#٣Zİ",
+    "lower": "\f𝔘#٣zi̇",
+    "casefold": "\f𝔘#٣zi̇",
+    "repr": "'\\x0c𝔘#٣Zİ'"
+  },
+  {
+    "text": " \u001f\r٣ \t​ ",
+    "lines": [" \u001f", "٣", "\t​ "],
+    "strip": " \u001f\r٣ \t​",
+    "lower": " \u001f\r٣ \t​ ",
+    "casefold": " \u001f\r٣ \t​ ",
+    "repr": "'\\x7f\\xa0\\x1f\\r٣\\u2028\\t\\u200b\\xa0\\x85'"
+  },
+  {
+    "text": "-\\",
+    "lines": ["-\\"],
+    "strip": "-\\",
+    "lower": "-\\",
+    "casefold": "-\\",
+    "repr": "'\\x7f-\\x7f\\\\'"
+  },
+  {
+    "text": "\"ß'\u000ba\u000bΣ 𝔘",
+    "lines": ["\"ß'", "a", "Σ 𝔘"],
+    "strip": "\"ß'\u000ba\u000bΣ 𝔘",
+    "lower": "\"ß'\u000ba\u000bσ 𝔘",
+    "casefold": "\"ss'\u000ba\u000bσ 𝔘",
+    "repr": "'\"ß\\'\\x0ba\\x0bΣ 𝔘'"
+  },
+  {
+    "text": "é٣\r-𝔘\u001c\n\r\n",
+    "lines": ["é٣", "-𝔘", "", "", ""],
+    "strip": "é٣\r-𝔘",
+    "lower": "é٣\r-𝔘\u001c\n\r\n",
+    "casefold": "é٣\r-𝔘\u001c\n\r\n",
+    "repr": "'é٣\\r-𝔘\\x1c\\n\\x85\\r\\n'"
+  },
+  {
+    "text": "\u000b#\u000b '",
+    "lines": ["", "#", " '"],
+    "strip": "#\u000b '",
+    "lower": "\u000b#\u000b '",
+    "casefold": "\u000b#\u000b '",
+    "repr": "\"\\x0b#\\x0b '\""
+  },
+  {
+    "text": "\ra ΟΔΟΣ𝔘",
+    "lines": ["", "", "a ΟΔΟΣ𝔘"],
+    "strip": "a ΟΔΟΣ𝔘",
+    "lower": "\ra οδοσ𝔘",
+    "casefold": "\ra οδοσ𝔘",
+    "repr": "'\\x85\\ra\\xa0ΟΔΟΣ𝔘'"
+  },
+  {
+    "text": " ",
+    "lines": [" "],
+    "strip": "",
+    "lower": " ",
+    "casefold": " ",
+    "repr": "' '"
+  },
+  {
+    "text": " ΟΔΟΣ_ \r\nİ𝔘٣-a",
+    "lines": [" ΟΔΟΣ_", " ", "İ𝔘٣-a"],
+    "strip": "ΟΔΟΣ_ \r\nİ𝔘٣-a",
+    "lower": " οδος_ \r\ni̇𝔘٣-a",
+    "casefold": " οδοσ_ \r\ni̇𝔘٣-a",
+    "repr": "' ΟΔΟΣ_\\x85\\xa0\\r\\nİ𝔘٣-a'"
+  },
+  {
+    "text": "a\nZ𝔘\r\n\n٣ßΟΔΟΣ\n",
+    "lines": ["a", "Z𝔘", "", "٣ßΟΔΟΣ"],
+    "strip": "a\nZ𝔘\r\n\n٣ßΟΔΟΣ",
+    "lower": "a\nz𝔘\r\n\n٣ßοδος\n",
+    "casefold": "a\nz𝔘\r\n\n٣ssοδοσ\n",
+    "repr": "'a\\nZ𝔘\\r\\n\\n٣ßΟΔΟΣ\\n'"
+  },
+  {
+    "text": "ß٣Σ \n\" #a\u0000",
+    "lines": ["ß٣Σ ", "\" #a\u0000"],
+    "strip": "ß٣Σ \n\" #a\u0000",
+    "lower": "ß٣σ \n\" #a\u0000",
+    "casefold": "ss٣σ \n\" #a\u0000",
+    "repr": "'ß٣Σ \\n\"\\xa0#a\\x7f\\x00'"
+  },
+  {
+    "text": "\tZ\f\t_ \u0000\n",
+    "lines": ["\tZ", "\t_ \u0000"],
+    "strip": "Z\f\t_ \u0000",
+    "lower": "\tz\f\t_ \u0000\n",
+    "casefold": "\tz\f\t_ \u0000\n",
+    "repr": "'\\tZ\\x0c\\t_ \\x00\\n'"
+  },
+  {
+    "text": "#İ\u001f\u001cİ# 𝔘\u0000 \u0000",
+    "lines": ["#İ\u001f", "İ", "#", "𝔘\u0000 \u0000"],
+    "strip": "#İ\u001f\u001cİ# 𝔘\u0000 \u0000",
+    "lower": "#i̇\u001f\u001ci̇# 𝔘\u0000 \u0000",
+    "casefold": "#i̇\u001f\u001ci̇# 𝔘\u0000 \u0000",
+    "repr": "'#İ\\x1f\\x1cİ\\x85#\\u2028𝔘\\x00 \\x00'"
+  },
+  {
+    "text": "İß\\_-İ \u000b\u001fZ\r\n",
+    "lines": ["İß\\_-İ ", "\u001fZ"],
+    "strip": "İß\\_-İ \u000b\u001fZ",
+    "lower": "i̇ß\\_-i̇ \u000b\u001fz\r\n",
+    "casefold": "i̇ss\\_-i̇ \u000b\u001fz\r\n",
+    "repr": "'İß\\\\_-İ \\x0b\\x1fZ\\r\\n'"
+  },
+  {
+    "text": "-\u001f\u0000",
+    "lines": ["-\u001f\u0000"],
+    "strip": "-\u001f\u0000",
+    "lower": "-\u001f\u0000",
+    "casefold": "-\u001f\u0000",
+    "repr": "'-\\x1f\\x00'"
+  },
+  {
+    "text": "é\t٣\f ﬁ٣Σ  \"",
+    "lines": ["é\t٣", " ﬁ٣Σ ", "\""],
+    "strip": "é\t٣\f ﬁ٣Σ  \"",
+    "lower": "é\t٣\f ﬁ٣σ  \"",
+    "casefold": "é\t٣\f fi٣σ  \"",
+    "repr": "'é\\t٣\\x0c ﬁ٣Σ \\u2028\"'"
+  },
+  {
+    "text": "#aa\r\n٣​\u000b\tΣ _\r",
+    "lines": ["#aa", "٣​", "\tΣ _"],
+    "strip": "#aa\r\n٣​\u000b\tΣ _",
+    "lower": "#aa\r\n٣​\u000b\tσ _\r",
+    "casefold": "#aa\r\n٣​\u000b\tσ _\r",
+    "repr": "'#aa\\r\\n\\x7f٣\\u200b\\x0b\\tΣ _\\r'"
+  },
+  {
+    "text": "ß ΟΔΟΣ#\"ﬁ​ß",
+    "lines": ["ß ΟΔΟΣ#\"ﬁ​ß"],
+    "strip": "ß ΟΔΟΣ#\"ﬁ​ß",
+    "lower": "ß οδος#\"ﬁ​ß",
+    "casefold": "ss οδοσ#\"fi​ss",
+    "repr": "'ß\\xa0ΟΔΟΣ#\"ﬁ\\u200bß'"
+  },
+  {
+    "text": "_٣",
+    "lines": ["_٣"],
+    "strip": "_٣",
+    "lower": "_٣",
+    "casefold": "_٣",
+    "repr": "'_٣'"
+  },
+  {
+    "text": "ﬁ- ΟΔΟΣ\f-ﬁ",
+    "lines": ["ﬁ-", "ΟΔΟΣ", "-ﬁ"],
+    "strip": "ﬁ- ΟΔΟΣ\f-ﬁ",
+    "lower": "ﬁ- οδος\f-ﬁ",
+    "casefold": "fi- οδοσ\f-fi",
+    "repr": "'ﬁ-\\u2028ΟΔΟΣ\\x0c-ﬁ'"
+  },
+  {
+    "text": "ß-",
+    "lines": ["ß-"],
+    "strip": "ß-",
+    "lower": "ß-",
+    "casefold": "ss-",
+    "repr": "'ß-\\x85'"
+  },
+  {
+    "text": "\r\n\u001fﬁ'",
+    "lines": ["", "\u001fﬁ'"],
+    "strip": "ﬁ'",
+    "lower": "\r\n\u001fﬁ'",
+    "casefold": "\r\n\u001ffi'",
+    "repr": "\"\\r\\n\\x1fﬁ'\\x85\""
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "\\Σ \u0000𝔘'_\u001c\n-",
+    "lines": ["\\Σ \u0000𝔘'_", "", "-"],
+    "strip": "\\Σ \u0000𝔘'_\u001c\n-",
+    "lower": "\\σ \u0000𝔘'_\u001c\n-",
+    "casefold": "\\σ \u0000𝔘'_\u001c\n-",
+    "repr": "\"\\\\Σ \\x00\\x7f𝔘'_\\x1c\\n-\""
+  },
+  {
+    "text": "\u001c\u001ca# a",
+    "lines": ["", "", "a# a"],
+    "strip": "a# a",
+    "lower": "\u001c\u001ca# a",
+    "casefold": "\u001c\u001ca# a",
+    "repr": "'\\x1c\\x1ca# a'"
+  },
+  {
+    "text": "\"\t",
+    "lines": ["\"\t"],
+    "strip": "\"",
+    "lower": "\"\t",
+    "casefold": "\"\t",
+    "repr": "'\"\\t'"
+  },
+  {
+    "text": "ﬁ",
+    "lines": ["ﬁ"],
+    "strip": "ﬁ",
+    "lower": "ﬁ",
+    "casefold": "fi",
+    "repr": "'ﬁ'"
+  },
+  {
+    "text": "\fﬁ\u0000",
+    "lines": ["", "ﬁ\u0000"],
+    "strip": "ﬁ\u0000",
+    "lower": "\fﬁ\u0000",
+    "casefold": "\ffi\u0000",
+    "repr": "'\\x0c\\x7fﬁ\\x00'"
+  },
+  {
+    "text": "#--Σ \u000b\u0000\"\r",
+    "lines": ["#--Σ ", "\u0000\""],
+    "strip": "#--Σ \u000b\u0000\"",
+    "lower": "#--σ \u000b\u0000\"\r",
+    "casefold": "#--σ \u000b\u0000\"\r",
+    "repr": "'#--Σ \\x0b\\x00\"\\r'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "\t",
+    "lines": ["\t"],
+    "strip": "",
+    "lower": "\t",
+    "casefold": "\t",
+    "repr": "'\\t'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "ΟΔΟΣİ\u000bßß\\ß\u000b#",
+    "lines": ["", "ΟΔΟΣİ", "", "ßß\\ß", "", "#"],
+    "strip": "ΟΔΟΣİ\u000bßß\\ß\u000b#",
+    "lower": "οδοσi̇\u000bßß\\ß\u000b#",
+    "casefold": "οδοσi̇\u000bssss\\ss\u000b#",
+    "repr": "'\\x85ΟΔΟΣİ\\x0b\\x85ßß\\\\ß\\x0b\\x85#'"
+  },
+  {
+    "text": "ﬁa\u0000",
+    "lines": ["ﬁa\u0000"],
+    "strip": "ﬁa\u0000",
+    "lower": "ﬁa\u0000",
+    "casefold": "fia\u0000",
+    "repr": "'ﬁa\\x00'"
+  },
+  {
+    "text": "𝔘\r\n\u0000a\nﬁ_",
+    "lines": ["𝔘", "\u0000a", "ﬁ_"],
+    "strip": "𝔘\r\n\u0000a\nﬁ_",
+    "lower": "𝔘\r\n\u0000a\nﬁ_",
+    "casefold": "𝔘\r\n\u0000a\nfi_",
+    "repr": "'𝔘\\r\\n\\x00a\\nﬁ_'"
+  },
+  {
+    "text": "_",
+    "lines": ["_"],
+    "strip": "_",
+    "lower": "_",
+    "casefold": "_",
+    "repr": "'_'"
+  },
+  {
+    "text": "#",
+    "lines": ["#"],
+    "strip": "#",
+    "lower": "#",
+    "casefold": "#",
+    "repr": "'#'"
+  },
+  {
+    "text": "\n٣ \"\u001f\"#\\",
+    "lines": ["", "٣ \"\u001f\"#\\"],
+    "strip": "٣ \"\u001f\"#\\",
+    "lower": "\n٣ \"\u001f\"#\\",
+    "casefold": "\n٣ \"\u001f\"#\\",
+    "repr": "'\\n٣\\xa0\"\\x1f\"#\\\\'"
+  },
+  {
+    "text": "ΟΔΟΣ٣é \u0000\r\t\u000b​\"\f'",
+    "lines": ["ΟΔΟΣ٣é", "\u0000", "\t", "​\"", "'"],
+    "strip": "ΟΔΟΣ٣é \u0000\r\t\u000b​\"\f'",
+    "lower": "οδος٣é \u0000\r\t\u000b​\"\f'",
+    "casefold": "οδοσ٣é \u0000\r\t\u000b​\"\f'",
+    "repr": "'ΟΔΟΣ٣é\\u2028\\x00\\r\\t\\x0b\\u200b\"\\x0c\\''"
+  },
+  {
+    "text": "'\\a\u0000\u0000\r𝔘",
+    "lines": ["'\\a\u0000\u0000", "𝔘"],
+    "strip": "'\\a\u0000\u0000\r𝔘",
+    "lower": "'\\a\u0000\u0000\r𝔘",
+    "casefold": "'\\a\u0000\u0000\r𝔘",
+    "repr": "\"'\\\\a\\x00\\x00\\r𝔘\""
+  },
+  {
+    "text": "\u0000𝔘​​\ré\r\n\"",
+    "lines": ["\u0000𝔘​​", "é", "\""],
+    "strip": "\u0000𝔘​​\ré\r\n\"",
+    "lower": "\u0000𝔘​​\ré\r\n\"",
+    "casefold": "\u0000𝔘​​\ré\r\n\"",
+    "repr": "'\\x00𝔘\\u200b\\u200b\\ré\\r\\n\"'"
+  },
+  {
+    "text": "'",
+    "lines": ["'"],
+    "strip": "'",
+    "lower": "'",
+    "casefold": "'",
+    "repr": "\"'\""
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "İİ_#\u000b",
+    "lines": ["İİ_#"],
+    "strip": "İİ_#",
+    "lower": "i̇i̇_#\u000b",
+    "casefold": "i̇i̇_#\u000b",
+    "repr": "'İİ_\\x7f#\\x0b'"
+  },
+  {
+    "text": "\n٣ΟΔΟΣΟΔΟΣ#Σ ",
+    "lines": ["", "٣ΟΔΟΣΟΔΟΣ#Σ "],
+    "strip": "٣ΟΔΟΣΟΔΟΣ#Σ",
+    "lower": "\n٣οδοσοδος#σ ",
+    "casefold": "\n٣οδοσοδοσ#σ ",
+    "repr": "'\\n٣ΟΔΟΣΟΔΟΣ#Σ '"
+  },
+  {
+    "text": "'Z \u000b\r\n\n",
+    "lines": ["'Z", "", "", "", ""],
+    "strip": "'Z",
+    "lower": "'z \u000b\r\n\n",
+    "casefold": "'z \u000b\r\n\n",
+    "repr": "\"'Z\\u2028\\x0b\\r\\n\\x85\\n\""
+  },
+  {
+    "text": " ΟΔΟΣ\u0000Z\n\r\n",
+    "lines": [" ΟΔΟΣ\u0000Z", "", ""],
+    "strip": "ΟΔΟΣ\u0000Z\n\r\n",
+    "lower": " οδος\u0000z\n\r\n",
+    "casefold": " οδοσ\u0000z\n\r\n",
+    "repr": "'\\xa0ΟΔΟΣ\\x00Z\\n\\r\\n\\x7f'"
+  },
+  {
+    "text": "\nΣ  #",
+    "lines": ["", "Σ ", "#"],
+    "strip": "Σ  #",
+    "lower": "\nσ  #",
+    "casefold": "\nσ  #",
+    "repr": "'\\nΣ \\u2028#'"
+  },
+  {
+    "text": "\na ﬁß​​İ Z",
+    "lines": ["", "a", "ﬁß​​İ", "Z"],
+    "strip": "a ﬁß​​İ Z",
+    "lower": "\na ﬁß​​i̇ z",
+    "casefold": "\na fiss​​i̇ z",
+    "repr": "'\\na\\u2028ﬁß\\u200b\\u200b\\x7fİ\\u2028Z'"
+  },
+  {
+    "text": "ﬁ\t",
+    "lines": ["", "ﬁ\t"],
+    "strip": "ﬁ",
+    "lower": "ﬁ\t",
+    "casefold": "fi\t",
+    "repr": "'\\x85ﬁ\\t'"
+  },
+  {
+    "text": "\r𝔘",
+    "lines": ["", "𝔘"],
+    "strip": "𝔘",
+    "lower": "\r𝔘",
+    "casefold": "\r𝔘",
+    "repr": "'\\r𝔘'"
+  },
+  {
+    "text": "​ﬁaß\u001c",
+    "lines": ["​ﬁaß", ""],
+    "strip": "​ﬁaß",
+    "lower": "​ﬁaß\u001c",
+    "casefold": "​fiass\u001c",
+    "repr": "'\\u200bﬁ\\x7faß\\x85\\x1c'"
+  },
+  {
+    "text": "\r\n_\\\u001f\r\f",
+    "lines": ["", "_\\\u001f", ""],
+    "strip": "_\\",
+    "lower": "\r\n_\\\u001f\r\f",
+    "casefold": "\r\n_\\\u001f\r\f",
+    "repr": "'\\r\\n_\\\\\\x1f\\r\\x0c'"
+  },
+  {
+    "text": "-_é",
+    "lines": ["-_", "é"],
+    "strip": "-_é",
+    "lower": "-_é",
+    "casefold": "-_é",
+    "repr": "'-_\\x85é'"
+  },
+  {
+    "text": "\u001cİ _-'\r\n𝔘#\r\n_",
+    "lines": ["", "İ _-", "'", "𝔘#", "_"],
+    "strip": "İ _-'\r\n𝔘#\r\n_",
+    "lower": "\u001ci̇ _-'\r\n𝔘#\r\n_",
+    "casefold": "\u001ci̇ _-'\r\n𝔘#\r\n_",
+    "repr": "\"\\x1cİ\\xa0_-\\x85'\\r\\n𝔘#\\r\\n_\""
+  },
+  {
+    "text": "\r\n",
+    "lines": ["", ""],
+    "strip": "",
+    "lower": "\r\n",
+    "casefold": "\r\n",
+    "repr": "'\\r\\n\\x7f'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "#",
+    "lines": ["#"],
+    "strip": "#",
+    "lower": "#",
+    "casefold": "#",
+    "repr": "'#'"
+  },
+  {
+    "text": "\u0000\\#\f  \r\n\t",
+    "lines": ["\u0000\\#", "  ", "\t"],
+    "strip": "\u0000\\#",
+    "lower": "\u0000\\#\f  \r\n\t",
+    "casefold": "\u0000\\#\f  \r\n\t",
+    "repr": "'\\x00\\\\#\\x0c  \\r\\n\\t'"
+  },
+  {
+    "text": "'ßΟΔΟΣ#\tİa​",
+    "lines": ["'ßΟΔΟΣ#\tİa​"],
+    "strip": "'ßΟΔΟΣ#\tİa​",
+    "lower": "'ßοδος#\ti̇a​",
+    "casefold": "'ssοδοσ#\ti̇a​",
+    "repr": "\"'ßΟΔΟΣ#\\tİa\\u200b\""
+  },
+  {
+    "text": "​ \tΣ  ß \u000bé\u001c\r\n ",
+    "lines": ["​", "\tΣ  ß", "", "é", "", ""],
+    "strip": "​ \tΣ  ß \u000bé",
+    "lower": "​ \tσ  ß \u000bé\u001c\r\n ",
+    "casefold": "​ \tσ  ss \u000bé\u001c\r\n ",
+    "repr": "'\\u200b\\u2028\\tΣ \\xa0ß\\u2028\\x0bé\\x1c\\r\\n\\u2028'"
+  },
+  {
+    "text": "Zﬁﬁ",
+    "lines": ["Zﬁﬁ"],
+    "strip": "Zﬁﬁ",
+    "lower": "zﬁﬁ",
+    "casefold": "zfifi",
+    "repr": "'Zﬁﬁ'"
+  },
+  {
+    "text": "ß𝔘",
+    "lines": ["ß𝔘"],
+    "strip": "ß𝔘",
+    "lower": "ß𝔘",
+    "casefold": "ss𝔘",
+    "repr": "'ß𝔘'"
+  },
+  {
+    "text": "-\\-é\faßΣ İﬁ",
+    "lines": ["-\\-é", "aßΣ İﬁ"],
+    "strip": "-\\-é\faßΣ İﬁ",
+    "lower": "-\\-é\faßς i̇ﬁ",
+    "casefold": "-\\-é\fassσ i̇fi",
+    "repr": "'-\\\\-é\\x0caßΣ İﬁ'"
+  },
+  {
+    "text": "\f",
+    "lines": [""],
+    "strip": "",
+    "lower": "\f",
+    "casefold": "\f",
+    "repr": "'\\x0c'"
+  },
+  {
+    "text": "é_ß ",
+    "lines": ["é_ß "],
+    "strip": "é_ß",
+    "lower": "é_ß ",
+    "casefold": "é_ss ",
+    "repr": "'\\x7fé_ß '"
+  },
+  {
+    "text": "-ﬁ Σ İZ\rZ",
+    "lines": ["-ﬁ Σ İZ", "", "Z"],
+    "strip": "-ﬁ Σ İZ\rZ",
+    "lower": "-ﬁ σ i̇z\rz",
+    "casefold": "-fi σ i̇z\rz",
+    "repr": "'-ﬁ\\xa0Σ İZ\\x85\\rZ'"
+  },
+  {
+    "text": "-İΣ ",
+    "lines": ["-İΣ "],
+    "strip": "-İΣ",
+    "lower": "-i̇ς ",
+    "casefold": "-i̇σ ",
+    "repr": "'-İΣ '"
+  },
+  {
+    "text": "\f\f​#ß\"Z",
+    "lines": ["", "", "​", "#ß\"Z"],
+    "strip": "​#ß\"Z",
+    "lower": "\f\f​#ß\"z",
+    "casefold": "\f\f​#ss\"z",
+    "repr": "'\\x0c\\x0c\\u200b\\x85#ß\"Z'"
+  },
+  {
+    "text": "٣ﬁß",
+    "lines": ["٣ﬁß"],
+    "strip": "٣ﬁß",
+    "lower": "٣ﬁß",
+    "casefold": "٣fiss",
+    "repr": "'٣ﬁß'"
+  },
+  {
+    "text": "\"​' İéİ' ٣",
+    "lines": ["\"​' İ", "éİ' ٣"],
+    "strip": "\"​' İéİ' ٣",
+    "lower": "\"​' i̇éi̇' ٣",
+    "casefold": "\"​' i̇éi̇' ٣",
+    "repr": "'\"\\u200b\\' İ\\x85éİ\\' ٣'"
+  },
+  {
+    "text": "#\\#\u0000ß\u001c#a\u0000",
+    "lines": ["#\\#\u0000ß", "", "#a\u0000"],
+    "strip": "#\\#\u0000ß\u001c#a\u0000",
+    "lower": "#\\#\u0000ß\u001c#a\u0000",
+    "casefold": "#\\#\u0000ss\u001c#a\u0000",
+    "repr": "'#\\\\#\\x00ß\\x1c\\x85#a\\x00'"
+  },
+  {
+    "text": "'\t-#",
+    "lines": ["'\t-#"],
+    "strip": "'\t-#",
+    "lower": "'\t-#",
+    "casefold": "'\t-#",
+    "repr": "\"'\\t-#\""
+  },
+  {
+    "text": "\u001c\u0000ﬁa\r",
+    "lines": ["", "\u0000ﬁa"],
+    "strip": "\u0000ﬁa",
+    "lower": "\u001c\u0000ﬁa\r",
+    "casefold": "\u001c\u0000fia\r",
+    "repr": "'\\x1c\\x00ﬁa\\r'"
+  },
+  {
+    "text": "\u0000𝔘𝔘",
+    "lines": ["\u0000𝔘𝔘"],
+    "strip": "\u0000𝔘𝔘",
+    "lower": "\u0000𝔘𝔘",
+    "casefold": "\u0000𝔘𝔘",
+    "repr": "'\\x00𝔘𝔘'"
+  },
+  {
+    "text": "٣​\u001f\t \u0000\u000bﬁa​",
+    "lines": ["٣​\u001f\t \u0000", "ﬁa​"],
+    "strip": "٣​\u001f\t \u0000\u000bﬁa​",
+    "lower": "٣​\u001f\t \u0000\u000bﬁa​",
+    "casefold": "٣​\u001f\t \u0000\u000bfia​",
+    "repr": "'٣\\u200b\\x1f\\t \\x00\\x0bﬁa\\u200b'"
+  },
+  {
+    "text": "Z\" \f\u000b İ",
+    "lines": ["Z\"", "", "", "", "", "İ"],
+    "strip": "Z\" \f\u000b İ",
+    "lower": "z\" \f\u000b i̇",
+    "casefold": "z\" \f\u000b i̇",
+    "repr": "'Z\"\\x85\\u2028\\x0c\\x0b\\u2028İ'"
+  },
+  {
+    "text": "\n\u001c",
+    "lines": ["", ""],
+    "strip": "",
+    "lower": "\n\u001c",
+    "casefold": "\n\u001c",
+    "repr": "'\\n\\x1c'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "\fß",
+    "lines": ["", "ß"],
+    "strip": "ß",
+    "lower": "\fß",
+    "casefold": "\fss",
+    "repr": "'\\x0cß'"
+  },
+  {
+    "text": "İ\r\n \u001f\t\u0000\\_\n'",
+    "lines": ["İ", " \u001f\t\u0000\\_", "'"],
+    "strip": "İ\r\n \u001f\t\u0000\\_\n'",
+    "lower": "i̇\r\n \u001f\t\u0000\\_\n'",
+    "casefold": "i̇\r\n \u001f\t\u0000\\_\n'",
+    "repr": "\"\\x7fİ\\r\\n \\x1f\\t\\x00\\\\_\\n'\""
+  },
+  {
+    "text": "",
+    "lines": [""],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "'\\x85'"
+  },
+  {
+    "text": "\t\\\u001c#\u001fZaé",
+    "lines": ["\t\\", "", "#\u001fZ", "aé"],
+    "strip": "\\\u001c#\u001fZaé",
+    "lower": "\t\\\u001c#\u001fzaé",
+    "casefold": "\t\\\u001c#\u001fzaé",
+    "repr": "'\\t\\\\\\x85\\x1c#\\x1fZ\\x85aé\\x85'"
+  },
+  {
+    "text": "\r \"",
+    "lines": ["", "", "\""],
+    "strip": "\"",
+    "lower": "\r \"",
+    "casefold": "\r \"",
+    "repr": "'\\r\\u2028\"'"
+  },
+  {
+    "text": "- #\u001c\rﬁ٣\t",
+    "lines": ["- #", "", "ﬁ٣\t"],
+    "strip": "- #\u001c\rﬁ٣",
+    "lower": "- #\u001c\rﬁ٣\t",
+    "casefold": "- #\u001c\rfi٣\t",
+    "repr": "'-\\xa0#\\x1c\\rﬁ٣\\t'"
+  },
+  {
+    "text": "Z𝔘\u001c",
+    "lines": ["Z𝔘"],
+    "strip": "Z𝔘",
+    "lower": "z𝔘\u001c",
+    "casefold": "z𝔘\u001c",
+    "repr": "'Z𝔘\\x1c'"
+  },
+  {
+    "text": "Σ '\u0000ΟΔΟΣ",
+    "lines": ["Σ '\u0000ΟΔΟΣ"],
+    "strip": "Σ '\u0000ΟΔΟΣ",
+    "lower": "σ '\u0000οδος",
+    "casefold": "σ '\u0000οδοσ",
+    "repr": "\"Σ '\\x00ΟΔΟΣ\""
+  },
+  {
+    "text": "\u000b𝔘'",
+    "lines": ["", "𝔘'"],
+    "strip": "𝔘'",
+    "lower": "\u000b𝔘'",
+    "casefold": "\u000b𝔘'",
+    "repr": "\"\\x0b𝔘'\""
+  },
+  {
+    "text": "\na\n\u000b\u000b",
+    "lines": ["", "a", "", "", ""],
+    "strip": "a",
+    "lower": "\na\n\u000b\u000b",
+    "casefold": "\na\n\u000b\u000b",
+    "repr": "'\\na\\x7f\\x85\\n\\x0b\\x0b'"
+  },
+  {
+    "text": "é\u001f\u001c_\n\f",
+    "lines": ["é\u001f", "_", "", ""],
+    "strip": "é\u001f\u001c_\n\f",
+    "lower": "é\u001f\u001c_\n\f",
+    "casefold": "é\u001f\u001c_\n\f",
+    "repr": "'é\\x1f\\x1c_\\n\\x0c\\x7f'"
+  },
+  {
+    "text": " \u000b\r\r\n#\u0000a \t\u001f\\",
+    "lines": ["", "", "", "", "#\u0000a", "\t\u001f\\"],
+    "strip": "#\u0000a \t\u001f\\",
+    "lower": " \u000b\r\r\n#\u0000a \t\u001f\\",
+    "casefold": " \u000b\r\r\n#\u0000a \t\u001f\\",
+    "repr": "'\\u2028\\x0b\\r\\r\\n#\\x00a\\u2028\\t\\x1f\\\\'"
+  },
+  {
+    "text": "٣\"\t\u001f\\'",
+    "lines": ["٣\"\t\u001f\\'"],
+    "strip": "٣\"\t\u001f\\'",
+    "lower": "٣\"\t\u001f\\'",
+    "casefold": "٣\"\t\u001f\\'",
+    "repr": "'٣\"\\t\\x1f\\\\\\''"
+  },
+  {
+    "text": "'ﬁ",
+    "lines": ["'ﬁ"],
+    "strip": "'ﬁ",
+    "lower": "'ﬁ",
+    "casefold": "'fi",
+    "repr": "\"'ﬁ\""
+  },
+  {
+    "text": "- \u000b\u0000ΟΔΟΣΟΔΟΣ\u001c\"​ß#",
+    "lines": ["- ", "\u0000ΟΔΟΣΟΔΟΣ", "\"​ß#"],
+    "strip": "- \u000b\u0000ΟΔΟΣΟΔΟΣ\u001c\"​ß#",
+    "lower": "- \u000b\u0000οδοσοδος\u001c\"​ß#",
+    "casefold": "- \u000b\u0000οδοσοδοσ\u001c\"​ss#",
+    "repr": "'- \\x0b\\x00ΟΔΟΣΟΔΟΣ\\x1c\"\\u200bß#'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": " \r\nΟΔΟΣ \u000bZ\r",
+    "lines": ["", "", "ΟΔΟΣ ", "Z"],
+    "strip": "ΟΔΟΣ \u000bZ",
+    "lower": " \r\nοδος \u000bz\r",
+    "casefold": " \r\nοδοσ \u000bz\r",
+    "repr": "'\\u2028\\r\\nΟΔΟΣ\\xa0\\x0bZ\\r'"
+  },
+  {
+    "text": "ZΟΔΟΣ_​",
+    "lines": ["ZΟΔΟΣ_", "​"],
+    "strip": "ZΟΔΟΣ_​",
+    "lower": "zοδος_​",
+    "casefold": "zοδοσ_​",
+    "repr": "'ZΟΔΟΣ_\\x85\\u200b'"
+  },
+  {
+    "text": "\f-\u001c\tZ\f",
+    "lines": ["", "-", "\tZ"],
+    "strip": "-\u001c\tZ",
+    "lower": "\f-\u001c\tz\f",
+    "casefold": "\f-\u001c\tz\f",
+    "repr": "'\\x0c-\\x1c\\tZ\\x0c'"
+  },
+  {
+    "text": "​a\r\nß٣é\u0000#a",
+    "lines": ["​a", "ß٣é\u0000#a"],
+    "strip": "​a\r\nß٣é\u0000#a",
+    "lower": "​a\r\nß٣é\u0000#a",
+    "casefold": "​a\r\nss٣é\u0000#a",
+    "repr": "'\\u200ba\\r\\nß٣é\\x00#a'"
+  },
+  {
+    "text": "#ﬁ\" #ß\"",
+    "lines": ["#ﬁ\"", "#ß\""],
+    "strip": "#ﬁ\" #ß\"",
+    "lower": "#ﬁ\" #ß\"",
+    "casefold": "#fi\" #ss\"",
+    "repr": "'#ﬁ\"\\u2028#ß\"'"
+  },
+  {
+    "text": "'\\ΟΔΟΣ",
+    "lines": ["'\\ΟΔΟΣ"],
+    "strip": "'\\ΟΔΟΣ",
+    "lower": "'\\οδος",
+    "casefold": "'\\οδοσ",
+    "repr": "\"'\\\\ΟΔΟΣ\""
+  },
+  {
+    "text": "Z𝔘\u001c#\u001f​#",
+    "lines": ["Z𝔘", "#\u001f​#"],
+    "strip": "Z𝔘\u001c#\u001f​#",
+    "lower": "z𝔘\u001c#\u001f​#",
+    "casefold": "z𝔘\u001c#\u001f​#",
+    "repr": "'Z𝔘\\x1c#\\x1f\\u200b#'"
+  },
+  {
+    "text": " é\nİZß#İ",
+    "lines": [" é", "İZß#İ"],
+    "strip": " é\nİZß#İ",
+    "lower": " é\ni̇zß#i̇",
+    "casefold": " é\ni̇zss#i̇",
+    "repr": "'\\x7f\\xa0é\\nİZß#İ'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "-Z#Z",
+    "lines": ["-Z#Z"],
+    "strip": "-Z#Z",
+    "lower": "-z#z",
+    "casefold": "-z#z",
+    "repr": "'-Z#Z'"
+  },
+  {
+    "text": "aa\t_é",
+    "lines": ["aa\t_é"],
+    "strip": "aa\t_é",
+    "lower": "aa\t_é",
+    "casefold": "aa\t_é",
+    "repr": "'aa\\t\\x7f_é'"
+  },
+  {
+    "text": "é\r _\rﬁ\u001fa \u001f٣",
+    "lines": ["é", " _", "ﬁ\u001fa \u001f٣"],
+    "strip": "é\r _\rﬁ\u001fa \u001f٣",
+    "lower": "é\r _\rﬁ\u001fa \u001f٣",
+    "casefold": "é\r _\rfi\u001fa \u001f٣",
+    "repr": "'é\\r _\\rﬁ\\x1fa \\x1f٣'"
+  },
+  {
+    "text": "\u001f__\u001c",
+    "lines": ["\u001f__"],
+    "strip": "__",
+    "lower": "\u001f__\u001c",
+    "casefold": "\u001f__\u001c",
+    "repr": "'\\x1f__\\x1c'"
+  },
+  {
+    "text": "\"a\t𝔘\u001c",
+    "lines": ["\"a\t𝔘"],
+    "strip": "\"a\t𝔘",
+    "lower": "\"a\t𝔘\u001c",
+    "casefold": "\"a\t𝔘\u001c",
+    "repr": "'\"\\x7fa\\t𝔘\\x1c'"
+  },
+  {
+    "text": "é\r\u000ba_\t",
+    "lines": ["é", "", "a_\t"],
+    "strip": "é\r\u000ba_",
+    "lower": "é\r\u000ba_\t",
+    "casefold": "é\r\u000ba_\t",
+    "repr": "'é\\r\\x7f\\x0ba_\\t'"
+  },
+  {
+    "text": "_\u001c ​\r ",
+    "lines": ["_", " ​", " "],
+    "strip": "_\u001c ​",
+    "lower": "_\u001c ​\r ",
+    "casefold": "_\u001c ​\r ",
+    "repr": "'_\\x1c \\u200b\\r '"
+  },
+  {
+    "text": "\u000b\n𝔘a_\u001c \u001c\n\u001c\u000b",
+    "lines": ["", "", "𝔘a_", "", "", "", "", ""],
+    "strip": "𝔘a_",
+    "lower": "\u000b\n𝔘a_\u001c \u001c\n\u001c\u000b",
+    "casefold": "\u000b\n𝔘a_\u001c \u001c\n\u001c\u000b",
+    "repr": "'\\x0b\\n𝔘a_\\x1c\\u2028\\x1c\\n\\x1c\\x0b'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "​",
+    "lines": ["​"],
+    "strip": "​",
+    "lower": "​",
+    "casefold": "​",
+    "repr": "'\\u200b'"
+  },
+  {
+    "text": "' \u001f\"ΟΔΟΣΣ \\\u000bİé\r",
+    "lines": ["' \u001f\"ΟΔΟΣΣ \\", "İé"],
+    "strip": "' \u001f\"ΟΔΟΣΣ \\\u000bİé",
+    "lower": "' \u001f\"οδοσς \\\u000bi̇é\r",
+    "casefold": "' \u001f\"οδοσσ \\\u000bi̇é\r",
+    "repr": "'\\'\\xa0\\x1f\"ΟΔΟΣΣ \\\\\\x0bİé\\r'"
+  },
+  {
+    "text": "\taZ\f\u001c'#𝔘\u0000",
+    "lines": ["\taZ", "", "'#𝔘\u0000"],
+    "strip": "aZ\f\u001c'#𝔘\u0000",
+    "lower": "\taz\f\u001c'#𝔘\u0000",
+    "casefold": "\taz\f\u001c'#𝔘\u0000",
+    "repr": "\"\\taZ\\x0c\\x1c'#𝔘\\x00\""
+  },
+  {
+    "text": "'\"\r\n_ ﬁ",
+    "lines": ["'\"", "", "_ ﬁ"],
+    "strip": "'\"\r\n_ ﬁ",
+    "lower": "'\"\r\n_ ﬁ",
+    "casefold": "'\"\r\n_ fi",
+    "repr": "'\\'\"\\r\\n\\x85_ ﬁ'"
+  },
+  {
+    "text": "ß'",
+    "lines": ["ß'"],
+    "strip": "ß'",
+    "lower": "ß'",
+    "casefold": "ss'",
+    "repr": "\"ß'\""
+  },
+  {
+    "text": "\r\n ZΣ \f",
+    "lines": ["", " ZΣ "],
+    "strip": "ZΣ",
+    "lower": "\r\n zς \f",
+    "casefold": "\r\n zσ \f",
+    "repr": "'\\r\\n ZΣ \\x0c'"
+  },
+  {
+    "text": "\u0000",
+    "lines": ["\u0000"],
+    "strip": "\u0000",
+    "lower": "\u0000",
+    "casefold": "\u0000",
+    "repr": "'\\x00'"
+  },
+  {
+    "text": "Σ Σ \" ",
+    "lines": ["Σ Σ \""],
+    "strip": "Σ Σ \"",
+    "lower": "σ σ \" ",
+    "casefold": "σ σ \" ",
+    "repr": "'Σ Σ \"\\u2028'"
+  },
+  {
+    "text": "éΣ 𝔘ﬁa\r\u000b\f\t\na",
+    "lines": ["éΣ 𝔘ﬁa", "", "", "\t", "a"],
+    "strip": "éΣ 𝔘ﬁa\r\u000b\f\t\na",
+    "lower": "éς 𝔘ﬁa\r\u000b\f\t\na",
+    "casefold": "éσ 𝔘fia\r\u000b\f\t\na",
+    "repr": "'éΣ 𝔘ﬁa\\r\\x0b\\x0c\\t\\na'"
+  },
+  {
+    "text": "\r\n\\#\r\r'\u000b_\nﬁ",
+    "lines": ["", "\\#", "", "'", "_", "ﬁ"],
+    "strip": "\\#\r\r'\u000b_\nﬁ",
+    "lower": "\r\n\\#\r\r'\u000b_\nﬁ",
+    "casefold": "\r\n\\#\r\r'\u000b_\nfi",
+    "repr": "\"\\r\\n\\\\#\\r\\r'\\x0b_\\nﬁ\""
+  },
+  {
+    "text": " \u001c#éß\u001f  ",
+    "lines": [" ", "#éß\u001f", " "],
+    "strip": "#éß",
+    "lower": " \u001c#éß\u001f  ",
+    "casefold": " \u001c#éss\u001f  ",
+    "repr": "' \\x1c#éß\\x1f\\u2028 '"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "Z\tİΟΔΟΣ",
+    "lines": ["Z\tİΟΔΟΣ"],
+    "strip": "Z\tİΟΔΟΣ",
+    "lower": "z\ti̇οδος",
+    "casefold": "z\ti̇οδοσ",
+    "repr": "'Z\\tİΟΔΟΣ'"
+  },
+  {
+    "text": " \u000b#Z",
+    "lines": [" ", "#Z"],
+    "strip": "#Z",
+    "lower": " \u000b#z",
+    "casefold": " \u000b#z",
+    "repr": "' \\x0b#Z'"
+  },
+  {
+    "text": "ß",
+    "lines": ["ß"],
+    "strip": "ß",
+    "lower": "ß",
+    "casefold": "ss",
+    "repr": "'ß'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "\u001f \t_\\ﬁ",
+    "lines": ["\u001f \t_\\ﬁ"],
+    "strip": "_\\ﬁ",
+    "lower": "\u001f \t_\\ﬁ",
+    "casefold": "\u001f \t_\\fi",
+    "repr": "'\\x1f \\t_\\\\ﬁ'"
+  },
+  {
+    "text": " _ΟΔΟΣ \t\u000b#٣ ",
+    "lines": [" _ΟΔΟΣ \t", "#٣", ""],
+    "strip": " _ΟΔΟΣ \t\u000b#٣",
+    "lower": " _οδος \t\u000b#٣ ",
+    "casefold": " _οδοσ \t\u000b#٣ ",
+    "repr": "'\\x7f\\x7f\\xa0_ΟΔΟΣ\\xa0\\t\\x0b#٣\\x85\\u2028'"
+  },
+  {
+    "text": "_#é𝔘\u001c​\r\n \\\n\r\n",
+    "lines": ["_#é𝔘", "​", "", "\\", ""],
+    "strip": "_#é𝔘\u001c​\r\n \\",
+    "lower": "_#é𝔘\u001c​\r\n \\\n\r\n",
+    "casefold": "_#é𝔘\u001c​\r\n \\\n\r\n",
+    "repr": "'_#é𝔘\\x1c\\u200b\\r\\n\\u2028\\\\\\n\\r\\n'"
+  },
+  {
+    "text": "\u001c",
+    "lines": [""],
+    "strip": "",
+    "lower": "\u001c",
+    "casefold": "\u001c",
+    "repr": "'\\x1c'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "٣a",
+    "lines": ["٣a"],
+    "strip": "٣a",
+    "lower": "٣a",
+    "casefold": "٣a",
+    "repr": "'٣a'"
+  },
+  {
+    "text": "éZ\r\n ",
+    "lines": ["éZ", " "],
+    "strip": "éZ",
+    "lower": "éz\r\n ",
+    "casefold": "éz\r\n ",
+    "repr": "'éZ\\r\\n '"
+  },
+  {
+    "text": "Z#_",
+    "lines": ["Z#_"],
+    "strip": "Z#_",
+    "lower": "z#_",
+    "casefold": "z#_",
+    "repr": "'Z#_'"
+  },
+  {
+    "text": "\u001c \u001fa\u001c𝔘ß​",
+    "lines": ["", "", "\u001fa", "𝔘ß​"],
+    "strip": "a\u001c𝔘ß​",
+    "lower": "\u001c \u001fa\u001c𝔘ß​",
+    "casefold": "\u001c \u001fa\u001c𝔘ss​",
+    "repr": "'\\x1c\\u2028\\x1fa\\x1c𝔘ß\\u200b'"
+  },
+  {
+    "text": "\r\\",
+    "lines": ["", "\\"],
+    "strip": "\\",
+    "lower": "\r\\",
+    "casefold": "\r\\",
+    "repr": "'\\r\\\\'"
+  },
+  {
+    "text": "\\Σ  ٣𝔘\u001c İ\tΟΔΟΣ",
+    "lines": ["\\Σ ", "٣𝔘", "", "İ\tΟΔΟΣ"],
+    "strip": "\\Σ  ٣𝔘\u001c İ\tΟΔΟΣ",
+    "lower": "\\σ  ٣𝔘\u001c i̇\tοδος",
+    "casefold": "\\σ  ٣𝔘\u001c i̇\tοδοσ",
+    "repr": "'\\\\Σ \\x7f\\u2028٣𝔘\\x1c\\u2028İ\\tΟΔΟΣ'"
+  },
+  {
+    "text": "\u0000  İ \u000b​\r\r\n\u001fZ'",
+    "lines": ["\u0000 ", "İ ", "​", "", "\u001fZ'"],
+    "strip": "\u0000  İ \u000b​\r\r\n\u001fZ'",
+    "lower": "\u0000  i̇ \u000b​\r\r\n\u001fz'",
+    "casefold": "\u0000  i̇ \u000b​\r\r\n\u001fz'",
+    "repr": "\"\\x00 \\u2028İ\\xa0\\x0b\\u200b\\r\\r\\n\\x1fZ'\""
+  },
+  {
+    "text": "a٣𝔘𝔘\r\n\"٣\r\n ",
+    "lines": ["", "a٣𝔘𝔘", "\"٣", "", ""],
+    "strip": "a٣𝔘𝔘\r\n\"٣\r\n ",
+    "lower": "a٣𝔘𝔘\r\n\"٣\r\n ",
+    "casefold": "a٣𝔘𝔘\r\n\"٣\r\n ",
+    "repr": "'\\x85a٣𝔘𝔘\\r\\n\"٣\\r\\n\\u2028\\x7f'"
+  },
+  {
+    "text": "\r\n\u001c𝔘 ​-",
+    "lines": ["", "", "𝔘", "​-"],
+    "strip": "𝔘 ​-",
+    "lower": "\r\n\u001c𝔘 ​-",
+    "casefold": "\r\n\u001c𝔘 ​-",
+    "repr": "'\\r\\n\\x1c𝔘\\u2028\\u200b-'"
+  },
+  {
+    "text": "\r\t\"Σ \u000b \rﬁ#",
+    "lines": ["", "\t\"Σ ", " ", "ﬁ#"],
+    "strip": "\"Σ \u000b \rﬁ#",
+    "lower": "\r\t\"σ \u000b \rﬁ#",
+    "casefold": "\r\t\"σ \u000b \rfi#",
+    "repr": "'\\r\\t\"Σ \\x0b \\rﬁ#'"
+  },
+  {
+    "text": "#ΟΔΟΣ𝔘",
+    "lines": ["#ΟΔΟΣ𝔘"],
+    "strip": "#ΟΔΟΣ𝔘",
+    "lower": "#οδοσ𝔘",
+    "casefold": "#οδοσ𝔘",
+    "repr": "'#ΟΔΟΣ𝔘'"
+  },
+  {
+    "text": "ﬁ 𝔘ΟΔΟΣ\u000b\u0000",
+    "lines": ["ﬁ", "𝔘ΟΔΟΣ", "\u0000"],
+    "strip": "ﬁ 𝔘ΟΔΟΣ\u000b\u0000",
+    "lower": "ﬁ 𝔘οδος\u000b\u0000",
+    "casefold": "fi 𝔘οδοσ\u000b\u0000",
+    "repr": "'ﬁ\\u2028𝔘ΟΔΟΣ\\x0b\\x00'"
+  },
+  {
+    "text": " aß\r\f\r\u000b\t",
+    "lines": [" aß", "", "", "", "\t"],
+    "strip": "aß",
+    "lower": " aß\r\f\r\u000b\t",
+    "casefold": " ass\r\f\r\u000b\t",
+    "repr": "'\\xa0aß\\r\\x0c\\r\\x0b\\t'"
+  },
+  {
+    "text": " 𝔘\u001f",
+    "lines": [" 𝔘\u001f"],
+    "strip": "𝔘",
+    "lower": " 𝔘\u001f",
+    "casefold": " 𝔘\u001f",
+    "repr": "' 𝔘\\x1f'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "ﬁﬁ a",
+    "lines": ["ﬁﬁ a"],
+    "strip": "ﬁﬁ a",
+    "lower": "ﬁﬁ a",
+    "casefold": "fifi a",
+    "repr": "'ﬁﬁ\\xa0a'"
+  },
+  {
+    "text": "ΟΔΟΣ\f",
+    "lines": ["ΟΔΟΣ"],
+    "strip": "ΟΔΟΣ",
+    "lower": "οδος\f",
+    "casefold": "οδοσ\f",
+    "repr": "'ΟΔΟΣ\\x0c'"
+  },
+  {
+    "text": "İß\\",
+    "lines": ["İß\\"],
+    "strip": "İß\\",
+    "lower": "i̇ß\\",
+    "casefold": "i̇ss\\",
+    "repr": "'İß\\\\'"
+  },
+  {
+    "text": "\ré#Z \u001fé\"",
+    "lines": ["", "é#Z", "\u001fé\""],
+    "strip": "é#Z \u001fé\"",
+    "lower": "\ré#z \u001fé\"",
+    "casefold": "\ré#z \u001fé\"",
+    "repr": "'\\ré#Z\\u2028\\x1fé\"'"
+  },
+  {
+    "text": "𝔘\u0000 ",
+    "lines": ["𝔘\u0000"],
+    "strip": "𝔘\u0000",
+    "lower": "𝔘\u0000 ",
+    "casefold": "𝔘\u0000 ",
+    "repr": "'𝔘\\x00\\u2028'"
+  },
+  {
+    "text": "\"\u001fß",
+    "lines": ["\"\u001fß"],
+    "strip": "\"\u001fß",
+    "lower": "\"\u001fß",
+    "casefold": "\"\u001fss",
+    "repr": "'\"\\x1fß'"
+  },
+  {
+    "text": "é 𝔘Z\u001f\u001f\n𝔘",
+    "lines": ["é", " 𝔘Z\u001f\u001f", "𝔘"],
+    "strip": "é 𝔘Z\u001f\u001f\n𝔘",
+    "lower": "é 𝔘z\u001f\u001f\n𝔘",
+    "casefold": "é 𝔘z\u001f\u001f\n𝔘",
+    "repr": "'é\\x85 𝔘Z\\x1f\\x7f\\x1f\\n𝔘'"
+  },
+  {
+    "text": "Z\r\u001f\r-Z",
+    "lines": ["Z", "\u001f", "-Z"],
+    "strip": "Z\r\u001f\r-Z",
+    "lower": "z\r\u001f\r-z",
+    "casefold": "z\r\u001f\r-z",
+    "repr": "'Z\\r\\x1f\\r-Z'"
+  },
+  {
+    "text": "\r\tΣ \t",
+    "lines": ["", "\tΣ \t"],
+    "strip": "Σ",
+    "lower": "\r\tσ \t",
+    "casefold": "\r\tσ \t",
+    "repr": "'\\r\\tΣ \\t'"
+  },
+  {
+    "text": "' ΟΔΟΣ\u001f٣'  ",
+    "lines": ["' ΟΔΟΣ\u001f٣'  "],
+    "strip": "' ΟΔΟΣ\u001f٣'",
+    "lower": "' οδος\u001f٣'  ",
+    "casefold": "' οδοσ\u001f٣'  ",
+    "repr": "\"' ΟΔΟΣ\\x1f٣' \\xa0\""
+  },
+  {
+    "text": " '",
+    "lines": ["", "'"],
+    "strip": "'",
+    "lower": " '",
+    "casefold": " '",
+    "repr": "\"\\u2028'\""
+  },
+  {
+    "text": "Σ Σ ΟΔΟΣß- ​𝔘",
+    "lines": ["Σ Σ ΟΔΟΣß- ​𝔘"],
+    "strip": "Σ Σ ΟΔΟΣß- ​𝔘",
+    "lower": "σ σ οδοσß- ​𝔘",
+    "casefold": "σ σ οδοσss- ​𝔘",
+    "repr": "'Σ Σ ΟΔΟΣß-\\xa0\\u200b\\x7f𝔘\\x85'"
+  },
+  {
+    "text": "  \u0000\fİ_a\r\n\u001c\"-#",
+    "lines": ["", " \u0000", "İ_a", "", "\"-#"],
+    "strip": "\u0000\fİ_a\r\n\u001c\"-#",
+    "lower": "  \u0000\fi̇_a\r\n\u001c\"-#",
+    "casefold": "  \u0000\fi̇_a\r\n\u001c\"-#",
+    "repr": "'\\u2028\\xa0\\x00\\x0cİ_a\\r\\n\\x1c\"-#'"
+  },
+  {
+    "text": "\u001f\u0000\u001f ",
+    "lines": ["\u001f\u0000\u001f "],
+    "strip": "\u0000",
+    "lower": "\u001f\u0000\u001f ",
+    "casefold": "\u001f\u0000\u001f ",
+    "repr": "'\\x1f\\x00\\x1f '"
+  },
+  {
+    "text": "ΟΔΟΣ_#\\\t",
+    "lines": ["ΟΔΟΣ_#\\\t"],
+    "strip": "ΟΔΟΣ_#\\",
+    "lower": "οδος_#\\\t",
+    "casefold": "οδοσ_#\\\t",
+    "repr": "'ΟΔΟΣ_#\\\\\\t'"
+  },
+  {
+    "text": "𝔘\u001f_-٣ a\u001fﬁ\r\n",
+    "lines": ["𝔘\u001f_-٣", "a\u001fﬁ"],
+    "strip": "𝔘\u001f_-٣ a\u001fﬁ",
+    "lower": "𝔘\u001f_-٣ a\u001fﬁ\r\n",
+    "casefold": "𝔘\u001f_-٣ a\u001ffi\r\n",
+    "repr": "'𝔘\\x1f_-٣\\u2028a\\x1fﬁ\\r\\n'"
+  },
+  {
+    "text": "#٣#İ\n\u0000\"a- a",
+    "lines": ["#٣#İ", "\u0000", "\"a-", "a"],
+    "strip": "#٣#İ\n\u0000\"a- a",
+    "lower": "#٣#i̇\n\u0000\"a- a",
+    "casefold": "#٣#i̇\n\u0000\"a- a",
+    "repr": "'#٣#İ\\n\\x00\\x85\"a-\\u2028a'"
+  },
+  {
+    "text": "\r\nZ",
+    "lines": ["", "Z"],
+    "strip": "Z",
+    "lower": "\r\nz",
+    "casefold": "\r\nz",
+    "repr": "'\\r\\nZ'"
+  },
+  {
+    "text": "\t\nΣ  İ",
+    "lines": ["\t", "Σ ", "İ"],
+    "strip": "Σ  İ",
+    "lower": "\t\nσ  i̇",
+    "casefold": "\t\nσ  i̇",
+    "repr": "'\\t\\nΣ \\u2028İ'"
+  },
+  {
+    "text": "#\u000b  ​a _ΟΔΟΣ\u000b",
+    "lines": ["#", "  ​a", "_ΟΔΟΣ"],
+    "strip": "#\u000b  ​a _ΟΔΟΣ",
+    "lower": "#\u000b  ​a _οδος\u000b",
+    "casefold": "#\u000b  ​a _οδοσ\u000b",
+    "repr": "'#\\x0b\\xa0\\xa0\\u200b\\x7fa\\u2028_ΟΔΟΣ\\x0b'"
+  },
+  {
+    "text": "\"​\r\n\u000b​é\u001fß",
+    "lines": ["\"​", "", "​é\u001fß"],
+    "strip": "\"​\r\n\u000b​é\u001fß",
+    "lower": "\"​\r\n\u000b​é\u001fß",
+    "casefold": "\"​\r\n\u000b​é\u001fss",
+    "repr": "'\"\\u200b\\r\\n\\x0b\\u200bé\\x1fß'"
+  },
+  {
+    "text": "\u001fé٣ ﬁ",
+    "lines": ["\u001fé٣", "ﬁ"],
+    "strip": "é٣ ﬁ",
+    "lower": "\u001fé٣ ﬁ",
+    "casefold": "\u001fé٣ fi",
+    "repr": "'\\x1fé٣\\u2028ﬁ'"
+  },
+  {
+    "text": "\"𝔘 ​\u001c\n\fİ\\ΟΔΟΣ𝔘",
+    "lines": ["\"𝔘", "​", "", "", "İ\\ΟΔΟΣ𝔘"],
+    "strip": "\"𝔘 ​\u001c\n\fİ\\ΟΔΟΣ𝔘",
+    "lower": "\"𝔘 ​\u001c\n\fi̇\\οδοσ𝔘",
+    "casefold": "\"𝔘 ​\u001c\n\fi̇\\οδοσ𝔘",
+    "repr": "'\"𝔘\\u2028\\u200b\\x1c\\n\\x0cİ\\\\ΟΔΟΣ𝔘'"
+  },
+  {
+    "text": "\u001f #",
+    "lines": ["\u001f #"],
+    "strip": "#",
+    "lower": "\u001f #",
+    "casefold": "\u001f #",
+    "repr": "'\\x1f #'"
+  },
+  {
+    "text": "\f٣\r",
+    "lines": ["", "٣"],
+    "strip": "٣",
+    "lower": "\f٣\r",
+    "casefold": "\f٣\r",
+    "repr": "'\\x0c٣\\r'"
+  },
+  {
+    "text": "",
+    "lines": [""],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "'\\x7f'"
+  },
+  {
+    "text": " ",
+    "lines": [" "],
+    "strip": "",
+    "lower": " ",
+    "casefold": " ",
+    "repr": "' '"
+  },
+  {
+    "text": " ٣ﬁ\"é\t\u001c",
+    "lines": ["", "٣ﬁ\"é\t"],
+    "strip": "٣ﬁ\"é",
+    "lower": " ٣ﬁ\"é\t\u001c",
+    "casefold": " ٣fi\"é\t\u001c",
+    "repr": "'\\u2028٣ﬁ\"é\\t\\x1c'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "\r_İΣ  ",
+    "lines": ["", "_İΣ  "],
+    "strip": "_İΣ",
+    "lower": "\r_i̇ς  ",
+    "casefold": "\r_i̇σ  ",
+    "repr": "'\\r_İΣ \\xa0'"
+  },
+  {
+    "text": "\u001c'Σ \u001fZé\u001c\u001c",
+    "lines": ["", "'Σ \u001fZé", ""],
+    "strip": "'Σ \u001fZé",
+    "lower": "\u001c'σ \u001fzé\u001c\u001c",
+    "casefold": "\u001c'σ \u001fzé\u001c\u001c",
+    "repr": "\"\\x1c'\\x7fΣ \\x1fZé\\x1c\\x1c\""
+  },
+  {
+    "text": "​\u000bßΟΔΟΣßß",
+    "lines": ["​", "ßΟΔΟΣßß"],
+    "strip": "​\u000bßΟΔΟΣßß",
+    "lower": "​\u000bßοδοσßß",
+    "casefold": "​\u000bssοδοσssss",
+    "repr": "'\\u200b\\x0b\\x7fßΟΔΟΣßß'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "ß\u0000ßé\n_",
+    "lines": ["ß\u0000ßé", "_"],
+    "strip": "ß\u0000ßé\n_",
+    "lower": "ß\u0000ßé\n_",
+    "casefold": "ss\u0000ssé\n_",
+    "repr": "'ß\\x00ßé\\n_\\x85'"
+  },
+  {
+    "text": "\u000b",
+    "lines": [""],
+    "strip": "",
+    "lower": "\u000b",
+    "casefold": "\u000b",
+    "repr": "'\\x0b'"
+  },
+  {
+    "text": "a",
+    "lines": ["a"],
+    "strip": "a",
+    "lower": "a",
+    "casefold": "a",
+    "repr": "'a'"
+  },
+  {
+    "text": "-𝔘#",
+    "lines": ["-𝔘#"],
+    "strip": "-𝔘#",
+    "lower": "-𝔘#",
+    "casefold": "-𝔘#",
+    "repr": "'-𝔘#'"
+  },
+  {
+    "text": "٣\"' \u001c\r \r\nß",
+    "lines": ["٣\"'", "", "", "", "", "ß"],
+    "strip": "٣\"' \u001c\r \r\nß",
+    "lower": "٣\"' \u001c\r \r\nß",
+    "casefold": "٣\"' \u001c\r \r\nss",
+    "repr": "'٣\"\\'\\u2028\\x1c\\r\\u2028\\r\\nß'"
+  },
+  {
+    "text": " \t_ﬁé\\ ß",
+    "lines": [" \t_ﬁé\\ ß"],
+    "strip": "_ﬁé\\ ß",
+    "lower": " \t_ﬁé\\ ß",
+    "casefold": " \t_fié\\ ss",
+    "repr": "'\\xa0\\t_ﬁé\\\\\\xa0\\x7fß'"
+  },
+  {
+    "text": "\r\\",
+    "lines": ["", "\\"],
+    "strip": "\\",
+    "lower": "\r\\",
+    "casefold": "\r\\",
+    "repr": "'\\r\\\\'"
+  },
+  {
+    "text": "\u001ca Z\r𝔘 ",
+    "lines": ["", "a", "Z", "𝔘 "],
+    "strip": "a Z\r𝔘",
+    "lower": "\u001ca z\r𝔘 ",
+    "casefold": "\u001ca z\r𝔘 ",
+    "repr": "'\\x1ca\\u2028Z\\r𝔘\\xa0'"
+  },
+  {
+    "text": "٣\\\u000b",
+    "lines": ["٣\\"],
+    "strip": "٣\\",
+    "lower": "٣\\\u000b",
+    "casefold": "٣\\\u000b",
+    "repr": "'٣\\\\\\x0b'"
+  },
+  {
+    "text": " \r\\#Z\n\u000b  _é٣",
+    "lines": [" ", "\\#Z", "", "  _é٣"],
+    "strip": "\\#Z\n\u000b  _é٣",
+    "lower": " \r\\#z\n\u000b  _é٣",
+    "casefold": " \r\\#z\n\u000b  _é٣",
+    "repr": "'\\xa0\\r\\\\#Z\\n\\x0b\\xa0\\xa0_é٣'"
+  },
+  {
+    "text": "ß\" ",
+    "lines": ["ß", "\" "],
+    "strip": "ß\"",
+    "lower": "ß\" ",
+    "casefold": "ss\" ",
+    "repr": "'ß\\x85\"\\xa0'"
+  },
+  {
+    "text": "​\u001f\r\nΟΔΟΣ​",
+    "lines": ["", "​\u001f", "ΟΔΟΣ​"],
+    "strip": "​\u001f\r\nΟΔΟΣ​",
+    "lower": "​\u001f\r\nοδος​",
+    "casefold": "​\u001f\r\nοδοσ​",
+    "repr": "'\\x85\\u200b\\x1f\\r\\nΟΔΟΣ\\u200b'"
+  },
+  {
+    "text": "\f\u000b'\r#\u001cΟΔΟΣ'",
+    "lines": ["", "", "'", "#", "ΟΔΟΣ'"],
+    "strip": "'\r#\u001cΟΔΟΣ'",
+    "lower": "\f\u000b'\r#\u001cοδος'",
+    "casefold": "\f\u000b'\r#\u001cοδοσ'",
+    "repr": "\"\\x0c\\x0b'\\r#\\x1cΟΔΟΣ'\""
+  },
+  {
+    "text": "ΟΔΟΣ#ß\r\na'",
+    "lines": ["ΟΔΟΣ#ß", "a'"],
+    "strip": "ΟΔΟΣ#ß\r\na'",
+    "lower": "οδος#ß\r\na'",
+    "casefold": "οδοσ#ss\r\na'",
+    "repr": "\"ΟΔΟΣ#ß\\r\\na'\""
+  },
+  {
+    "text": "\u0000 \r\\İ𝔘​",
+    "lines": ["\u0000 ", "\\İ𝔘​"],
+    "strip": "\u0000 \r\\İ𝔘​",
+    "lower": "\u0000 \r\\i̇𝔘​",
+    "casefold": "\u0000 \r\\i̇𝔘​",
+    "repr": "'\\x00\\xa0\\r\\\\İ𝔘\\u200b\\x7f'"
+  },
+  {
+    "text": "\u001f٣Σ  '\u001c-ßZΣ ٣𝔘",
+    "lines": ["\u001f٣Σ  '", "-ßZΣ ٣𝔘"],
+    "strip": "٣Σ  '\u001c-ßZΣ ٣𝔘",
+    "lower": "\u001f٣σ  '\u001c-ßzς ٣𝔘",
+    "casefold": "\u001f٣σ  '\u001c-sszσ ٣𝔘",
+    "repr": "\"\\x1f٣Σ \\xa0'\\x1c-ßZΣ ٣𝔘\""
+  },
+  {
+    "text": "Z \\ \u001f\f\r #İZ\r\n",
+    "lines": ["Z \\", "\u001f", "", " #İZ"],
+    "strip": "Z \\ \u001f\f\r #İZ",
+    "lower": "z \\ \u001f\f\r #i̇z\r\n",
+    "casefold": "z \\ \u001f\f\r #i̇z\r\n",
+    "repr": "'Z\\xa0\\\\\\u2028\\x1f\\x0c\\r\\xa0#İZ\\r\\n'"
+  },
+  {
+    "text": "é\r\n\"'\u000b\u0000",
+    "lines": ["é", "\"'", "\u0000"],
+    "strip": "é\r\n\"'\u000b\u0000",
+    "lower": "é\r\n\"'\u000b\u0000",
+    "casefold": "é\r\n\"'\u000b\u0000",
+    "repr": "'é\\r\\n\"\\'\\x0b\\x00'"
+  },
+  {
+    "text": "ΟΔΟΣ𝔘",
+    "lines": ["ΟΔΟΣ𝔘"],
+    "strip": "ΟΔΟΣ𝔘",
+    "lower": "οδοσ𝔘",
+    "casefold": "οδοσ𝔘",
+    "repr": "'ΟΔΟΣ𝔘'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "\t",
+    "lines": ["\t"],
+    "strip": "",
+    "lower": "\t",
+    "casefold": "\t",
+    "repr": "'\\t'"
+  },
+  {
+    "text": "\u001cΟΔΟΣ\u001c\u000b\n ﬁ_\u001c#\f",
+    "lines": ["", "ΟΔΟΣ", "", "", " ﬁ_", "#"],
+    "strip": "\u001cΟΔΟΣ\u001c\u000b\n ﬁ_\u001c#",
+    "lower": "\u001cοδος\u001c\u000b\n ﬁ_\u001c#\f",
+    "casefold": "\u001cοδοσ\u001c\u000b\n fi_\u001c#\f",
+    "repr": "'\\x7f\\x1cΟΔΟΣ\\x1c\\x0b\\n ﬁ_\\x1c#\\x0c'"
+  },
+  {
+    "text": "Σ ß é\"İ'٣\u0000",
+    "lines": ["Σ ß é\"İ'٣\u0000"],
+    "strip": "Σ ß é\"İ'٣\u0000",
+    "lower": "σ ß é\"i̇'٣\u0000",
+    "casefold": "σ ss é\"i̇'٣\u0000",
+    "repr": "'Σ ß é\"İ\\'٣\\x00'"
+  },
+  {
+    "text": "é\t\u000b\u0000é",
+    "lines": ["é\t", "\u0000é"],
+    "strip": "é\t\u000b\u0000é",
+    "lower": "é\t\u000b\u0000é",
+    "casefold": "é\t\u000b\u0000é",
+    "repr": "'é\\t\\x0b\\x00é'"
+  },
+  {
+    "text": "\u001cß\rİ\u001f",
+    "lines": ["", "ß", "İ", "\u001f"],
+    "strip": "ß\rİ",
+    "lower": "\u001cß\ri̇\u001f",
+    "casefold": "\u001css\ri̇\u001f",
+    "repr": "'\\x1cß\\rİ\\x85\\x1f'"
+  },
+  {
+    "text": " #ΟΔΟΣ​ \n ​",
+    "lines": ["", "", "#ΟΔΟΣ​ ", " ​"],
+    "strip": "#ΟΔΟΣ​ \n ​",
+    "lower": " #οδος​ \n ​",
+    "casefold": " #οδοσ​ \n ​",
+    "repr": "'\\x85\\u2028#ΟΔΟΣ\\x7f\\u200b \\n\\x7f\\xa0\\u200b'"
+  },
+  {
+    "text": "\n  \n' ",
+    "lines": ["", " ", "", "' "],
+    "strip": "'",
+    "lower": "\n  \n' ",
+    "casefold": "\n  \n' ",
+    "repr": "\"\\n \\u2028\\n'\\xa0\""
+  },
+  {
+    "text": "\u000b'\u001f\\𝔘\\\"ßéa",
+    "lines": ["", "'\u001f\\𝔘\\\"ßéa"],
+    "strip": "'\u001f\\𝔘\\\"ßéa",
+    "lower": "\u000b'\u001f\\𝔘\\\"ßéa",
+    "casefold": "\u000b'\u001f\\𝔘\\\"sséa",
+    "repr": "'\\x0b\\'\\x1f\\\\𝔘\\\\\"ßéa'"
+  },
+  {
+    "text": "ΟΔΟΣ\u001f",
+    "lines": ["ΟΔΟΣ\u001f"],
+    "strip": "ΟΔΟΣ",
+    "lower": "οδος\u001f",
+    "casefold": "οδοσ\u001f",
+    "repr": "'ΟΔΟΣ\\x1f'"
+  },
+  {
+    "text": "٣ﬁ\u0000éZ\n",
+    "lines": ["٣ﬁ\u0000éZ"],
+    "strip": "٣ﬁ\u0000éZ",
+    "lower": "٣ﬁ\u0000éz\n",
+    "casefold": "٣fi\u0000éz\n",
+    "repr": "'٣ﬁ\\x00éZ\\n'"
+  },
+  {
+    "text": "#\n\u000b٣-\fİ",
+    "lines": ["#", "", "٣-", "İ"],
+    "strip": "#\n\u000b٣-\fİ",
+    "lower": "#\n\u000b٣-\fi̇",
+    "casefold": "#\n\u000b٣-\fi̇",
+    "repr": "'#\\n\\x0b٣-\\x0cİ'"
+  },
+  {
+    "text": "",
+    "lines": [],
+    "strip": "",
+    "lower": "",
+    "casefold": "",
+    "repr": "''"
+  },
+  {
+    "text": "\rZ",
+    "lines": ["", "Z"],
+    "strip": "Z",
+    "lower": "\rz",
+    "casefold": "\rz",
+    "repr": "'\\rZ'"
+  },
+  {
+    "text": "-٣'​\r٣",
+    "lines": ["-٣'​", "٣"],
+    "strip": "-٣'​\r٣",
+    "lower": "-٣'​\r٣",
+    "casefold": "-٣'​\r٣",
+    "repr": "\"-٣'\\u200b\\x7f\\r٣\""
+  },
+  {
+    "text": "ΟΔΟΣ​Z\n_ \u001c",
+    "lines": ["ΟΔΟΣ​Z", "_ "],
+    "strip": "ΟΔΟΣ​Z\n_",
+    "lower": "οδοσ​z\n_ \u001c",
+    "casefold": "οδοσ​z\n_ \u001c",
+    "repr": "'ΟΔΟΣ\\u200bZ\\n_\\xa0\\x1c'"
+  },
+  {
+    "text": "\u001f-ΟΔΟΣ_٣ß \u000b",
+    "lines": ["\u001f-ΟΔΟΣ_٣ß "],
+    "strip": "-ΟΔΟΣ_٣ß",
+    "lower": "\u001f-οδος_٣ß \u000b",
+    "casefold": "\u001f-οδοσ_٣ss \u000b",
+    "repr": "'\\x1f-ΟΔΟΣ_٣ß \\x0b'"
+  },
+  {
+    "text": "İ#\tß\r\n\u0000",
+    "lines": ["İ#\tß", "\u0000"],
+    "strip": "İ#\tß\r\n\u0000",
+    "lower": "i̇#\tß\r\n\u0000",
+    "casefold": "i̇#\tss\r\n\u0000",
+    "repr": "'İ#\\tß\\r\\n\\x7f\\x00\\x85'"
+  },
+  {
+    "text": " \u0000\r\n \u001f\u001f",
+    "lines": [" \u0000", " \u001f\u001f"],
+    "strip": "\u0000",
+    "lower": " \u0000\r\n \u001f\u001f",
+    "casefold": " \u0000\r\n \u001f\u001f",
+    "repr": "'\\xa0\\x00\\r\\n \\x1f\\x1f'"
+  },
+  {
+    "text": " \n​\u0000𝔘Z​",
+    "lines": ["", "", "​\u0000𝔘Z​"],
+    "strip": "​\u0000𝔘Z​",
+    "lower": " \n​\u0000𝔘z​",
+    "casefold": " \n​\u0000𝔘z​",
+    "repr": "'\\u2028\\n\\u200b\\x00𝔘Z\\u200b'"
+  },
+  {
+    "text": "ﬁ'\\Σ ß​\u001c",
+    "lines": ["", "ﬁ'\\Σ ß​"],
+    "strip": "ﬁ'\\Σ ß​",
+    "lower": "ﬁ'\\σ ß​\u001c",
+    "casefold": "fi'\\σ ss​\u001c",
+    "repr": "\"\\x85ﬁ'\\\\Σ ß\\u200b\\x1c\""
+  },
+  {
+    "text": " ",
+    "lines": [""],
+    "strip": "",
+    "lower": " ",
+    "casefold": " ",
+    "repr": "'\\u2028'"
+  },
+  {
+    "text": "  éΟΔΟΣ_\u000bﬁ\u001f\t\\",
+    "lines": ["  éΟΔΟΣ_", "ﬁ\u001f\t\\"],
+    "strip": "éΟΔΟΣ_\u000bﬁ\u001f\t\\",
+    "lower": "  éοδος_\u000bﬁ\u001f\t\\",
+    "casefold": "  éοδοσ_\u000bfi\u001f\t\\",
+    "repr": "'  \\x7féΟΔΟΣ_\\x0bﬁ\\x1f\\t\\\\'"
+  },
+  {
+    "text": "Σ Z ٣",
+    "lines": ["Σ Z ٣"],
+    "strip": "Σ Z ٣",
+    "lower": "σ z ٣",
+    "casefold": "σ z ٣",
+    "repr": "'Σ Z ٣'"
+  },
+  {
+    "text": "Σ \"\\ΟΔΟΣ Σ ",
+    "lines": ["Σ \"\\ΟΔΟΣ Σ "],
+    "strip": "Σ \"\\ΟΔΟΣ Σ",
+    "lower": "σ \"\\οδος σ ",
+    "casefold": "σ \"\\οδοσ σ ",
+    "repr": "'Σ \"\\\\ΟΔΟΣ Σ '"
+  },
+  {
+    "text": "𝔘-\f#İ_\ta\u000b-'",
+    "lines": ["𝔘-", "#İ_\ta", "-'"],
+    "strip": "𝔘-\f#İ_\ta\u000b-'",
+    "lower": "𝔘-\f#i̇_\ta\u000b-'",
+    "casefold": "𝔘-\f#i̇_\ta\u000b-'",
+    "repr": "\"𝔘-\\x0c#İ_\\ta\\x0b-'\\x7f\""
+  },
+  {
+    "text": "\n\"_\u001f İ\"Z\t",
+    "lines": ["", "\"_\u001f", "İ\"Z\t"],
+    "strip": "\"_\u001f İ\"Z",
+    "lower": "\n\"_\u001f i̇\"z\t",
+    "casefold": "\n\"_\u001f i̇\"z\t",
+    "repr": "'\\n\"_\\x1f\\u2028İ\"Z\\t\\x85'"
+  },
+  {
+    "text": "#-ΟΔΟΣ\u000ba",
+    "lines": ["", "#-ΟΔΟΣ", "a"],
+    "strip": "#-ΟΔΟΣ\u000ba",
+    "lower": "#-οδος\u000ba",
+    "casefold": "#-οδοσ\u000ba",
+    "repr": "'\\x85#-ΟΔΟΣ\\x0ba'"
+  },
+  {
+    "text": "\r",
+    "lines": [""],
+    "strip": "",
+    "lower": "\r",
+    "casefold": "\r",
+    "repr": "'\\r'"
+  },
+  {
+    "text": "ß​\f \r𝔘#",
+    "lines": ["ß​", "", "", "𝔘#"],
+    "strip": "ß​\f \r𝔘#",
+    "lower": "ß​\f \r𝔘#",
+    "casefold": "ss​\f \r𝔘#",
+    "repr": "'ß\\u200b\\x0c\\u2028\\r𝔘#'"
+  },
+  {
+    "text": "\"\u001f\u0000İ\u0000\f𝔘\u000b",
+    "lines": ["\"\u001f\u0000İ\u0000", "𝔘"],
+    "strip": "\"\u001f\u0000İ\u0000\f𝔘",
+    "lower": "\"\u001f\u0000i̇\u0000\f𝔘\u000b",
+    "casefold": "\"\u001f\u0000i̇\u0000\f𝔘\u000b",
+    "repr": "'\"\\x1f\\x00\\x7fİ\\x00\\x0c𝔘\\x0b'"
+  },
+  {
+    "text": "\nZ\\aﬁ\r\nﬁ-",
+    "lines": ["", "Z\\aﬁ", "ﬁ-"],
+    "strip": "Z\\aﬁ\r\nﬁ-",
+    "lower": "\nz\\aﬁ\r\nﬁ-",
+    "casefold": "\nz\\afi\r\nfi-",
+    "repr": "'\\nZ\\\\aﬁ\\r\\nﬁ-'"
+  },
+  {
+    "text": "\r",
+    "lines": [""],
+    "strip": "",
+    "lower": "\r",
+    "casefold": "\r",
+    "repr": "'\\r'"
+  },
+  {
+    "text": "_a\r\n",
+    "lines": ["_a"],
+    "strip": "_a",
+    "lower": "_a\r\n",
+    "casefold": "_a\r\n",
+    "repr": "'_a\\r\\n'"
+  },
+  {
+    "text": "ΟΔΟΣé_'",
+    "lines": ["ΟΔΟΣé_'"],
+    "strip": "ΟΔΟΣé_'",
+    "lower": "οδοσé_'",
+    "casefold": "οδοσé_'",
+    "repr": "\"ΟΔΟΣé_'\""
+  },
+  {
+    "text": "\r\u000b",
+    "lines": ["", ""],
+    "strip": "",
+    "lower": "\r\u000b",
+    "casefold": "\r\u000b",
+    "repr": "'\\r\\x0b'"
+  },
+  {
+    "text": "٣𝔘",
+    "lines": ["٣𝔘"],
+    "strip": "٣𝔘",
+    "lower": "٣𝔘",
+    "casefold": "٣𝔘",
+    "repr": "'٣𝔘'"
+  },
+  {
+    "text": "_",
+    "lines": ["_"],
+    "strip": "_",
+    "lower": "_",
+    "casefold": "_",
+    "repr": "'_'"
+  },
+  {
+    "text": "\n\f'\rΣ '",
+    "lines": ["", "", "'", "", "Σ '"],
+    "strip": "'\rΣ '",
+    "lower": "\n\f'\rσ '",
+    "casefold": "\n\f'\rσ '",
+    "repr": "\"\\n\\x0c'\\x85\\rΣ '\""
+  }
+]

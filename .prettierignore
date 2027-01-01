@@ -1,0 +1,4 @@
+internal/web/static/editor.js
+web/node_modules/
+web/package-lock.json
+CHANGELOG.md

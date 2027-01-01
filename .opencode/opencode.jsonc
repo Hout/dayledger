@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "plan": {
+      "model": "claude-agent/opus#high",
+    },
+    "build": {
+      "model": "claude-agent/sonnet#medium",
+    },
+  },
+}

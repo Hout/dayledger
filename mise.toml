@@ -1,0 +1,72 @@
+[tools]
+go = "1.27.5"
+golangci-lint = "2.16.0"
+"go:golang.org/x/tools/gopls" = "0.25.0"
+node = "26"
+"npm:prettier" = "3.10.3"
+gitleaks = "8.30.1"
+git-cliff = "2.14.2"
+
+[tasks.test]
+run = "go test -race ./..."
+
+[tasks.format]
+run = [
+  "gofmt -w cmd internal",
+  "prettier -w .",
+]
+
+[tasks.coverage]
+description = "Go tests with a 90% statement coverage gate"
+run = [
+  "go test -race -coverpkg=./internal/... -coverprofile=coverage.out ./...",
+  """go tool cover -func=coverage.out | awk '/^total:/ { sub(/%/, "", $3); print "coverage " $3 "%"; if ($3 < 90) exit 1 }'""",
+]
+
+[tasks.lint]
+run = [
+  'test -z "$(gofmt -l cmd internal)" || { gofmt -d cmd internal; exit 1; }',
+  "go vet ./...",
+  "golangci-lint run ./...",
+  "prettier -c .",
+]
+
+[tasks.build]
+run = "go build -trimpath -o bin/dayledger ./cmd/dayledger"
+
+[tasks.secrets]
+description = "Scan full git history for secrets"
+run = "gitleaks git --redact --no-banner ."
+
+[tasks."secrets:staged"]
+description = "Scan staged changes for secrets"
+run = "gitleaks git --pre-commit --staged --redact --no-banner ."
+
+[tasks.check]
+depends = ["lint", "coverage"]
+
+[tasks."web:build"]
+description = "Build the editor bundle in internal/web/static/editor.js"
+dir = "web"
+run = ["npm ci --no-audit --no-fund", "node build.mjs"]
+
+[tasks."web:test"]
+description = "Test the editor's text handling"
+dir = "web"
+run = ["npm ci --no-audit --no-fund", "node --test src/"]
+
+[tasks."changelog:preview"]
+description = "Show unreleased changes as they would appear"
+run = "git cliff --offline --unreleased"
+
+[tasks."changelog:rebuild"]
+description = "Rebuild CHANGELOG.md from tags and history"
+run = "scripts/changelog-released.sh > CHANGELOG.md"
+
+[tasks."changelog:check"]
+description = "Fail if CHANGELOG.md differs from a rebuild (needs tags, full history)"
+run = "scripts/changelog-released.sh | diff -u CHANGELOG.md -"
+
+[tasks.release]
+description = "VERSION=v0.4.0 mise run release: changelog, release commit, annotated tag (local only)"
+run = "scripts/release.sh"
