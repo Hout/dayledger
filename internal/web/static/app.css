@@ -180,14 +180,19 @@ main {
 .cm-specialChar {
   color: #c53030;
 }
-.cm-subject {
+.cm-subject::before {
+  content: attr(data-subject);
+  display: block;
   margin: 1.2rem 0 0.2rem;
   padding-bottom: 0.15rem;
   border-bottom: 1px solid var(--line);
   font-weight: 600;
   font-family: system-ui, sans-serif;
+  pointer-events: none;
+  user-select: none;
 }
-.cm-subject.cm-none {
+.cm-subject.cm-none::before {
+  content: "no subject";
   font-weight: normal;
   font-style: italic;
   opacity: 0.6;
