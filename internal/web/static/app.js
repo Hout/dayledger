@@ -53,6 +53,9 @@ const state = {
   todos: [],
 };
 
+// What undo and redo would do now; null where there is nothing.
+const offered = { undo: null, redo: null };
+
 const dirty = () =>
   state.editor !== null && !sameContent(state.editor.text(), state.base);
 
@@ -62,6 +65,8 @@ function say(text) {
 
 function refresh() {
   $("save").disabled = !dirty() || state.busy;
+  for (const direction of ["undo", "redo"])
+    $(direction).disabled = !offered[direction] || state.busy;
   document.title = (dirty() ? "• " : "") + state.date + " · dayledger";
 }
 
@@ -207,8 +212,6 @@ async function save(extra = {}) {
   }
 }
 
-const offered = { undo: null, redo: null };
-
 // showHistory says on the buttons what they would do.
 async function showHistory() {
   Object.assign(offered, await api("GET", "/history"));
@@ -218,9 +221,9 @@ async function showHistory() {
   ]) {
     const action = offered[direction];
     const button = $(direction);
-    button.disabled = !action;
     button.title = action ? `${label}: ${describe(action)}` : "";
   }
+  refresh();
 }
 
 function describe(action) {
