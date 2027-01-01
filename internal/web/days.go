@@ -326,6 +326,9 @@ func merged(req syncRequest, current string, date civil.Date) (syncView, error) 
 		}
 		return syncView{}, &question{"conflict", err.Error(), conflictViews(found)}
 	}
+	if err == nil && req.Mine {
+		text, err = day.AsNew(text, req.Base, current, date)
+	}
 	return syncView{text, current}, err
 }
 
