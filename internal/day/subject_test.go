@@ -54,8 +54,8 @@ func TestGroup(t *testing.T) {
 	for _, s := range day.Group(in) {
 		got = append(got, s.EntryID)
 	}
-	// Without subject first, then by first appearance; days keep their order.
-	if want := []int64{day.NoID, 2, 1, 4, 3, 5, 7, 6}; !reflect.DeepEqual(got, want) {
+	// Without subject first, then A-Z; days keep their order.
+	if want := []int64{day.NoID, 2, 3, 5, 1, 4, 7, 6}; !reflect.DeepEqual(got, want) {
 		t.Errorf("order = %v, want %v", got, want)
 	}
 }

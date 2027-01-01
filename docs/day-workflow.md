@@ -110,7 +110,7 @@ Changes are applied once, when the editor closes. Any editor works, `vi` include
 
 **A `TODO[id]:` line cannot just be removed.** Replace it with `CANCELLED[id]`, or keep it and add `DONE[id]`.
 
-**Sections reorder by time** after a save, and by subject when entries have one (no subject first, then each subject at its earliest entry), and blank lines at the start and end of a section are trimmed.
+**Sections reorder by time** after a save, and by subject when entries have one (no subject first, then each subject A-Z (ignoring case)), and blank lines at the start and end of a section are trimmed.
 
 **Todos added to old entries** get default due and planned dates counted from today. Relative tokens such as `plan:tomorrow` or `due:two-weeks` also count from today.
 

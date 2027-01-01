@@ -241,7 +241,7 @@ func Render(sections []Section, date civil.Date) string {
 }
 
 // Group orders the sections of each day by subject: those without one first, then
-// each subject at its earliest section, with the order inside a group kept. A
+// each subject in alphabetical order (ignoring case), with the order inside a group kept. A
 // text above a day's first header stays first. Sections of other days keep their
 // place relative to the days.
 func Group(sections []Section) []Section {
@@ -265,6 +265,7 @@ func groupDay(sections []Section) []Section {
 			names = append(names, pytext.Casefold(section.Subject))
 		}
 	}
+	slices.Sort(names)
 	var out []Section
 	for _, name := range append([]string{""}, names...) {
 		for _, section := range sections {

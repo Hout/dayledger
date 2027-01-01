@@ -226,7 +226,7 @@ Quote received.
 
 A `## HH:MM` entry ends the group above it and has no subject. To give an entry a subject, move it under a heading (or type `### HH:MM` there); to remove it, make it `## HH:MM`. Renaming a heading renames the subject of the entries under it, on that day only. A line in an entry's text that starts with `## ` is shown with a `\` before it, like a line that looks like a header.
 
-Saving groups each day: entries without a subject first, then each subject at its earliest entry, in time order inside a group. A new entry typed at the bottom moves into its group when saved, and a heading with the same name twice becomes one. `list --by-subject` takes the entries `--limit` selects, and not `--json`, whose entries have a `subject` field. `export` adds ` - Subject` to an entry's heading.
+Saving groups each day: entries without a subject first, then each subject A-Z (ignoring case), in time order inside a group. A new entry typed at the bottom moves into its group when saved, and a heading with the same name twice becomes one. `list --by-subject` takes the entries `--limit` selects, and not `--json`, whose entries have a `subject` field. `export` adds ` - Subject` to an entry's heading.
 
 ### Rename or merge tags
 
