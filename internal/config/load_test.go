@@ -29,14 +29,13 @@ default_priority = "low"
 default_due_working_days = 3
 default_plan_working_days = 0
 max_per_workday = 0
-done_entry = false
 working_days = ["sun", " Mon "]
 holidays = ["12-25", "2027-01-04", 2027-03-29]
 `)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if cfg.TZName != "Europe/Amsterdam" || cfg.DueDays != 3 || cfg.PlanDays != 0 || cfg.DoneEntry ||
+	if cfg.TZName != "Europe/Amsterdam" || cfg.DueDays != 3 || cfg.PlanDays != 0 ||
 		cfg.MaxPerWorkday != 0 || cfg.DefaultPriority != "low" {
 		t.Errorf("config = %+v", cfg)
 	}
@@ -79,7 +78,6 @@ func TestLoadErrors(t *testing.T) {
 		"[todos]\nmax_per_workday = true":           "must be an integer",
 		"[todos]\nworking_days = []":                "non-empty list",
 		"[todos]\nworking_days = [1]":               "Invalid weekday 1; use mon..sun",
-		"[todos]\ndone_entry = 1":                   "true or false",
 		"[todos]\nholidays = 1":                     "list of dates",
 		"[todos]\nholidays = [\"02-30\"]":           "Invalid todos.holidays date '02-30'",
 		"[todos]\nholidays = [2027-01-01T10:00:00]": "'2027-01-01 10:00:00'",
@@ -145,7 +143,7 @@ func TestUnknownKeysWarn(t *testing.T) {
 	}
 	cfg, err = load(t, "[format]\ndate = \"%d-%m\"\ndatetime = \"%H:%M\"\ntimezone = \"UTC\"\n[todos]\n"+
 		"default_priority = \"low\"\ndefault_plan_working_days = 1\ndefault_due_working_days = 1\n"+
-		"max_per_workday = 1\ndone_entry = false\nworking_days = [\"mon\"]\nholidays = []\n")
+		"max_per_workday = 1\nworking_days = [\"mon\"]\nholidays = []\n")
 	if err != nil || len(cfg.Warnings) != 0 {
 		t.Error(err, cfg.Warnings)
 	}

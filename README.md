@@ -83,7 +83,6 @@ default_priority = "normal"
 default_plan_working_days = 2  # 0 disables automatic planned days
 default_due_working_days = 0   # 0 disables automatic due dates
 max_per_workday = 5            # 0 disables the warning
-done_entry = true              # completing a todo writes a DONE[id]: … entry
 working_days = ["mon", "tue", "wed", "thu", "fri"]
 holidays = []                  # e.g. ["01-01", "12-25", 2027-03-29]; MM-DD: every year
 ```
@@ -117,7 +116,7 @@ CANCEL[261228-2]: no longer needed"
 - `TODO:` lines (optionally prefixed with `- ` or `* `, case-insensitive) become todos. `TODO[<id>]:` accepts an explicit ID matching the entry date (`YYMMDD-N`), unique across all todos, with `N` at most 999999.
 - `DONE[<id>]` (or `CLOSE[<id>]`) and `CANCELLED[<id>]` (or `CANCEL[<id>]`) lines, optionally followed by `: note` (same optional bullet, case-insensitive), in a new entry set that todo's status and add the note to its history. The full ID is required. An unknown or deleted todo, or closing the same ID twice, rejects the whole entry. A todo that already has that status only gets the note.
 - An edit that adds one of these lines closes that todo too, under the same rules. A line is new when the entry did not already close that ID with the same status, so rewording its note or keyword (`DONE` to `CLOSE`) does nothing, and removing it does not reopen the todo. Deleting the entry does not reopen it; use `dayledger todo edit <id> --status open`.
-- Marking a todo done with `todo edit --status done` writes a `DONE[<id>]: …` entry with your note, or the todo's text if you give none, so the day shows what you finished. That text is a copy: renaming the todo later does not change it. It stays when you reopen the todo, and each completion writes its own; delete it like any entry. Cancelling writes none. Set `done_entry = false` under `[todos]` to turn this off.
+- Marking a todo done or cancelled with `todo edit --status` writes a `DONE[<id>]: …` or `CANCELLED[<id>]: …` entry with your note, or the todo's text if you give none, so the day shows what you closed. That text is a copy: renaming the todo later does not change it. The entry stays when you reopen the todo, and each closing writes its own; delete it like any entry.
 - A `TODO:` line may end with `due:`, `plan:` and `prio:` (or `priority:`) tokens, in any order and mixed with `#tags`: `TODO: Call the garage #car due:fri prio:high`. They set the todo's fields and are not part of its text. Elsewhere in the line they are plain text.\
   Editors (`day`, `entry edit --editor`) show a todo's set fields as these tokens after its text (`prio:` only if not `normal`). Change a token to change the field; delete it to clear the field.
 - `due:` is the deadline, `plan:` the day you intend to do the todo; a plan date after the due date is rejected.

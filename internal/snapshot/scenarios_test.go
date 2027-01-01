@@ -181,7 +181,7 @@ var scenarios = []scenario{
 			files: map[string]string{"data/config.toml": "[format]\ndate = \"%d-%m\"\n" +
 				"datetime = \"%a %-d %b %H:%M\"\ntimezone = \"Europe/London\"\n" +
 				"[todos]\ndefault_priority = \"low\"\ndefault_due_working_days = 3\n" +
-				"done_entry = false\nworking_days = [\"sun\", \"Mon\", \"tue\"]\n"}},
+				"working_days = [\"sun\", \"Mon\", \"tue\"]\n"}},
 		cmd("add", "today"),
 		cmd("list"),
 		cmd("list", "--date", "28-12"),

@@ -183,7 +183,7 @@ error: Moving plan 2027-01-05 back by 1y gives 2026-01-05, which is in the past;
 
 === step 27 ["todo" "edit" "261228-1" "--status" "cancelled"]: exit 0
 --- stdout
-[261228-1] updated
+[261228-1] updated (logged as #3)
 
 --- stderr
 
@@ -206,14 +206,17 @@ error: Moving plan 2027-01-05 back by 1y gives 2026-01-05, which is in the past;
 
 === step 31 ["todo" "edit" "261228-3" "--status" "done"]: exit 0
 --- stdout
-[261228-3] updated (logged as #3)
+[261228-3] updated (logged as #4)
 
 --- stderr
 
 === step 32 ["list"]: exit 0
 --- stdout
-#3 2026-12-28 12:00 Europe/Amsterdam
+#4 2026-12-28 12:00 Europe/Amsterdam
 DONE[261228-3]: three changed #u
+
+#3 2026-12-28 12:00 Europe/Amsterdam
+CANCELLED[261228-1]: one
 
 #2 2026-12-28 12:00 Europe/Amsterdam
 DONE[261228-1]: called
@@ -264,10 +267,11 @@ data/dayledger.db -rw-------
 > SELECT * FROM entries ORDER BY id
 "12026-12-28T11:00:00ZEurope/Amsterdam2026-12-28TODO[261228-1]: one\nTODO[261228-2]: two\nTODO[261228-3]: three changed #u<nil>"
 "22026-12-28T11:00:00ZEurope/Amsterdam2026-12-28DONE[261228-1]: called<nil>"
-"32026-12-28T11:00:00ZEurope/Amsterdam2026-12-28DONE[261228-3]: three changed #u<nil>"
+"32026-12-28T11:00:00ZEurope/Amsterdam2026-12-28CANCELLED[261228-1]: one<nil>"
+"42026-12-28T11:00:00ZEurope/Amsterdam2026-12-28DONE[261228-3]: three changed #u<nil>"
 > SELECT * FROM entry_tags ORDER BY entry_id, tag
 "1u"
-"3u"
+"4u"
 > SELECT * FROM todos ORDER BY id
 "261228-11 1onecancelled<nil>normal2026-12-28T11:00:00Z2026-12-30<nil>"
 "261228-21 2twoopen<nil>high2026-12-28T11:00:00Z<nil> <nil>"
@@ -321,8 +325,9 @@ data/dayledger.db -rw-------
 "19todo261228-3updatescheduled"
 "20todo261228-3updatescheduled"
 "21todo261228-1updatestatus"
-"22todo261228-3updatestatus"
-"23entry3insert"
+"22entry3insert"
+"23todo261228-3updatestatus"
+"24entry4insert"
 > SELECT one, length(epoch), pruned_through FROM change_meta
 "1 16 0"
 state drwxr-xr-x

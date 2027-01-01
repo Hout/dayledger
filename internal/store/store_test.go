@@ -690,6 +690,26 @@ func TestReadsWhileAnotherWrites(t *testing.T) {
 	}
 }
 
+func TestCancelledEntry(t *testing.T) {
+	j := open(t)
+	j.add("TODO: Book MOT\nTODO: two")
+	ok(t, j.edit("261228-1", store.TodoEdit{Status: "cancelled"}))
+	ok(t, j.edit("261228-1", store.TodoEdit{Status: "cancelled"}))
+	ok(t, j.edit("261228-2", store.TodoEdit{Status: "cancelled", Note: text("sold the car")}))
+	ok(t, j.edit("261228-1", store.TodoEdit{Status: "done"}))
+	var got []string
+	for id := int64(2); id <= 4; id++ {
+		got = append(got, j.entry(id).Body)
+	}
+	want := "CANCELLED[261228-1]: Book MOT|CANCELLED[261228-2]: sold the car|DONE[261228-1]: Book MOT"
+	if strings.Join(got, "|") != want {
+		t.Error(got)
+	}
+	if all := must(j.ListEntries(store.EntryQuery{}))(t); len(all) != 4 {
+		t.Error("cancelling twice wrote twice:", all)
+	}
+}
+
 func TestDoneEntryTitle(t *testing.T) {
 	j := open(t)
 	j.add("TODO: Book MOT #car")

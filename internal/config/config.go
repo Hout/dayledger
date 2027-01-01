@@ -36,8 +36,6 @@ type Config struct {
 	DueDays         int
 	PlanDays        int
 	MaxPerWorkday   int
-	// DoneEntry: completing a todo writes a DONE entry.
-	DoneEntry bool
 	// WorkingDays is indexed from Monday.
 	WorkingDays [7]bool
 	Holidays    map[civil.Date]bool
@@ -59,7 +57,6 @@ func Default(dataDir string) Config {
 		DefaultPriority: "normal",
 		PlanDays:        2,
 		MaxPerWorkday:   5,
-		DoneEntry:       true,
 		WorkingDays:     [7]bool{true, true, true, true, true},
 		Holidays:        map[civil.Date]bool{},
 		Yearly:          map[string]bool{},

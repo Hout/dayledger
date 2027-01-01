@@ -188,7 +188,7 @@ dayledger todo edit 261230-1 --status cancelled
 dayledger add "DONE[261230-2]: called them"     # close from text
 ```
 
-Marking a todo done this way also writes a `DONE[id]: …` entry with your note, or else the todo's text (`done_entry` in config).
+Marking a todo done or cancelled this way also writes a `DONE[id]: …` or `CANCELLED[id]: …` entry with your note, or else the todo's text.
 
 **Page.** Add a line to any entry, also for todos from earlier days, and keep the `TODO` line:
 

@@ -1,4 +1,4 @@
-# ADR-008: Closing lines in text act once; completion writes a `DONE` entry
+# ADR-008: Closing lines in text act once; closing writes an entry
 
 ## Status
 
@@ -6,7 +6,7 @@ Accepted
 
 ## Date
 
-2026-12-28 (`DONE` entry added 2026-12-30, todo text in it 2027-01-01)
+2026-12-28 (`DONE` entry added 2026-12-30, todo text in it, `CANCELLED` entry and no setting 2027-01-01)
 
 ## Context
 
@@ -17,7 +17,7 @@ Users close todos while writing, often days after the todo was created and in a 
 - `DONE[id]` (alias `CLOSE`) and `CANCELLED[id]` (alias `CANCEL`) lines, with an exact ID, close that todo.
 - They act once: when the entry is added, or when an edit adds a status and ID that the stored body does not have.
 - The status change runs in the same transaction as the entry write.
-- Completing a todo through `Store.EditTodo` (for example `todo edit --status done`) writes a `DONE[id]` entry in the same transaction, configurable with `done_entry`. The entry carries the note, or without one the todo text, as `DONE[id]: text`. Closing lines go through `applyTodoEdit`, so they never write a second entry.
+- Completing or cancelling a todo through `Store.EditTodo` (for example `todo edit --status done`) writes a `DONE[id]` or `CANCELLED[id]` entry in the same transaction, always. The entry carries the note, or without one the todo text, as `DONE[id]: text`. Closing lines go through `applyTodoEdit`, so they never write a second entry.
 
 ## Alternatives Considered
 
@@ -33,7 +33,7 @@ Users close todos while writing, often days after the todo was created and in a 
 
 - The journal records when and where a todo was closed, whichever way it was closed.
 - Reopening a todo is not undone by old closing lines.
-- The todo text in a `DONE` entry is a copy from the completion time and is not re-rendered. Where such a line acts again (moved to another entry), the text is added to the history as a note.
+- The todo text in such an entry is a copy from the closing time and is not re-rendered. Where such a line acts again (moved to another entry), the text is added to the history as a note.
 
 ## References
 

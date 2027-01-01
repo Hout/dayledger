@@ -68,6 +68,5 @@ timezone = "Europe/London"
 [todos]
 default_priority = "low"
 default_due_working_days = 3
-done_entry = false
 working_days = ["sun", "Mon", "tue"]
 

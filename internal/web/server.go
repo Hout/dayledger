@@ -201,7 +201,6 @@ func (s *Server) meta(*http.Request) (any, error) {
 		"today":           s.today().String(),
 		"zone":            cfg.TZName,
 		"max_per_workday": cfg.MaxPerWorkday,
-		"done_entry":      cfg.DoneEntry,
 		"wait_seconds":    int(s.opts.Wait / time.Second),
 	}, nil
 }
