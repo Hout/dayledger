@@ -53,6 +53,11 @@ button {
   padding: 0.2rem 0.8rem;
   cursor: pointer;
 }
+/* Own look: dark-mode extensions can hide the browser's. */
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
 #banner {
   padding: 0.6rem 1rem;
   background: var(--warn);
