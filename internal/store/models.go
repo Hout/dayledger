@@ -15,6 +15,8 @@ type Entry struct {
 	LocalDate string
 	Body      string
 	DeletedAt string
+	// Subject is "" for an entry without one.
+	Subject string
 }
 
 // Todo is a row of todos; "" stands for NULL.
@@ -45,14 +47,14 @@ type Event struct {
 	Note     *string
 }
 
-const entryColumns = "e.id, e.created_at, e.tz, e.local_date, e.body, coalesce(e.deleted_at, '')"
+const entryColumns = "e.id, e.created_at, e.tz, e.local_date, e.body, coalesce(e.deleted_at, ''), coalesce(e.subject, '')"
 
 const todoColumns = "t.id, t.entry_id, t.ordinal, t.text, t.status, coalesce(t.due, ''), " +
 	"coalesce(t.scheduled, ''), t.priority, coalesce(t.blocked, ''), t.created_at"
 
 func scanEntry(scan func(...any) error) (Entry, error) {
 	var e Entry
-	err := scan(&e.ID, &e.CreatedAt, &e.TZ, &e.LocalDate, &e.Body, &e.DeletedAt)
+	err := scan(&e.ID, &e.CreatedAt, &e.TZ, &e.LocalDate, &e.Body, &e.DeletedAt, &e.Subject)
 	return e, err
 }
 

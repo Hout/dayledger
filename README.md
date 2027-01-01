@@ -7,6 +7,7 @@ A local-first command-line journal in Go. Add timestamped text entries, tag them
 - **Timestamped entries** with stable numeric IDs and the location timezone identifier shown next to the time.
 - **Entry updates and deletion** (soft delete hides the entry and its todos while preserving todo history).
 - **Hashtags** (`#bus`, `#car`) extracted from entries and todos, lowercase-normalized for filtering.
+- **Subjects**: an entry can belong to one subject ("Garage", "Taxes"). Day text and the browser page group a day's entries under their subject; `list --by-subject` does the same across days.
 - **Todos from text**: write `TODO: Call the garage #car` on a line; `dayledger add` assigns an immutable `YYMMDD-N` ID and embeds it as `TODO[261228-1]: ...`.
 - **Blocked todos**: `BLOCKED[261228-1]: waiting for ops` in today's text marks an older todo blocked; `dayledger todos --blocked` lists them.
 - **Close from text**: a `DONE[261228-1]: note` or `CANCELLED[261228-1]: reason` line (or `CLOSE` / `CANCEL`) in a new or edited entry closes that todo.
@@ -93,7 +94,7 @@ holidays = []                  # e.g. ["01-01", "12-25", 2027-03-29]; MM-DD: eve
 - `working_days` must be a non-empty list of `mon`..`sun`; other days are non-working.
 - `holidays` (default empty) are also non-working. Movable days such as Easter Monday need a full date for each year. Default planned and due dates, `dayledger plan` and the workload limit skip them. Dates you give yourself (`due:`, `plan:`, `tomorrow`, `fri`) are kept, and stored dates do not change when you edit the list.
 
-**Canonical storage vs display**: timestamps are stored as UTC ISO `Z` plus the entry's IANA zone; calendar dates (`local_date`, `due`) are stored as `YYYY-MM-DD`. Dates you type and most output use the configured formats and timezone. These stay ISO: the old and new values in `todo history`, the `# YYYY-MM-DD` headings in day text and Markdown export, and `--json` output. Changing config never requires migrating old entries. Schema version 2 added `entries.deleted_at` for soft deletion, version 3 `todos.scheduled`, version 4 `todos.blocked`, version 5 a log of changes to entries and todos, and version 6 the undo log. Older databases migrate automatically, after a backup to `backups/dayledger-pre-v6-*.db` next to the database. Older versions of dayledger cannot open a migrated database.
+**Canonical storage vs display**: timestamps are stored as UTC ISO `Z` plus the entry's IANA zone; calendar dates (`local_date`, `due`) are stored as `YYYY-MM-DD`. Dates you type and most output use the configured formats and timezone. These stay ISO: the old and new values in `todo history`, the `# YYYY-MM-DD` headings in day text and Markdown export, and `--json` output. Changing config never requires migrating old entries. Schema version 2 added `entries.deleted_at` for soft deletion, version 3 `todos.scheduled`, version 4 `todos.blocked`, version 5 a log of changes to entries and todos, version 6 the undo log, and version 7 `entries.subject`. Older databases migrate automatically, after a backup to `backups/dayledger-pre-v7-*.db` next to the database. Older versions of dayledger cannot open a migrated database.
 
 ## Manual
 
@@ -158,6 +159,8 @@ TODO: Book MOT #car due:fri
 DONE[261228-1]: booked
 ```
 
+A header may end with a subject (`## 14:30 #2 Garage`, or `## 14:30 Garage` for a new entry). See [Subjects](#subjects).
+
 Each `## HH:MM #N` section is an entry, under a `# YYYY-MM-DD` heading for its day. Daily routine: [docs/day-workflow.md](docs/day-workflow.md); the browser page: [docs/web.md](docs/web.md). On save:
 
 - A `## HH:MM` header without `#N` creates an entry at that time on the day above it. Text without a header (above a day's first one) creates an entry stamped now.
@@ -195,6 +198,31 @@ dayledger tags
 Search ignores case. In `list` and `search` it matches the entry text and its todos; in `todos --search` and `todo find` it matches the todo's text and tags.
 
 `--date` matches the entry's stored local calendar date. `--from` / `--to` are inclusive local calendar dates in the configured timezone. `list` and `search` show the 20 most recent entries by default and say on stderr when there are more; `--limit 0` means no limit. For scripts, `list` and `search` take `--json`, or `--oneline` for one line per entry.
+
+### Subjects
+
+```sh
+dayledger add --subject "Garage" "Called about the #car."
+dayledger entry edit 3 --subject "Taxes"     # --subject '' removes it
+dayledger list --subject garage              # ignores case
+dayledger list --by-subject                  # grouped; subjects A-Z, those without last
+dayledger subjects                           # names, entry counts, last day
+```
+
+An entry has at most one subject: one line, up to 100 characters, not starting with `#`. It is stored with the spelling of the first entry that has it, so `garage` joins `Garage`. In day text it follows the time and ID on the header:
+
+```
+## 09:15 #1 Garage
+Called about the #car.
+
+## 10:00 #2
+Standup.
+
+## 14:00 #3 Garage
+Quote received.
+```
+
+Saving groups each day: entries without a subject first, then each subject at its earliest entry, in time order inside a group. A new entry typed at the bottom moves into its group when saved, and removing the subject from the header removes it from the entry. `list --by-subject` takes the entries `--limit` selects, and not `--json`, whose entries have a `subject` field. `export` adds ` - Subject` to an entry's heading.
 
 ### Rename or merge tags
 

@@ -377,7 +377,7 @@ func (s *Store) insertClosingEntry(cfg config.Config, keyword, id string, note *
 	if text != "" {
 		body += ": " + text
 	}
-	entryID, err := s.insertBody(config.UTCISO(now), cfg.TZName, civil.Of(now.In(cfg.Zone)).String(), body)
+	entryID, err := s.insertBody(config.UTCISO(now), cfg.TZName, civil.Of(now.In(cfg.Zone)).String(), body, "")
 	if err != nil {
 		return 0, err
 	}

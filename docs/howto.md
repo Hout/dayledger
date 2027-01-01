@@ -29,27 +29,28 @@ Type, save, wait for the IDs, type on. Messages and questions appear above the t
 
 "CLI" in the Page column means the page cannot do it.
 
-| Action              | CLI                             | Page                      |
-| ------------------- | ------------------------------- | ------------------------- |
-| Add entry           | `add "..."`                     | `## HH:MM` header, text   |
-| Backdate entry      | `add --at`                      | header; `day <date>`      |
-| Read and search     | `list`, `search`                | Search button             |
-| Edit entry          | `entry edit`                    | edit the section          |
-| Delete entry        | `entry delete`                  | remove the section        |
-| Undo, redo          | `undo`, `redo`                  | Undo, Redo                |
-| Restore entry       | `entry restore`                 | Search, deleted, Restore  |
-| Create todo         | `add "TODO: ..."`               | `TODO: ...` line          |
-| List todos          | `todos`                         | CLI                       |
-| Change todo         | `todo edit`                     | edit the `TODO[id]:` line |
-| Finish or cancel    | `todo edit --status`            | ✓ ✗ buttons, or lines     |
-| Reopen              | `todo edit --status open`       | CLI                       |
-| Todo history        | `todo history`                  | CLI                       |
-| Block, unblock      | `todo edit --blocked/--unblock` | `BLOCKED[id]: reason`     |
-| Postpone            | `todo postpone`                 | +1d +1w buttons, `plan:`  |
-| Reschedule many     | `plan`                          | Plan button               |
-| Rename or merge tag | `tag rename`                    | CLI                       |
-| Export              | `export`                        | CLI                       |
-| Backup              | `backup`                        | Backup button             |
+| Action              | CLI                                  | Page                      |
+| ------------------- | ------------------------------------ | ------------------------- |
+| Add entry           | `add "..."`                          | `## HH:MM` header, text   |
+| Backdate entry      | `add --at`                           | header; `day <date>`      |
+| Read and search     | `list`, `search`                     | Search button             |
+| Group by subject    | `add --subject`, `list --by-subject` | subject on the header     |
+| Edit entry          | `entry edit`                         | edit the section          |
+| Delete entry        | `entry delete`                       | remove the section        |
+| Undo, redo          | `undo`, `redo`                       | Undo, Redo                |
+| Restore entry       | `entry restore`                      | Search, deleted, Restore  |
+| Create todo         | `add "TODO: ..."`                    | `TODO: ...` line          |
+| List todos          | `todos`                              | CLI                       |
+| Change todo         | `todo edit`                          | edit the `TODO[id]:` line |
+| Finish or cancel    | `todo edit --status`                 | ✓ ✗ buttons, or lines     |
+| Reopen              | `todo edit --status open`            | CLI                       |
+| Todo history        | `todo history`                       | CLI                       |
+| Block, unblock      | `todo edit --blocked/--unblock`      | `BLOCKED[id]: reason`     |
+| Postpone            | `todo postpone`                      | +1d +1w buttons, `plan:`  |
+| Reschedule many     | `plan`                               | Plan button               |
+| Rename or merge tag | `tag rename`                         | CLI                       |
+| Export              | `export`                             | CLI                       |
+| Backup              | `backup`                             | Backup button             |
 
 CLI commands start with `dayledger`.
 

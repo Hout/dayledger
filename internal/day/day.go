@@ -11,6 +11,7 @@ import (
 
 	"github.com/Hout/dayledger/internal/civil"
 	"github.com/Hout/dayledger/internal/errs"
+	"github.com/Hout/dayledger/internal/parse"
 	"github.com/Hout/dayledger/internal/pytext"
 )
 
@@ -20,7 +21,7 @@ const (
 )
 
 var (
-	header        = regexp.MustCompile(`^## ([0-9]{1,2}:[0-9]{2})(?: #([0-9]{1,18}))?[ \t]*$`)
+	header        = regexp.MustCompile(`^## ([0-9]{1,2}:[0-9]{2})(?: #([0-9]{1,18}))?(?:[ \t]+(\S.*?))?[ \t]*$`)
 	headerLikeRe  = regexp.MustCompile(`^` + headerLike)
 	dateRe        = regexp.MustCompile(`^` + dateLine + `$`)
 	escapableLine = regexp.MustCompile(`^\\*(?:` + headerLike + `|# [0-9]{4}-[0-9]{2}-[0-9]{2}[ \t]*$)`)
@@ -34,6 +35,8 @@ const NoID int64 = -1
 type Section struct {
 	Time    string
 	EntryID int64
+	// Subject is written after the time and ID on the header; "" for none.
+	Subject string
 	Body    string
 	// Line is the number of the header, or where the text above it starts.
 	Line int
@@ -119,6 +122,14 @@ func (p *parser) line(number int, line string) error {
 		return nil
 	}
 	found := header.FindStringSubmatch(line)
+	subject := ""
+	if found != nil {
+		var err error
+		if subject, err = parse.NormalizeSubject(found[3]); err != nil {
+			// Not a header: a damaged one, as text after the time always was.
+			found = nil
+		}
+	}
 	if found == nil {
 		// Text starts after the blank lines below a date heading.
 		blank := !slices.ContainsFunc(p.body, func(item string) bool { return pytext.Strip(item) != "" })
@@ -140,6 +151,7 @@ func (p *parser) line(number int, line string) error {
 		p.seen[id] = true
 	}
 	p.start(p.current.Day, found[1], id, number)
+	p.current.Subject = subject
 	return nil
 }
 
@@ -168,6 +180,9 @@ func renderSection(section Section) string {
 		head := "## " + section.Time
 		if section.HasID() {
 			head += " #" + strconv.FormatInt(section.EntryID, 10)
+		}
+		if section.Subject != "" {
+			head += " " + section.Subject
 		}
 		lines = append([]string{head}, lines...)
 	}
@@ -198,4 +213,40 @@ func Render(sections []Section, date civil.Date) string {
 		blocks = append(blocks, strings.Join(parts, "\n"))
 	}
 	return strings.Join(blocks, "\n")
+}
+
+// Group orders the sections of each day by subject: those without one first, then
+// each subject at its earliest section, with the order inside a group kept. A
+// text above a day's first header stays first. Sections of other days keep their
+// place relative to the days.
+func Group(sections []Section) []Section {
+	var out []Section
+	for start := 0; start < len(sections); {
+		end := start
+		for end < len(sections) && sections[end].Day == sections[start].Day {
+			end++
+		}
+		out = append(out, groupDay(sections[start:end])...)
+		start = end
+	}
+	return out
+}
+
+// groupDay groups the sections of one day.
+func groupDay(sections []Section) []Section {
+	var names []string
+	for _, section := range sections {
+		if section.Subject != "" && !slices.Contains(names, pytext.Casefold(section.Subject)) {
+			names = append(names, pytext.Casefold(section.Subject))
+		}
+	}
+	var out []Section
+	for _, name := range append([]string{""}, names...) {
+		for _, section := range sections {
+			if pytext.Casefold(section.Subject) == name {
+				out = append(out, section)
+			}
+		}
+	}
+	return out
 }

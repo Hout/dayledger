@@ -8,6 +8,7 @@ import (
 	"github.com/Hout/dayledger/internal/clock"
 	"github.com/Hout/dayledger/internal/parse"
 	"github.com/Hout/dayledger/internal/store"
+	"github.com/Hout/dayledger/internal/views"
 )
 
 func (a *app) tagsCommand() *cobra.Command {
@@ -68,4 +69,27 @@ func (a *app) tagCommand() *cobra.Command {
 	rename.Flags().Bool("merge", false, "Allow an existing new tag")
 	rename.Flags().Bool("dry-run", false, "Only count the changes")
 	return group("tag", "Rename or merge a tag", rename)
+}
+
+func (a *app) subjectsCommand() *cobra.Command {
+	cmd := a.journalCommand("subjects", "List subjects with entry counts", cobra.NoArgs, nil,
+		func(j journal, cmd *cobra.Command, _ []string) error {
+			subjects, err := j.store.Subjects()
+			if err != nil {
+				return err
+			}
+			if flagSet(cmd, "json") {
+				out := []views.Subject{}
+				for _, row := range subjects {
+					out = append(out, views.Subject{Subject: row.Subject, Entries: row.Count, Last: row.Last})
+				}
+				return j.emitJSON(out)
+			}
+			for _, row := range subjects {
+				j.echo(row.Subject + "  (" + strconv.Itoa(row.Count) + ", last " + j.cfg.FmtISODate(row.Last) + ")")
+			}
+			return nil
+		})
+	cmd.Flags().Bool("json", false, "Output JSON")
+	return cmd
 }

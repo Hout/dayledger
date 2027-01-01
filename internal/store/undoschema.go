@@ -1,6 +1,9 @@
 package store
 
-import "strings"
+import (
+	"slices"
+	"strings"
+)
 
 // UndoKeep is how many actions can be undone.
 const UndoKeep = 100
@@ -13,7 +16,7 @@ type undoTable struct {
 // undoTables are the tables that undo restores, with all their columns. A new
 // column needs a migration that recreates the triggers to include it.
 var undoTables = []undoTable{
-	{"entries", []string{"id", "created_at", "tz", "local_date", "body", "deleted_at"}},
+	{"entries", []string{"id", "created_at", "tz", "local_date", "body", "deleted_at", "subject"}},
 	{"entry_tags", []string{"entry_id", "tag"}},
 	{"todos", []string{
 		"id", "entry_id", "ordinal", "text", "status", "due", "priority", "created_at", "scheduled", "blocked",
@@ -21,6 +24,11 @@ var undoTables = []undoTable{
 	{"todo_tags", []string{"todo_id", "tag"}},
 	{"todo_events", []string{"id", "todo_id", "at", "action", "old_value", "new_value", "note"}},
 }
+
+// undoTablesV6 are the tables as schema v6 logged them, for the migration that
+// created the undo log: a migration must not change when a column is added.
+var undoTablesV6 = slices.Concat(
+	[]undoTable{{"entries", undoTables[0].columns[:6]}}, undoTables[1:])
 
 // list joins one rendering of each column, where COL stands for its name.
 func (t undoTable) list(pattern, separator string) string {
@@ -44,7 +52,7 @@ func (t undoTable) trigger(event, when, before, after string) string {
 
 // undoStatements create the undo log of schema v6. It fills only while a row in
 // action_recording names the action being written.
-func undoStatements() []string {
+func undoStatements(tables []undoTable) []string {
 	statements := []string{
 		`CREATE TABLE actions (
             id INTEGER PRIMARY KEY,
@@ -72,12 +80,18 @@ func undoStatements() []string {
             PRIMARY KEY (kind, id)
         )`,
 	}
-	for _, t := range undoTables {
-		changed := " WHEN " + t.list("old.COL IS NOT new.COL", " OR ")
-		statements = append(statements,
-			t.trigger("INSERT", "", "NULL", t.image("new")),
-			t.trigger("UPDATE", changed, t.image("old"), t.image("new")),
-			t.trigger("DELETE", "", t.image("old"), "NULL"))
+	for _, t := range tables {
+		statements = append(statements, undoTriggers(t)...)
 	}
 	return statements
+}
+
+// undoTriggers log the inserts, updates and deletes of a table.
+func undoTriggers(t undoTable) []string {
+	changed := " WHEN " + t.list("old.COL IS NOT new.COL", " OR ")
+	return []string{
+		t.trigger("INSERT", "", "NULL", t.image("new")),
+		t.trigger("UPDATE", changed, t.image("old"), t.image("new")),
+		t.trigger("DELETE", "", t.image("old"), "NULL"),
+	}
 }

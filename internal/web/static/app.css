@@ -180,3 +180,15 @@ main {
 .cm-specialChar {
   color: #c53030;
 }
+.cm-subject {
+  margin: 1.2rem 0 0.2rem;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+  font-family: system-ui, sans-serif;
+}
+.cm-subject.cm-none {
+  font-weight: normal;
+  font-style: italic;
+  opacity: 0.6;
+}

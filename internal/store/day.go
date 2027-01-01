@@ -15,8 +15,8 @@ import (
 	"github.com/Hout/dayledger/internal/pytext"
 )
 
-// daySections are the entries from first to last as sections, oldest first, with
-// times in each entry's zone.
+// daySections are the entries from first to last as sections, oldest first and
+// grouped by subject within a day, with times in each entry's zone.
 func (s *Store) daySections(cfg config.Config, first, last civil.Date) ([]day.Section, error) {
 	rows, err := s.entries("WHERE e.local_date BETWEEN ? AND ? AND e.deleted_at IS NULL "+
 		"ORDER BY e.local_date, e.created_at, e.id", first.String(), last.String())
@@ -44,11 +44,12 @@ func (s *Store) daySections(cfg config.Config, first, last civil.Date) ([]day.Se
 		sections = append(sections, day.Section{
 			Time:    config.ParseUTC(row.CreatedAt).In(zoned.Zone).Format("15:04"),
 			EntryID: row.ID,
+			Subject: row.Subject,
 			Body:    day.TrimBlankLines(body),
 			Day:     on,
 		})
 	}
-	return sections, nil
+	return day.Group(sections), nil
 }
 
 // DayText is the editable text of a day, up to last (zero for that day only);
@@ -133,6 +134,7 @@ func (s *Store) addSection(save *saving, section day.Section) (Added, error) {
 		return Added{}, errs.Inputf("Put a '## HH:MM' header above text for a day other than today")
 	}
 	parsed := parse.Text(section.Body)
+	parsed.Subject = section.Subject
 	for _, todo := range parsed.Todos {
 		if todo.ID != "" {
 			return Added{}, errs.Invalid("Todo " + todo.ID + " is not in this entry; write 'TODO:' for a new one")
@@ -152,7 +154,10 @@ func (s *Store) editSection(save *saving, section day.Section) (Edited, error) {
 		moment := section.Day.String() + "T" + at
 		edit.At = &moment
 	}
-	if edit.Text == nil && edit.At == nil {
+	if section.Subject != stored.Subject {
+		edit.Subject = &section.Subject
+	}
+	if edit.Text == nil && edit.At == nil && edit.Subject == nil {
 		return Edited{}, nil
 	}
 	row, err := s.Entry(section.EntryID, false)

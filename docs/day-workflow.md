@@ -75,6 +75,7 @@ Wait for the IDs to appear before typing on. The tokens at the end of a `TODO` l
 | Drop a todo                    | Add `CANCELLED[id]: reason`                                                                                                                                  |
 | Record a blocker               | Add `BLOCKED[id]: reason`; `UNBLOCKED[id]` when it clears                                                                                                    |
 | Reopen a todo                  | `dayledger todo edit <id> --status open` (removing the `DONE` line does nothing)                                                                             |
+| Give an entry a subject        | Write it after the time (and `#ID`) on the header: `## 11:00 #2 Garage`; delete it there to remove it                                                        |
 | Change an entry's time         | Edit the header time                                                                                                                                         |
 | Delete an entry                | Remove its whole section, save, answer `y` in the terminal                                                                                                   |
 | A line like `## 10:00` as text | Write `\## 10:00`                                                                                                                                            |
@@ -109,7 +110,7 @@ Changes are applied once, when the editor closes. Any editor works, `vi` include
 
 **A `TODO[id]:` line cannot just be removed.** Replace it with `CANCELLED[id]`, or keep it and add `DONE[id]`.
 
-**Sections reorder by time** after a save, and blank lines at the start and end of a section are trimmed.
+**Sections reorder by time** after a save, and by subject when entries have one (no subject first, then each subject at its earliest entry), and blank lines at the start and end of a section are trimmed.
 
 **Todos added to old entries** get default due and planned dates counted from today. Relative tokens such as `plan:tomorrow` or `due:two-weeks` also count from today.
 

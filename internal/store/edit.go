@@ -239,6 +239,8 @@ type EntryEdit struct {
 	Text *string
 	At   *string
 	TZ   *string
+	// Subject is the new subject; "" removes it.
+	Subject *string
 	// EditorBase is the EditorBody the editor started from; nil for edits that
 	// replace prose only.
 	EditorBase *string
@@ -396,7 +398,7 @@ func (e editing) checkBase() error {
 }
 
 // writeEntry stores the changed columns.
-func (s *Store) writeEntry(row Entry, at entryTime, body *string) (bool, error) {
+func (s *Store) writeEntry(row Entry, at entryTime, body, subject *string) (bool, error) {
 	f := filter{}
 	if at.createdAt != row.CreatedAt {
 		f.add("created_at = ?", at.createdAt)
@@ -409,6 +411,9 @@ func (s *Store) writeEntry(row Entry, at entryTime, body *string) (bool, error) 
 	}
 	if body != nil {
 		f.add("body = ?", *body)
+	}
+	if subject != nil {
+		f.add("subject = ?", null(*subject))
 	}
 	if len(f.clauses) == 0 {
 		return false, nil
@@ -474,7 +479,11 @@ func (s *Store) finishEdit(e editing, at entryTime, text *string, lines linesRes
 	if err != nil {
 		return Edited{}, err
 	}
-	written, err := s.writeEntry(e.row, at, body)
+	subject, err := s.newSubject(e)
+	if err != nil {
+		return Edited{}, err
+	}
+	written, err := s.writeEntry(e.row, at, body, subject)
 	if err != nil || (!written && !lines.changed) {
 		return Edited{}, err
 	}
@@ -495,6 +504,18 @@ func (s *Store) finishEdit(e editing, at entryTime, text *string, lines linesRes
 		out.Todos = append(out.Todos, row)
 	}
 	return out, nil
+}
+
+// newSubject is the subject to write, nil where the edit leaves it as it is.
+func (s *Store) newSubject(e editing) (*string, error) {
+	if e.edit.Subject == nil {
+		return nil, nil
+	}
+	subject, err := s.subjectFor(*e.edit.Subject)
+	if err != nil || subject == e.row.Subject {
+		return nil, err
+	}
+	return &subject, nil
 }
 
 // EditEntry updates an entry's text, time or zone, and the todos its lines create,

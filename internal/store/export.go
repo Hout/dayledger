@@ -57,8 +57,11 @@ func (s *Store) ExportMarkdown(cfg config.Config) (string, error) {
 			current = entry.LocalDate
 			out = append(out, "# "+current, "")
 		}
-		out = append(out, "## #"+strconv.FormatInt(entry.ID, 10)+" "+
-			cfg.FmtDatetime(config.ParseUTC(entry.CreatedAt)), "", entry.Body, "")
+		head := "## #" + strconv.FormatInt(entry.ID, 10) + " " + cfg.FmtDatetime(config.ParseUTC(entry.CreatedAt))
+		if entry.Subject != "" {
+			head += " - " + entry.Subject
+		}
+		out = append(out, head, "", entry.Body, "")
 		rows, err := s.EntryTodos(entry.ID)
 		if err != nil {
 			return "", err

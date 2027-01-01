@@ -8,7 +8,8 @@ import {
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { autocompletion } from "@codemirror/autocomplete";
 import { diffChanges } from "./diff.js";
-import { arrange, sameContent } from "./blocks.js";
+import { arrange, locate, resolve, sameBlock, sameContent } from "./blocks.js";
+import { subjectHeadings } from "./subjects.js";
 import { closing } from "./closing.js";
 import { latest } from "./latest.js";
 
@@ -31,6 +32,7 @@ export function createEditor(
         history(),
         autocompletion({ override: [closing(todos)], icons: false }),
         drawSelection(),
+        subjectHeadings,
         highlightSpecialChars(),
         EditorView.lineWrapping,
         EditorView.contentAttributes.of({
@@ -57,6 +59,21 @@ export function createEditor(
       ],
     }),
   });
+
+  // followBlock puts the cursor back in its entry when the server moved the
+  // entry, which the changes map to a place in another entry.
+  function followBlock(where) {
+    if (!where) return;
+    const doc = view.state.doc.toString();
+    if (sameBlock(where, doc, view.state.selection.main.head)) return;
+    const at = resolve(doc, where);
+    if (at === null) return;
+    view.dispatch({
+      selection: { anchor: at },
+      effects: EditorView.scrollIntoView(at, { y: "nearest" }),
+      annotations: Transaction.addToHistory.of(false),
+    });
+  }
 
   return {
     view,
@@ -89,10 +106,13 @@ export function createEditor(
         diffChanges(token.text, next),
         token.text.length,
       );
+      const { head, empty } = view.state.selection.main;
+      const where = empty ? locate(view.state.doc.toString(), head) : null;
       view.dispatch({
         changes: wanted.map(token.typed),
         annotations: Transaction.addToHistory.of(false),
       });
+      followBlock(where);
     },
     // end stops following typing, when no answer will be applied.
     end(token) {

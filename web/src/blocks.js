@@ -16,9 +16,77 @@ export function blocksOf(text) {
   });
 }
 
-const idOf = (block) =>
-  /^## .*#(\d+)\s*$/m.exec(block.split("\n")[0])?.[1] ?? null;
-const keyOf = (block) => block.split("\n")[0].replace(/\s*#\d+\s*$/, "");
+// An entry header is "## HH:MM", then its #ID once it has one, then its subject.
+const ENTRY = /^## \d{1,2}:\d{2}(?: #(\d+))?(?:[ \t]+(\S.*?))?[ \t]*$/;
+const firstLine = (block) => block.split("\n")[0];
+
+const idOf = (block) => ENTRY.exec(firstLine(block))?.[1] ?? null;
+const keyOf = (block) =>
+  firstLine(block)
+    .replace(/^(## \d{1,2}:\d{2}) #\d+(?=\s|$)/, "$1")
+    .trimEnd();
+
+// subjectOfLine is the subject on an entry header, "" when it has none, and null
+// for any other line.
+export function subjectOfLine(line) {
+  const found = ENTRY.exec(line);
+  // A "#" start is no subject: the server calls such a header damaged.
+  if (!found || found[2]?.startsWith("#")) return null;
+  return found[2] ?? "";
+}
+
+// ranges are the blocks of a text with where they start and end.
+function ranges(text) {
+  const out = [];
+  let at = 0;
+  for (const line of text.split("\n")) {
+    if (isHeader(line)) out.push({ start: at, header: line });
+    at += line.length + 1;
+  }
+  out.forEach((r, i) => (r.end = i + 1 < out.length ? out[i + 1].start : at));
+  return out;
+}
+
+// locate says where a position is in a text: in which block, and where in it.
+// Blocks move when the server groups them; this finds the place again.
+export function locate(text, pos) {
+  const block = ranges(text).find((r) => pos >= r.start && pos < r.end);
+  if (!block) return null;
+  const before = text.slice(block.start, pos).split("\n");
+  const line = before.length - 1;
+  const col = before[line].length;
+  return {
+    id: idOf(block.header),
+    key: keyOf(block.header),
+    line,
+    col,
+    atEnd: line === 0 && col === block.header.length,
+  };
+}
+
+// sameBlock says whether a located place is in the block at `pos` of a text.
+export function sameBlock(where, text, pos) {
+  const now = locate(text, pos);
+  if (!now) return false;
+  return where.id !== null ? now.id === where.id : now.key === where.key;
+}
+
+// resolve is the position of a located place in a text, or null if its block is
+// gone. A block is found by its ID, or else by its header without the ID, since
+// an entry typed without one gets its ID when it is saved.
+export function resolve(text, where) {
+  const all = ranges(text);
+  const block =
+    (where.id !== null && all.find((r) => idOf(r.header) === where.id)) ||
+    all.find((r) => idOf(r.header) === null && keyOf(r.header) === where.key) ||
+    all.find((r) => keyOf(r.header) === where.key);
+  if (!block) return null;
+  if (where.atEnd) return block.start + block.header.length;
+  const lines = text.slice(block.start, block.end).split("\n");
+  const line = Math.min(where.line, lines.length - 1);
+  const before = lines.slice(0, line).reduce((n, l) => n + l.length + 1, 0);
+  return block.start + before + Math.min(where.col, lines[line].length);
+}
 
 // sameContent is true when two texts hold the same blocks, in any order.
 export function sameContent(a, b) {

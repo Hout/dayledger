@@ -84,7 +84,9 @@ func (j journal) add(cmd *cobra.Command, args []string) error {
 		now = saved
 	}
 	var notes []string
-	added, err := j.store.AddEntry(cfg, parse.Text(text), now, civil.Of(saved), &notes)
+	entry := parse.Text(text)
+	entry.Subject = option(cmd, "subject")
+	added, err := j.store.AddEntry(cfg, entry, now, civil.Of(saved), &notes)
 	if err := typed.settle(err); err != nil {
 		return err
 	}
@@ -109,5 +111,6 @@ func (a *app) addCommand() *cobra.Command {
 	cmd.Flags().String("at", "", "Explicit timestamp (ISO 8601 with offset, or configured format)")
 	cmd.Flags().String("tz", "", "IANA timezone for this entry (overrides config)")
 	cmd.Flags().BoolP("editor", "e", false, "Compose entry in $EDITOR")
+	cmd.Flags().String("subject", "", "Subject the entry belongs to")
 	return cmd
 }

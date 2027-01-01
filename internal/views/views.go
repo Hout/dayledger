@@ -65,9 +65,17 @@ type Entry struct {
 	TZ        string   `json:"tz"`
 	LocalDate string   `json:"local_date"`
 	Body      string   `json:"body"`
+	Subject   *string  `json:"subject"`
 	Tags      []string `json:"tags"`
 	Todos     []Todo   `json:"todos"`
 	DeletedAt *string  `json:"deleted_at"`
+}
+
+// Subject is a subject with its visible entries as JSON output shows it.
+type Subject struct {
+	Subject string `json:"subject"`
+	Entries int    `json:"entries"`
+	Last    string `json:"last"`
 }
 
 // NewEntry serializes an entry and its todos.
@@ -77,7 +85,7 @@ func NewEntry(row store.Entry, todos []store.Todo) Entry {
 		listed[i] = NewTodo(todo)
 	}
 	return Entry{
-		row.ID, row.CreatedAt, row.TZ, row.LocalDate, row.Body, parse.Tags(row.Body), listed,
+		row.ID, row.CreatedAt, row.TZ, row.LocalDate, row.Body, Null(row.Subject), parse.Tags(row.Body), listed,
 		Null(row.DeletedAt),
 	}
 }
