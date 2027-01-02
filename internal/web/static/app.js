@@ -1,4 +1,4 @@
-import { createEditor, sameContent } from "/editor.js";
+import { createEditor, latest, sameContent } from "/editor.js";
 
 const $ = (id) => document.getElementById(id);
 const DRAFT_DELAY = 800;
@@ -215,11 +215,11 @@ async function save(extra = {}) {
 // showHistory says on the buttons what they would do. Requests can overlap, and
 // only the answer to the newest counts: an older one would show a state from
 // before the change that the newer one already saw.
-let historyRequests = 0;
+const historyRequest = latest();
 async function showHistory() {
-  const mine = ++historyRequests;
+  const current = historyRequest();
   const answer = await api("GET", "/history");
-  if (mine !== historyRequests) return;
+  if (!current()) return;
   Object.assign(offered, answer);
   for (const [direction, label] of [
     ["undo", "Undo"],
