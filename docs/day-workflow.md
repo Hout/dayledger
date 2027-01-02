@@ -119,10 +119,11 @@ Changes are applied once, when the editor closes. Any editor works, `vi` include
 
 | Situation                      | Action                                                                                   |
 | ------------------------------ | ---------------------------------------------------------------------------------------- |
+| Saved something wrong          | `dayledger undo`; `dayledger redo` to take it back                                       |
 | Deleted an entry by mistake    | `dayledger entry deleted`, then `dayledger entry restore <id>`                           |
 | Closed a todo by mistake       | `dayledger todo edit <id> --status open`                                                 |
 | Todo text or field was changed | `dayledger todo history <id>` shows old values                                           |
-| Entry text was overwritten     | No history. Copy it back from a backup or `dayledger export` output                      |
+| Entry text was overwritten     | `dayledger undo` (last 100 changes); older: a backup or `export` output                  |
 | Save rejected                  | Text is in the temp file whose path was printed. Temp files can be cleaned by the system |
 
-Entry text has no version history, so run `dayledger backup` regularly.
+Entry text is only kept for the last 100 changes, so run `dayledger backup` regularly.

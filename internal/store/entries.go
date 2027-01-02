@@ -52,7 +52,7 @@ func (s *Store) deleteEntry(id int64) (int, error) {
 // DeleteEntry soft-deletes an entry, hiding it and its todos while preserving
 // history; it returns how many todos are hidden.
 func (s *Store) DeleteEntry(id int64) (hidden int, err error) {
-	err = s.transaction(true, func() error {
+	err = s.write("entry delete #"+strconv.FormatInt(id, 10), func() error {
 		hidden, err = s.deleteEntry(id)
 		return err
 	})
@@ -61,7 +61,7 @@ func (s *Store) DeleteEntry(id int64) (hidden int, err error) {
 
 // RestoreEntry makes a deleted entry and its todos visible again.
 func (s *Store) RestoreEntry(id int64) (shown int, err error) {
-	err = s.transaction(true, func() error {
+	err = s.write("entry restore #"+strconv.FormatInt(id, 10), func() error {
 		row, err := s.Entry(id, true)
 		if err != nil {
 			return err

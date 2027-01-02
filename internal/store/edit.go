@@ -500,7 +500,7 @@ func (s *Store) finishEdit(e editing, at entryTime, text *string, lines linesRes
 // EditEntry updates an entry's text, time or zone, and the todos its lines create,
 // change or close.
 func (s *Store) EditEntry(cfg config.Config, id int64, edit EntryEdit) (out Edited, err error) {
-	err = s.transaction(true, func() error {
+	err = s.write("entry edit #"+strconv.FormatInt(id, 10), func() error {
 		out, err = s.editEntry(cfg, id, edit)
 		return err
 	})

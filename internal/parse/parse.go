@@ -51,6 +51,18 @@ func MatchTodo(line string) (TodoLine, bool) {
 	return TodoLine{}, false
 }
 
+var statusID = regexp.MustCompile(`(?i)^((?:` + s + `*[-*]` + s + `*)?(?:DONE|CLOSE|CANCELLED|CANCEL|BLOCKED|UNBLOCKED))\[` +
+	todoID + `\]`)
+
+// DropStatusID turns a closing or blocker line into plain text by removing the todo
+// ID it names, so that it no longer acts on a todo.
+func DropStatusID(line string) string {
+	if closing.MatchString(line) || blocker.MatchString(line) {
+		return statusID.ReplaceAllString(line, "$1")
+	}
+	return line
+}
+
 // Todo is a todo named by a line of an entry.
 type Todo struct {
 	Line int

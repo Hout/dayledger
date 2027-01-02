@@ -36,6 +36,7 @@ Type, save, wait for the IDs, type on. Messages and questions appear above the t
 | Read and search     | `list`, `search`                | Search button             |
 | Edit entry          | `entry edit`                    | edit the section          |
 | Delete entry        | `entry delete`                  | remove the section        |
+| Undo, redo          | `undo`, `redo`                  | -                         |
 | Restore entry       | `entry restore`                 | Search, deleted, Restore  |
 | Create todo         | `add "TODO: ..."`               | `TODO: ...` line          |
 | List todos          | `todos`                         | CLI                       |
@@ -271,6 +272,16 @@ dayledger plan --unfinished --apply   # end of day: move what is left
 **Page.** The Plan button shows the moves and applies them; the other options are in the CLI.
 
 ## Maintenance
+
+### Undo a change
+
+```sh
+dayledger undo --list
+dayledger undo
+dayledger redo
+```
+
+Ctrl-Z in an editor only undoes typing; `undo` reverts what was saved.
 
 ### Rename or merge a tag
 

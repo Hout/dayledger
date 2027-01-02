@@ -207,7 +207,7 @@ func (s *Store) RenameTags(old, updated string, merge, dryRun bool) (result TagR
 	if old == updated {
 		return result, errs.Inputf("The old and new tag are the same")
 	}
-	err = s.transaction(true, func() error {
+	err = s.write("tag rename #"+old+" #"+updated, func() error {
 		merges, err := s.checkRename(old, updated, merge)
 		if err != nil {
 			return err
