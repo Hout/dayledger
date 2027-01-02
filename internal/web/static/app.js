@@ -212,9 +212,15 @@ async function save(extra = {}) {
   }
 }
 
-// showHistory says on the buttons what they would do.
+// showHistory says on the buttons what they would do. Requests can overlap, and
+// only the answer to the newest counts: an older one would show a state from
+// before the change that the newer one already saw.
+let historyRequests = 0;
 async function showHistory() {
-  Object.assign(offered, await api("GET", "/history"));
+  const mine = ++historyRequests;
+  const answer = await api("GET", "/history");
+  if (mine !== historyRequests) return;
+  Object.assign(offered, answer);
   for (const [direction, label] of [
     ["undo", "Undo"],
     ["redo", "Redo"],
