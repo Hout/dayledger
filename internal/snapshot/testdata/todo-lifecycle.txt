@@ -183,7 +183,7 @@ error: Moving plan 2027-01-05 back by 1y gives 2026-01-05, which is in the past;
 
 === step 27 ["todo" "edit" "261228-1" "--status" "cancelled"]: exit 0
 --- stdout
-[261228-1] updated
+[261228-1] updated (logged as #3)
 
 --- stderr
 
@@ -204,8 +204,20 @@ error: Moving plan 2027-01-05 back by 1y gives 2026-01-05, which is in the past;
 
 --- stderr
 
-=== step 31 ["list"]: exit 0
+=== step 31 ["todo" "edit" "261228-3" "--status" "done"]: exit 0
 --- stdout
+[261228-3] updated (logged as #4)
+
+--- stderr
+
+=== step 32 ["list"]: exit 0
+--- stdout
+#4 2026-12-28 12:00 Europe/Amsterdam
+DONE[261228-3]: three changed #u
+
+#3 2026-12-28 12:00 Europe/Amsterdam
+CANCELLED[261228-1]: one
+
 #2 2026-12-28 12:00 Europe/Amsterdam
 DONE[261228-1]: called
 
@@ -255,12 +267,15 @@ data/dayledger.db -rw-------
 > SELECT * FROM entries ORDER BY id
 "12026-12-28T11:00:00ZEurope/Amsterdam2026-12-28TODO[261228-1]: one\nTODO[261228-2]: two\nTODO[261228-3]: three changed #u<nil>"
 "22026-12-28T11:00:00ZEurope/Amsterdam2026-12-28DONE[261228-1]: called<nil>"
+"32026-12-28T11:00:00ZEurope/Amsterdam2026-12-28CANCELLED[261228-1]: one<nil>"
+"42026-12-28T11:00:00ZEurope/Amsterdam2026-12-28DONE[261228-3]: three changed #u<nil>"
 > SELECT * FROM entry_tags ORDER BY entry_id, tag
 "1u"
+"4u"
 > SELECT * FROM todos ORDER BY id
 "261228-11 1onecancelled<nil>normal2026-12-28T11:00:00Z2026-12-30<nil>"
 "261228-21 2twoopen<nil>high2026-12-28T11:00:00Z<nil> <nil>"
-"261228-31 3three changed #uopen<nil>normal2026-12-28T11:00:00Z2027-01-05<nil>"
+"261228-31 3three changed #udone<nil>normal2026-12-28T11:00:00Z2027-01-05<nil>"
 > SELECT * FROM todo_tags ORDER BY todo_id, tag
 "261228-3u"
 > SELECT * FROM todo_events ORDER BY id
@@ -287,6 +302,7 @@ data/dayledger.db -rw-------
 "21261228-32026-12-28T11:00:00Zscheduled2027-01-042027-01-07postponed"
 "22261228-32026-12-28T11:00:00Zscheduled2027-01-072027-01-05advanced"
 "23261228-12026-12-28T11:00:00Zstatusopencancelled<nil>"
+"24261228-32026-12-28T11:00:00Zstatusopendone<nil>"
 > SELECT seq, kind, entity_id, op, fields FROM change_log ORDER BY seq
 "1entry1insert"
 "2todo261228-1insert"
@@ -309,6 +325,9 @@ data/dayledger.db -rw-------
 "19todo261228-3updatescheduled"
 "20todo261228-3updatescheduled"
 "21todo261228-1updatestatus"
+"22entry3insert"
+"23todo261228-3updatestatus"
+"24entry4insert"
 > SELECT one, length(epoch), pruned_through FROM change_meta
 "1 16 0"
 state drwxr-xr-x

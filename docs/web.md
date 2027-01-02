@@ -23,7 +23,7 @@ The page is served on `127.0.0.1` only.
 
 ## Buttons
 
-- **Open todos** (right): ✓ done, ✗ cancel, +1d and +1w move the planned day. Done writes the `DONE[…]` entry, like `todo edit --status done`.
+- **Open todos** (right): ✓ done, ✗ cancel, +1d and +1w move the planned day. ✓ and ✗ write a `DONE[…]: todo text` or `CANCELLED[…]: todo text` entry, like `todo edit --status`.
 - **Search**: text and `#tags`; "deleted" lists deleted entries, each with Restore.
 - **Plan**: shows what `plan` would move, with Apply to write it.
 - **Backup**: writes a backup to the default place and shows its path.

@@ -327,41 +327,55 @@ func (s *Store) applyTodoEdit(cfg config.Config, id string, edit TodoEdit) (bool
 	return len(c.events) > 0, nil
 }
 
-// EditTodo applies updates and appends history events. Completing a todo also
-// writes a DONE entry, if configured, whose ID is returned. Closing lines typed in
-// an entry do not come through here, as that entry records them.
+// closingKeyword is the line that records each closed status.
+var closingKeyword = map[string]string{"done": "DONE", "cancelled": "CANCELLED"}
+
+// EditTodo applies updates and appends history events. Completing or cancelling a
+// todo also writes a DONE or CANCELLED entry, whose ID is returned. Closing lines
+// typed in an entry do not come through here, as that entry records them.
 func (s *Store) EditTodo(cfg config.Config, id string, edit TodoEdit) (changed bool, logged int64, err error) {
 	if edit.Now.IsZero() {
 		edit.Now = clock.Now()
 	}
 	err = s.transaction(true, func() error {
-		completes := false
-		if edit.Status == "done" {
+		keyword := closingKeyword[edit.Status]
+		if keyword != "" {
 			row, err := s.Todo(id, false)
 			if err != nil {
 				return err
 			}
-			completes = row.Status != "done"
+			if row.Status == edit.Status {
+				keyword = ""
+			}
 		}
 		if changed, err = s.applyTodoEdit(cfg, id, edit); err != nil {
 			return err
 		}
-		if completes && cfg.DoneEntry {
-			logged, err = s.insertDoneEntry(cfg, id, edit.Note, edit.Now)
+		if keyword != "" {
+			logged, err = s.insertClosingEntry(cfg, keyword, id, edit.Note, edit.Now)
 		}
 		return err
 	})
 	return changed, logged, err
 }
 
-// insertDoneEntry writes the entry a typed closing line would make; the status is
-// already set.
-func (s *Store) insertDoneEntry(cfg config.Config, id string, note *string, now time.Time) (int64, error) {
-	body := "DONE[" + id + "]"
+// insertClosingEntry writes the entry a typed closing line would make, with the note
+// or else the todo text; the status is already set.
+func (s *Store) insertClosingEntry(cfg config.Config, keyword, id string, note *string, now time.Time) (int64, error) {
+	row, err := s.Todo(id, false)
+	if err != nil {
+		return 0, err
+	}
+	// Without a note the title tells which todo it was.
+	text := oneLine(row.Text)
 	if note != nil {
-		if text := oneLine(*note); text != "" {
-			body += ": " + text
+		if given := oneLine(*note); given != "" {
+			text = given
 		}
+	}
+	body := keyword + "[" + id + "]"
+	if text != "" {
+		body += ": " + text
 	}
 	entryID, err := s.insertBody(config.UTCISO(now), cfg.TZName, civil.Of(now.In(cfg.Zone)).String(), body)
 	if err != nil {

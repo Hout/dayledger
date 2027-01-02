@@ -13,7 +13,7 @@ Do not edit an accepted ADR's decision. Write a new ADR that supersedes it, and 
 | [005](005-soft-delete-and-append-only-history.md)   | Soft-delete entries; append-only todo history                 |
 | [006](006-todo-id-format.md)                        | Todo IDs `YYMMDD-N`, entry IDs `#N`                           |
 | [007](007-todo-text-is-canonical.md)                | `todos.text` is canonical; entry body is a snapshot           |
-| [008](008-status-lines-act-once.md)                 | Closing lines act once; completion writes a `DONE` entry      |
+| [008](008-status-lines-act-once.md)                 | Closing lines act once; closing writes an entry               |
 | [009](009-blocked-as-reason.md)                     | Blocked is a nullable reason on an open todo                  |
 | [010](010-planned-day-and-working-days.md)          | Planned day separate from due date; working days              |
 | [011](011-relative-dates-count-from-saving.md)      | Relative dates count from the day of saving                   |

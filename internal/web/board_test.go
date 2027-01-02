@@ -52,7 +52,7 @@ func TestChangeTodoStatus(t *testing.T) {
 	if left := groups(t, h); len(left["later"])+len(left["today"]) != 0 {
 		t.Errorf("a done todo is still open: %v", left)
 	}
-	if !strings.Contains(h.dayText(), "DONE[270101-1]") {
+	if !strings.Contains(h.dayText(), "DONE[270101-1]: finish me") {
 		t.Errorf("no DONE entry in the day:\n%s", h.dayText())
 	}
 	got = h.send("PATCH", "/api/v1/todos/270101-1", map[string]any{"status": "open"}, nil)

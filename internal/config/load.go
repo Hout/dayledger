@@ -92,13 +92,6 @@ func (c *Config) loadTodos(todos map[string]any) error {
 	if err := c.loadWorkingDays(todos); err != nil {
 		return err
 	}
-	if value, ok := todos["done_entry"]; ok {
-		done, isBool := value.(bool)
-		if !isBool {
-			return errs.Configf("todos.done_entry must be true or false")
-		}
-		c.DoneEntry = done
-	}
 	return c.loadHolidays(todos)
 }
 
@@ -124,7 +117,7 @@ var knownKeys = map[string][]string{
 	"format": {"date", "datetime", "timezone"},
 	"todos": {
 		"default_priority", "default_due_working_days", "default_plan_working_days",
-		"max_per_workday", "done_entry", "working_days", "holidays",
+		"max_per_workday", "working_days", "holidays",
 	},
 }
 
