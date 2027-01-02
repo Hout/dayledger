@@ -568,7 +568,8 @@ async function openTodo(todo) {
   const turn = ++turns;
   await waitIdle();
   if (turn !== turns) return;
-  const find = () => findTodo(state.editor.text(), todo.id, todo.entry_id);
+  const find = () =>
+    findTodo(state.editor.text(), todo.id, todo.entry_id, todo.text);
   const messages = [];
   let found = find();
   if (found?.kind !== "line" && todo.local_date !== state.date) {
@@ -577,7 +578,7 @@ async function openTodo(todo) {
     messages.push($("state").textContent);
     found = find();
   }
-  if (found) state.editor.goTo(found.at);
+  if (found) state.editor.goTo(found.at, found.pad);
   focusText();
   messages.push(
     !found

@@ -106,9 +106,11 @@ export function createEditor(
       });
     },
     // goTo puts the cursor at a position, in the middle of the view, and marks
-    // its line for a moment.
-    goTo(at) {
+    // its line for a moment. With `pad` a space goes behind the cursor, so that
+    // what is typed stays apart from the text after it.
+    goTo(at, pad = false) {
       view.dispatch({
+        changes: pad ? { from: at, insert: " " } : undefined,
         selection: { anchor: at },
         effects: [
           EditorView.scrollIntoView(at, { y: "center" }),

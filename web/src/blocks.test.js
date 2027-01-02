@@ -323,3 +323,70 @@ test("without its line, a todo is at its closing line or its entry", () => {
   assert.deepEqual(landing(text, "270101-2", 1), ["entry", "## 09:00 #1|"]);
   assert.equal(landing(text, "270101-1", 9), null);
 });
+
+// typed is the TODO line after typing "X" where findTodo points, as the editor
+// does: with a space after the cursor when the result asks for one.
+function typed(body, id, known) {
+  const text = join("# d", entry("09:00", 1, body));
+  const found = findTodo(text, id, 1, known);
+  const at = found.at;
+  const out = text.slice(0, at) + "X" + (found.pad ? " " : "") + text.slice(at);
+  return out.split("\n").find((line) => line.includes("X"));
+}
+
+test("a todo's fields may be mixed with tags at the end of its line", () => {
+  assert.equal(
+    typed("TODO[270101-1]: call due:2027-01-05 #work", "270101-1"),
+    "TODO[270101-1]: callX due:2027-01-05 #work",
+  );
+  assert.equal(
+    typed(
+      "TODO[270101-1]: call #car due:2027-01-05 #work prio:high",
+      "270101-1",
+    ),
+    "TODO[270101-1]: call #carX due:2027-01-05 #work prio:high",
+  );
+  // Tags alone are text.
+  assert.equal(
+    typed("TODO[270101-1]: call #work", "270101-1"),
+    "TODO[270101-1]: call #workX",
+  );
+  // A word that is not a tag ends the run.
+  assert.equal(
+    typed("TODO[270101-1]: call due:2027-01-05 now", "270101-1"),
+    "TODO[270101-1]: call due:2027-01-05 nowX",
+  );
+});
+
+test("a TODO marker needs a space after its colon", () => {
+  const text = join("# d", entry("09:00", 1, "TODO[270101-1]:example"));
+  assert.equal(findTodo(text, "270101-1", 1).kind, "entry");
+});
+
+test("the todo's own text tells its words from its fields", () => {
+  const line = "TODO[270101-1]: set due:soon due:2027-01-05";
+  assert.equal(
+    typed(line, "270101-1", "set due:soon"),
+    "TODO[270101-1]: set due:soonX due:2027-01-05",
+  );
+  // Text that does not start the line is not trusted.
+  assert.equal(
+    typed(line, "270101-1", "other"),
+    "TODO[270101-1]: setX due:soon due:2027-01-05",
+  );
+  assert.equal(
+    typed("TODO[270101-1]: a due:x", "270101-1", "a due:x"),
+    "TODO[270101-1]: a due:xX",
+  );
+});
+
+test("typing on a line of fields only keeps a space on both sides", () => {
+  assert.equal(
+    typed("TODO[270101-1]: due:2027-01-05", "270101-1"),
+    "TODO[270101-1]: X due:2027-01-05",
+  );
+  assert.equal(
+    typed("TODO[270101-1]: plain", "270101-1"),
+    "TODO[270101-1]: plainX",
+  );
+});
