@@ -457,7 +457,7 @@ async function load(which = "today") {
       todos: () => state.todos,
     });
   } else {
-    state.editor.replace(draft ? draft.text : view.text);
+    state.editor.open(draft ? draft.text : view.text);
   }
   $("title").textContent = view.date;
   showBoard().catch((error) => say(error.message));

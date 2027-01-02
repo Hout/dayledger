@@ -18,16 +18,15 @@ export { diffChanges, arrange, sameContent, latest };
 // createEditor puts the day document in `parent`.
 //   onChange()   called after every change of the text
 //   onSave()     called for Mod-s
-// It returns { text(), replace(text), begin(), view }.
+// It returns { view, text(), open(text), begin(), apply(), end() }.
 export function createEditor(
   parent,
   { text, onChange, onSave, todos = () => [] },
 ) {
   let tracker = null;
-  const view = new EditorView({
-    parent,
-    state: EditorState.create({
-      doc: text,
+  const fresh = (doc) =>
+    EditorState.create({
+      doc,
       extensions: [
         history(),
         autocompletion({ override: [closing(todos)], icons: false }),
@@ -57,8 +56,8 @@ export function createEditor(
           onChange();
         }),
       ],
-    }),
-  });
+    });
+  const view = new EditorView({ parent, state: fresh(text) });
 
   // followBlock puts the cursor back in its entry when the server moved the
   // entry, which the changes map to a place in another entry.
@@ -78,12 +77,11 @@ export function createEditor(
   return {
     view,
     text: () => view.state.doc.toString(),
-    // replace swaps the whole text, as a fresh start; it can not be undone.
-    replace(next) {
-      view.dispatch({
-        changes: { from: 0, to: view.state.doc.length, insert: next },
-        annotations: Transaction.addToHistory.of(false),
-      });
+    // open shows another text as a fresh start, without the undo history of the
+    // last one: that would put text of one day into another.
+    open(next) {
+      tracker = null;
+      view.setState(fresh(next));
     },
     // begin notes the text now; what is typed after that is kept by apply.
     begin() {
