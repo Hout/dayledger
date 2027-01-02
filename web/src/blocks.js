@@ -3,6 +3,8 @@
 // heading. The server keeps entries in time order and in groups, which can move
 // the one just typed.
 
+import { TAG_WORD } from "./tags.js";
+
 const isHeader = (line) => /^(#{1,2} |### \d{1,2}:\d{2})/.test(line);
 
 export function blocksOf(text) {
@@ -122,7 +124,6 @@ export function resolve(text, where) {
 
 const BULLET = String.raw`^(?:\s*[-*]\s*)?`;
 const FIELD = /^(?:due|plan|prio|priority):\S+$/i;
-const TAG = /^#[\w-]+$/;
 
 // textEnd is where the text of a todo ends in what follows its marker, and
 // whether a space must follow a cursor there. Fields are the words at the end
@@ -131,20 +132,25 @@ const TAG = /^#[\w-]+$/;
 // is text and what is not, when the line starts with it.
 function textEnd(rest, known) {
   const lead = rest.length - rest.trimStart().length;
-  if (known && rest.startsWith(known, lead)) {
-    const end = lead + known.length;
-    if (end === rest.length || /\s/.test(rest[end])) return { end };
-  }
   const words = [...rest.matchAll(/\S+/g)];
   let first = -1;
   for (let i = words.length - 1; i >= 0; i--) {
     if (FIELD.test(words[i][0])) first = i;
-    else if (!TAG.test(words[i][0])) break;
+    else if (!TAG_WORD.test(words[i][0])) break;
   }
-  if (first < 0) return { end: rest.length };
-  if (first === 0) return { end: Math.min(lead, 1), pad: true };
-  const before = words[first - 1];
-  return { end: before.index + before[0].length };
+  let found = { end: rest.length };
+  if (first === 0) found = { end: Math.min(lead, 1), pad: true };
+  else if (first > 0) {
+    const before = words[first - 1];
+    found = { end: before.index + before[0].length };
+  }
+  // The known text is a lower bound: words typed after it are text too.
+  if (known && rest.startsWith(known, lead)) {
+    const end = lead + known.length;
+    if ((end === rest.length || /\s/.test(rest[end])) && end >= found.end)
+      return { end };
+  }
+  return found;
 }
 
 // findTodo is where to edit a todo in a text, or null. Its entry comes first.

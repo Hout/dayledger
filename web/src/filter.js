@@ -1,3 +1,5 @@
+import { TAG_WORD } from "./tags.js";
+
 // parseFilter turns what is typed in the filter field into the parameters of
 // GET /entries. `#tag` words are tags, `is:untagged` and `is:deleted` are
 // switches, and the rest is the text. Matching itself stays on the server.
@@ -10,7 +12,7 @@ export function parseFilter(input) {
     const lower = word.toLowerCase();
     if (lower === "is:untagged") untagged = true;
     else if (lower === "is:deleted") deleted = true;
-    else if (/^#[\w-]+$/.test(word)) tags.push(word.slice(1));
+    else if (TAG_WORD.test(word)) tags.push(word.slice(1));
     else words.push(word);
   }
   const text = words.join(" ");

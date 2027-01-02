@@ -358,6 +358,34 @@ test("a todo's fields may be mixed with tags at the end of its line", () => {
   );
 });
 
+test("a Unicode tag is part of the run of fields at the end", () => {
+  assert.equal(
+    typed("TODO[270101-1]: phone due:2027-01-05 #café", "270101-1"),
+    "TODO[270101-1]: phoneX due:2027-01-05 #café",
+  );
+  assert.equal(
+    typed("TODO[270101-1]: phone #日本 due:2027-01-05", "270101-1"),
+    "TODO[270101-1]: phone #日本X due:2027-01-05",
+  );
+});
+
+test("words typed after the known text stay inside the text", () => {
+  assert.equal(
+    typed("TODO[270101-1]: call Alice due:2027-01-05", "270101-1", "call"),
+    "TODO[270101-1]: call AliceX due:2027-01-05",
+  );
+  // Fields that are literal in the stored text stay text.
+  assert.equal(
+    typed("TODO[270101-1]: call due:soon", "270101-1", "call due:soon"),
+    "TODO[270101-1]: call due:soonX",
+  );
+  // A line cut short of the known text ends where its own text ends.
+  assert.equal(
+    typed("TODO[270101-1]: call due:2027-01-05", "270101-1", "call Alice"),
+    "TODO[270101-1]: callX due:2027-01-05",
+  );
+});
+
 test("a TODO marker needs a space after its colon", () => {
   const text = join("# d", entry("09:00", 1, "TODO[270101-1]:example"));
   assert.equal(findTodo(text, "270101-1", 1).kind, "entry");

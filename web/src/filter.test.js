@@ -37,3 +37,12 @@ test("is:deleted stands alone", () => {
   assert.notEqual(parseFilter("is:deleted #a").error, "");
   assert.notEqual(parseFilter("bus is:deleted").error, "");
 });
+
+test("tags may hold any letter or number, as on the server", () => {
+  assert.deepEqual(pairs(parseFilter("#café #日本 #a_b-2")), [
+    ["tag", "café"],
+    ["tag", "日本"],
+    ["tag", "a_b-2"],
+  ]);
+  assert.deepEqual(pairs(parseFilter("#a#b")), [["q", "#a#b"]]);
+});
