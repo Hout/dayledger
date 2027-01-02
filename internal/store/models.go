@@ -34,6 +34,8 @@ type Todo struct {
 	// CompletedAt is set in the completed list, BlockedSince in the blocked one.
 	CompletedAt  string
 	BlockedSince string
+	// LocalDate is the day of the todo's entry, set by ListTodos only.
+	LocalDate string
 }
 
 // Event is a row of a todo's history.

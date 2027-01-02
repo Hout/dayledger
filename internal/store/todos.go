@@ -181,14 +181,14 @@ func (s *Store) ListTodos(q TodoQuery) ([]Todo, error) {
 	if q.Completed {
 		completed, order = "coalesce("+completedAt+", '')", "completed_at DESC, t.id"
 	}
-	columns += ", " + since + " AS blocked_since, " + completed + " AS completed_at"
+	columns += ", " + since + " AS blocked_since, " + completed + " AS completed_at, e.local_date"
 	limit := q.Limit
 	if limit == 0 {
 		limit = -1
 	}
 	return query(s, func(scan func(...any) error) (Todo, error) {
 		var t Todo
-		err := scan(todoFields(&t, &t.BlockedSince, &t.CompletedAt)...)
+		err := scan(todoFields(&t, &t.BlockedSince, &t.CompletedAt, &t.LocalDate)...)
 		return t, err
 	}, "SELECT "+columns+" FROM todos t JOIN entries e ON e.id = t.entry_id WHERE "+f.where()+
 		" ORDER BY "+order+" LIMIT ?", append(f.args, limit)...)

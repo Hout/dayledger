@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   arrange,
   blocksOf,
+  findTodo,
   locate,
   resolve,
   sameBlock,
@@ -251,4 +252,169 @@ test("a cursor does not move to another entry with the same time", () => {
   const where = locate(before, before.indexOf("one") + 1);
   assert.equal(where.id, "1");
   assert.equal(resolve(after, where), null);
+});
+
+// landing is the line findTodo points into, with | at the cursor.
+function landing(text, id, entryID) {
+  const found = findTodo(text, id, entryID);
+  if (!found) return null;
+  const from = text.lastIndexOf("\n", found.at - 1) + 1;
+  const end = text.indexOf("\n", found.at);
+  return [
+    found.kind,
+    text.slice(from, found.at) +
+      "|" +
+      text.slice(found.at, end < 0 ? undefined : end),
+  ];
+}
+
+test("a todo is found by its whole ID, at the end of its text", () => {
+  const body = [
+    "see TODO[270101-1]: in prose",
+    "TODO[270101-10]: ten",
+    "DONE[270101-1]: earlier",
+    "- todo[270101-1]: call #car due:2027-01-05 prio:high",
+    "TODO[270101-2]: ends due: soon",
+    "TODO[270101-3]: due:2027-01-05",
+    "TODO[270101-4]:",
+  ].join("\n");
+  const text = join("# d", entry("09:00", 1, body));
+  assert.deepEqual(landing(text, "270101-1", 1), [
+    "line",
+    "- todo[270101-1]: call #car| due:2027-01-05 prio:high",
+  ]);
+  assert.deepEqual(landing(text, "270101-10", 1), [
+    "line",
+    "TODO[270101-10]: ten|",
+  ]);
+  // "due:" without a value is text.
+  assert.deepEqual(landing(text, "270101-2", 1), [
+    "line",
+    "TODO[270101-2]: ends due: soon|",
+  ]);
+  assert.deepEqual(landing(text, "270101-3", 1), [
+    "line",
+    "TODO[270101-3]: |due:2027-01-05",
+  ]);
+  assert.deepEqual(landing(text, "270101-4", 1), ["line", "TODO[270101-4]:|"]);
+});
+
+test("a todo is found under a subject and in a second day", () => {
+  const text = join(
+    "# 2027-01-01",
+    "## Home",
+    under("09:00", 1, "TODO[270101-1]: one"),
+    "# 2027-01-02",
+    entry("00:10", 2, "TODO[270102-1]: two"),
+  );
+  assert.equal(landing(text, "270101-1", 1)[1], "TODO[270101-1]: one|");
+  assert.equal(landing(text, "270102-1", 2)[1], "TODO[270102-1]: two|");
+});
+
+test("without its line, a todo is at its closing line or its entry", () => {
+  const closed = entry("09:00", 1, "text\n- DONE[270101-1]: paid");
+  const other = entry("10:00", 2, "CANCELLED[270101-2]: no");
+  const text = join("# d", closed, other);
+  assert.deepEqual(landing(text, "270101-1", 1), [
+    "closed",
+    "- DONE[270101-1]: paid|",
+  ]);
+  // A closing line in another entry is not where the todo is.
+  assert.deepEqual(landing(text, "270101-2", 1), ["entry", "## 09:00 #1|"]);
+  assert.equal(landing(text, "270101-1", 9), null);
+});
+
+// typed is the TODO line after typing "X" where findTodo points, as the editor
+// does: with a space after the cursor when the result asks for one.
+function typed(body, id, known) {
+  const text = join("# d", entry("09:00", 1, body));
+  const found = findTodo(text, id, 1, known);
+  const at = found.at;
+  const out = text.slice(0, at) + "X" + (found.pad ? " " : "") + text.slice(at);
+  return out.split("\n").find((line) => line.includes("X"));
+}
+
+test("a todo's fields may be mixed with tags at the end of its line", () => {
+  assert.equal(
+    typed("TODO[270101-1]: call due:2027-01-05 #work", "270101-1"),
+    "TODO[270101-1]: callX due:2027-01-05 #work",
+  );
+  assert.equal(
+    typed(
+      "TODO[270101-1]: call #car due:2027-01-05 #work prio:high",
+      "270101-1",
+    ),
+    "TODO[270101-1]: call #carX due:2027-01-05 #work prio:high",
+  );
+  // Tags alone are text.
+  assert.equal(
+    typed("TODO[270101-1]: call #work", "270101-1"),
+    "TODO[270101-1]: call #workX",
+  );
+  // A word that is not a tag ends the run.
+  assert.equal(
+    typed("TODO[270101-1]: call due:2027-01-05 now", "270101-1"),
+    "TODO[270101-1]: call due:2027-01-05 nowX",
+  );
+});
+
+test("a Unicode tag is part of the run of fields at the end", () => {
+  assert.equal(
+    typed("TODO[270101-1]: phone due:2027-01-05 #café", "270101-1"),
+    "TODO[270101-1]: phoneX due:2027-01-05 #café",
+  );
+  assert.equal(
+    typed("TODO[270101-1]: phone #日本 due:2027-01-05", "270101-1"),
+    "TODO[270101-1]: phone #日本X due:2027-01-05",
+  );
+});
+
+test("words typed after the known text stay inside the text", () => {
+  assert.equal(
+    typed("TODO[270101-1]: call Alice due:2027-01-05", "270101-1", "call"),
+    "TODO[270101-1]: call AliceX due:2027-01-05",
+  );
+  // Fields that are literal in the stored text stay text.
+  assert.equal(
+    typed("TODO[270101-1]: call due:soon", "270101-1", "call due:soon"),
+    "TODO[270101-1]: call due:soonX",
+  );
+  // A line cut short of the known text ends where its own text ends.
+  assert.equal(
+    typed("TODO[270101-1]: call due:2027-01-05", "270101-1", "call Alice"),
+    "TODO[270101-1]: callX due:2027-01-05",
+  );
+});
+
+test("a TODO marker needs a space after its colon", () => {
+  const text = join("# d", entry("09:00", 1, "TODO[270101-1]:example"));
+  assert.equal(findTodo(text, "270101-1", 1).kind, "entry");
+});
+
+test("the todo's own text tells its words from its fields", () => {
+  const line = "TODO[270101-1]: set due:soon due:2027-01-05";
+  assert.equal(
+    typed(line, "270101-1", "set due:soon"),
+    "TODO[270101-1]: set due:soonX due:2027-01-05",
+  );
+  // Text that does not start the line is not trusted.
+  assert.equal(
+    typed(line, "270101-1", "other"),
+    "TODO[270101-1]: setX due:soon due:2027-01-05",
+  );
+  assert.equal(
+    typed("TODO[270101-1]: a due:x", "270101-1", "a due:x"),
+    "TODO[270101-1]: a due:xX",
+  );
+});
+
+test("typing on a line of fields only keeps a space on both sides", () => {
+  assert.equal(
+    typed("TODO[270101-1]: due:2027-01-05", "270101-1"),
+    "TODO[270101-1]: X due:2027-01-05",
+  );
+  assert.equal(
+    typed("TODO[270101-1]: plain", "270101-1"),
+    "TODO[270101-1]: plainX",
+  );
 });

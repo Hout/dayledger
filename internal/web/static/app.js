@@ -1,7 +1,14 @@
-import { createEditor, latest, sameContent } from "/editor.js";
+import {
+  createEditor,
+  findTodo,
+  latest,
+  parseFilter,
+  sameContent,
+} from "/editor.js";
 
 const $ = (id) => document.getElementById(id);
 const DRAFT_DELAY = 800;
+const FILTER_DELAY = 250;
 
 // The token arrives in the address fragment; keep it for this tab only.
 if (location.hash.startsWith("#token=")) {
@@ -124,7 +131,8 @@ function typed() {
 async function keepDraft() {
   try {
     await api("PUT", `/days/${state.date}/draft`, {
-      text: state.editor.text(),
+      // With nothing unsaved this drops a draft from before the last save.
+      text: dirty() ? state.editor.text() : state.base,
       base: state.base,
     });
     return true;
@@ -141,6 +149,7 @@ function conflictParts(details) {
   ]);
 }
 
+// sync reports whether the text is up to date with what is stored.
 async function sync(extra = {}, recovered = false) {
   const mark = state.editor.begin();
   try {
@@ -152,6 +161,7 @@ async function sync(extra = {}, recovered = false) {
     });
     state.editor.apply(mark, answer.text);
     state.base = answer.base;
+    return true;
   } catch (error) {
     state.editor.end(mark);
     if (error.code === "conflict") {
@@ -160,9 +170,10 @@ async function sync(extra = {}, recovered = false) {
         ["Keep mine", () => exclusive(() => sync({ mine: true }))],
         ["Take theirs", () => exclusive(() => sync({ take: ids }))],
       ]);
-      return;
+      return false;
     }
     say(error.message);
+    return false;
   }
 }
 
@@ -277,8 +288,12 @@ async function showBoard() {
 
 function todoItem(todo) {
   const item = document.createElement("li");
-  const text = document.createElement("span");
-  text.textContent = todo.text;
+  const text = document.createElement("button");
+  text.type = "button";
+  text.className = "open";
+  text.textContent = todo.text || todo.id;
+  text.title = "Edit in " + todo.local_date;
+  text.addEventListener("click", () => openTodo(todo));
   const meta = document.createElement("span");
   meta.className = "meta";
   meta.textContent = [
@@ -361,34 +376,56 @@ async function makeBackup() {
   }
 }
 
-function toggleSearch() {
-  const open = $("search").hidden;
-  $("search").hidden = !open;
-  $("board").hidden = open;
-  $("find").setAttribute("aria-pressed", String(open));
-  if (open) $("searchText").focus();
+// The filter field decides what the side pane shows: the open todos while it
+// is empty, else the entries it finds. Matching is done by the server.
+let filterTimer = 0;
+let filterRun = 0;
+
+function showResults(shown) {
+  $("search").hidden = !shown;
+  $("board").hidden = shown;
 }
 
-async function search(event) {
-  event.preventDefault();
-  const params = new URLSearchParams();
-  if ($("searchText").value) params.set("q", $("searchText").value);
-  if ($("searchDeleted").checked) {
-    params.set("deleted", "1");
-  } else {
-    for (const tag of $("searchTags").value.split(/\s+/).filter(Boolean))
-      params.append("tag", tag);
+function filterChanged() {
+  clearTimeout(filterTimer);
+  filterTimer = setTimeout(runFilter, FILTER_DELAY);
+}
+
+async function runFilter() {
+  clearTimeout(filterTimer);
+  const run = ++filterRun;
+  const filter = parseFilter($("filter").value);
+  showResults(!filter.empty);
+  if (filter.empty) return;
+  const list = $("results");
+  const count = $("count");
+  if (filter.error) {
+    list.replaceChildren();
+    count.textContent = filter.error;
+    return;
   }
   try {
-    const found = await api("GET", "/entries?" + params);
-    const list = $("results");
+    const found = await api("GET", "/entries?" + filter.params);
+    if (run !== filterRun) return; // a newer filter is on its way
     list.replaceChildren();
     for (const entry of found.entries) list.append(resultItem(entry));
-    if (found.entries.length === 0) list.textContent = "Nothing found.";
-    if (found.more) say("showing the newest " + found.entries.length);
+    const n = found.entries.length;
+    count.textContent =
+      n === 0
+        ? "Nothing found."
+        : found.more
+          ? `newest ${n}`
+          : `${n} ${n === 1 ? "entry" : "entries"}`;
   } catch (error) {
-    say(error.message);
+    if (run !== filterRun) return;
+    list.replaceChildren();
+    count.textContent = error.message;
   }
+}
+
+function clearFilter() {
+  $("filter").value = "";
+  runFilter();
 }
 
 function resultItem(entry) {
@@ -406,6 +443,13 @@ function resultItem(entry) {
   const body = document.createElement("pre");
   body.textContent = entry.body;
   item.append(meta, body);
+  if (!entry.deleted_at) {
+    const open = document.createElement("button");
+    open.type = "button";
+    open.textContent = "Open day";
+    open.addEventListener("click", () => show(entry.local_date));
+    item.append(open);
+  }
   if (entry.deleted_at) {
     const button = document.createElement("button");
     button.type = "button";
@@ -441,8 +485,11 @@ async function changeTodo(id, change) {
   showBoard().catch(() => {});
 }
 
-async function load(which = "today") {
-  const view = await api("GET", "/days/" + which);
+async function load() {
+  await openDay(await api("GET", "/days/today"));
+}
+
+async function openDay(view) {
   state.date = view.date;
   state.today = view.stamp.split(".").pop();
   $("day").value = view.date;
@@ -457,15 +504,14 @@ async function load(which = "today") {
       todos: () => state.todos,
     });
   } else {
-    state.editor.replace(draft ? draft.text : view.text);
+    state.editor.open(draft ? draft.text : view.text, places.get(view.date));
   }
   $("title").textContent = view.date;
   showBoard().catch((error) => say(error.message));
   if (draft) {
     // The draft started from an older version: bring it up to date.
     state.base = draft.base;
-    await sync({}, true);
-    say("draft restored");
+    if (await sync({}, true)) say("draft restored");
   }
   refresh();
 }
@@ -483,8 +529,9 @@ async function follow() {
         const newDay = today !== state.today && state.date === state.today;
         state.stamp = stamp;
         showBoard().catch(() => {});
+        if (!parseFilter($("filter").value).empty) runFilter();
         if (newDay && !dirty()) {
-          await exclusive(() => load());
+          await exclusive(() => turnTo("today"));
         } else {
           await waitIdle();
           await exclusive(() => sync());
@@ -500,29 +547,122 @@ async function waitIdle() {
   while (state.busy) await new Promise((resolve) => setTimeout(resolve, 50));
 }
 
-// show opens another day; what is typed stays as a draft on the server.
-async function show(which) {
-  if (!which || which === state.date) return;
-  if (state.busy) return void ($("day").value = state.date);
+// turnTo leaves the day for another; what is typed stays as a draft on the server.
+async function turnTo(which) {
+  const view = await api("GET", "/days/" + which);
+  // The draft goes last, and again if more was typed meanwhile, so that nothing
+  // typed while the other day was on its way is lost.
+  let kept;
+  do {
+    clearTimeout(draftTimer);
+    kept = state.editor.text();
+    if (!(await keepDraft()) && dirty())
+      throw new Error("cannot keep the unsaved text; save it first");
+  } while (state.editor.text() !== kept);
   clearTimeout(draftTimer);
-  if (dirty() && !(await keepDraft())) {
-    say("cannot keep the unsaved text; save it first");
-    $("day").value = state.date;
-    return;
-  }
+  places.set(state.date, state.editor.place());
   clearBanner();
+  say("");
+  await openDay(view);
+}
+
+const places = new Map(); // where the cursor was, by day
+let turns = 0; // counts requests to go somewhere; the newest one wins
+
+// show opens a day, once a running save or sync is done. It reports whether the
+// day is shown, and not replaced by a newer request.
+async function show(which) {
+  const turn = ++turns;
+  if (!which || !state.editor) return false;
   try {
-    await exclusive(() => load(which));
+    for (;;) {
+      await waitIdle();
+      if (turn !== turns) return false;
+      if (which === state.date) break;
+      if (await exclusive(() => turnTo(which))) break;
+    }
   } catch (error) {
     say(error.message);
-    $("day").value = state.date;
   }
+  if (turn !== turns) return false;
+  $("day").value = state.date;
+  return which === state.date;
+}
+
+// focusText is for after a jump: an open question keeps the focus.
+function focusText() {
+  if ($("banner").hidden) state.editor.focus();
+  else $("banner").querySelector("button")?.focus();
+}
+
+async function showToday() {
+  // The stamp knows of midnight, also while an older day is shown.
+  if (await show(state.stamp.split(".").pop())) focusText();
+}
+
+// openTodo puts the cursor in the line of a todo, in the text of its day.
+async function openTodo(todo) {
+  const turn = ++turns;
+  await waitIdle();
+  if (turn !== turns) return;
+  const find = () =>
+    findTodo(state.editor.text(), todo.id, todo.entry_id, todo.text);
+  const messages = [];
+  let found = find();
+  if (found?.kind !== "line" && todo.local_date !== state.date) {
+    if (!(await show(todo.local_date))) return;
+    // What opening the day had to say, such as a restored draft.
+    messages.push($("state").textContent);
+    found = find();
+  }
+  if (found) state.editor.goTo(found.at, found.pad);
+  focusText();
+  messages.push(
+    !found
+      ? `${todo.id} is not in the text of ${todo.local_date}`
+      : found.kind === "line"
+        ? `${todo.local_date}: ${todo.id}`
+        : `no TODO line for ${todo.id} here; this is its entry`,
+  );
+  say(messages.filter(Boolean).join(" · "));
 }
 
 $("day").addEventListener("change", () => show($("day").value));
-$("today").addEventListener("click", () => show(state.today));
-$("find").addEventListener("click", toggleSearch);
-$("searchForm").addEventListener("submit", search);
+$("today").addEventListener("click", showToday);
+$("filter").addEventListener("input", filterChanged);
+$("filter").addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    runFilter();
+  } else if (event.key === "Escape") {
+    event.preventDefault();
+    clearFilter();
+    state.editor?.focus();
+  }
+});
+addEventListener("keydown", (event) => {
+  const field = $("filter");
+  // Find, as in the browser: ⌘F on a Mac, Ctrl+F elsewhere (Ctrl+F moves the
+  // cursor right in text on a Mac, so it stays alone there).
+  const mac = /mac|iphone|ipad/i.test(navigator.platform);
+  const find = mac ? event.metaKey && !event.ctrlKey : event.ctrlKey;
+  if (find && !event.altKey && event.key.toLowerCase() === "f") {
+    event.preventDefault();
+    field.focus();
+    field.select();
+    return;
+  }
+  const target = event.target;
+  const typing =
+    target instanceof HTMLInputElement ||
+    target instanceof HTMLTextAreaElement ||
+    target.isContentEditable;
+  if (event.key === "/" && !typing && !event.metaKey && !event.ctrlKey) {
+    event.preventDefault();
+    field.focus();
+    field.select();
+  }
+});
 $("plan").addEventListener("click", showPlan);
 $("backup").addEventListener("click", makeBackup);
 $("undo").addEventListener("click", () => exclusive(() => step("undo")));

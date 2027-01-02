@@ -12,35 +12,29 @@
       <h1 id="title">dayledger</h1>
       <input id="day" type="date" aria-label="Day" />
       <button id="today" type="button">Today</button>
+      <input
+        id="filter"
+        type="search"
+        placeholder="Filter: text #tag is:untagged is:deleted  (⌘F)"
+        aria-label="Filter entries"
+        autocomplete="off"
+        spellcheck="false"
+      />
       <span id="state" role="status" aria-live="polite"></span>
-      <button id="undo" type="button" disabled>Undo</button>
-      <button id="redo" type="button" disabled>Redo</button>
-      <button id="find" type="button" aria-pressed="false">Search</button>
-      <button id="plan" type="button">Plan</button>
-      <button id="backup" type="button">Backup</button>
-      <button id="save" type="button" disabled>Save (⌘S)</button>
+      <div id="tools">
+        <button id="undo" type="button" disabled>Undo</button>
+        <button id="redo" type="button" disabled>Redo</button>
+        <button id="plan" type="button">Plan</button>
+        <button id="backup" type="button">Backup</button>
+        <button id="save" type="button" disabled>Save (⌘S)</button>
+      </div>
     </header>
     <div id="banner" hidden></div>
     <div id="panes">
       <main id="editor"></main>
       <aside id="board" aria-label="Open todos"></aside>
       <aside id="search" aria-label="Search" hidden>
-        <form id="searchForm">
-          <input
-            id="searchText"
-            type="search"
-            placeholder="text"
-            aria-label="Text"
-          />
-          <input
-            id="searchTags"
-            type="text"
-            placeholder="#tags"
-            aria-label="Tags"
-          />
-          <label><input id="searchDeleted" type="checkbox" /> deleted</label>
-          <button type="submit">Find</button>
-        </form>
+        <p id="count" role="status"></p>
         <ul id="results"></ul>
       </aside>
     </div>

@@ -3,6 +3,8 @@
 // heading. The server keeps entries in time order and in groups, which can move
 // the one just typed.
 
+import { TAG_WORD } from "./tags.js";
+
 const isHeader = (line) => /^(#{1,2} |### \d{1,2}:\d{2})/.test(line);
 
 export function blocksOf(text) {
@@ -118,6 +120,73 @@ export function resolve(text, where) {
   const line = Math.min(where.line, lines.length - 1);
   const before = lines.slice(0, line).reduce((n, l) => n + l.length + 1, 0);
   return block.start + before + Math.min(where.col, lines[line].length);
+}
+
+const BULLET = String.raw`^(?:\s*[-*]\s*)?`;
+const FIELD = /^(?:due|plan|prio|priority):\S+$/i;
+
+// textEnd is where the text of a todo ends in what follows its marker, and
+// whether a space must follow a cursor there. Fields are the words at the end
+// that are due:, plan: or prio: values, mixed with tags; the text ends before
+// the first of them. `known` is the text as the todo has it: it settles what
+// is text and what is not, when the line starts with it.
+function textEnd(rest, known) {
+  const lead = rest.length - rest.trimStart().length;
+  const words = [...rest.matchAll(/\S+/g)];
+  let first = -1;
+  for (let i = words.length - 1; i >= 0; i--) {
+    if (FIELD.test(words[i][0])) first = i;
+    else if (!TAG_WORD.test(words[i][0])) break;
+  }
+  let found = { end: rest.length };
+  if (first === 0) found = { end: Math.min(lead, 1), pad: true };
+  else if (first > 0) {
+    const before = words[first - 1];
+    found = { end: before.index + before[0].length };
+  }
+  // The known text is a lower bound: words typed after it are text too.
+  if (known && rest.startsWith(known, lead)) {
+    const end = lead + known.length;
+    if ((end === rest.length || /\s/.test(rest[end])) && end >= found.end)
+      return { end };
+  }
+  return found;
+}
+
+// findTodo is where to edit a todo in a text, or null. Its entry comes first.
+//   kind "line"    the end of the todo's text, before the due:, plan: and prio:
+//                  tokens: typed after them, they would turn into text
+//   kind "closed"  no TODO line, but a closing line in its entry
+//   kind "entry"   neither: the end of the entry's header
+//   `known`        the todo's own text, if it is known (optional)
+//   `pad`          true when a space must follow the cursor, so that what is
+//                  typed does not run into a field
+export function findTodo(text, id, entryID, known = "") {
+  const home = ranges(text).find((r) => idOf(r.header) === String(entryID));
+  const todo = new RegExp(BULLET + `TODO\\[${id}\\]:(?=\\s|$)`, "i");
+  const closed = new RegExp(
+    BULLET + `(?:DONE|CLOSE|CANCELLED|CANCEL)\\[${id}\\]\\s*(?::|$)`,
+    "i",
+  );
+  const scan = (range, pattern) => {
+    let start = range.start;
+    for (const line of text.slice(range.start, range.end).split("\n")) {
+      const found = pattern.exec(line);
+      if (found) return { start, line, marker: found[0].length };
+      start += line.length + 1;
+    }
+    return null;
+  };
+  const all = { start: 0, end: text.length };
+  const at = (home && scan(home, todo)) || scan(all, todo);
+  if (at) {
+    const { end, pad } = textEnd(at.line.slice(at.marker), known);
+    return { kind: "line", at: at.start + at.marker + end, pad: pad === true };
+  }
+  if (!home) return null;
+  const end = scan(home, closed);
+  if (end) return { kind: "closed", at: end.start + end.line.length };
+  return { kind: "entry", at: home.start + home.header.length };
 }
 
 // sameContent is true when two texts hold the same blocks, in any order.

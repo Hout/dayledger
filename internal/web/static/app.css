@@ -48,6 +48,13 @@ h1 {
   flex: 1;
   color: var(--muted);
 }
+/* The buttons wrap as one group and never break across rows. */
+#tools {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
 button {
   font: inherit;
   padding: 0.2rem 0.8rem;
@@ -82,6 +89,7 @@ button:disabled {
 main {
   flex: 1;
   min-width: 0;
+  min-height: 0;
 }
 #board {
   width: 24rem;
@@ -98,16 +106,16 @@ main {
 #search[hidden] {
   display: none;
 }
-#searchForm {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  align-items: center;
-}
-#searchForm input[type="search"],
-#searchForm input[type="text"] {
-  flex: 1 1 8rem;
+#filter {
+  flex: 0 1 22rem;
+  min-width: 10rem;
   font: inherit;
+  padding: 0.2rem 0.6rem;
+}
+#count {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
 }
 #results {
   margin: 0.5rem 0 0;
@@ -141,6 +149,23 @@ main {
   padding: 0.3rem 0;
   border-bottom: 1px solid var(--line);
 }
+#board .open {
+  display: block;
+  width: 100%;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+#board .open:hover {
+  text-decoration: underline;
+}
+#board .open:focus-visible {
+  outline: 2px solid var(--accent);
+}
 #board .meta {
   display: block;
   font-size: 0.8rem;
@@ -151,6 +176,22 @@ main {
   font-size: 0.8rem;
 }
 @media (max-width: 50rem) {
+  #filter {
+    order: 1;
+    flex: 1 0 100%;
+  }
+  #tools {
+    order: 2;
+    flex: 1 0 100%;
+    gap: 0.3rem;
+    overflow-x: auto;
+  }
+  #tools button {
+    padding: 0.2rem 0.5rem;
+  }
+  #tools #save {
+    margin-left: auto;
+  }
   #panes {
     flex-direction: column;
   }
@@ -179,6 +220,9 @@ main {
 }
 .cm-specialChar {
   color: #c53030;
+}
+.cm-line.cm-target {
+  background: var(--warn);
 }
 .cm-line.cm-subject {
   font-weight: 600;

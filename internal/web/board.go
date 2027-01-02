@@ -16,9 +16,15 @@ func (s *Server) boardRoutes(mux *http.ServeMux) {
 	mux.Handle("PATCH /api/v1/todos/{id}", s.api(s.changeTodo))
 }
 
+// boardTodo adds the day whose text holds the todo.
+type boardTodo struct {
+	views.Todo
+	LocalDate string `json:"local_date"`
+}
+
 type boardGroup struct {
-	Title string       `json:"title"`
-	Todos []views.Todo `json:"todos"`
+	Title string      `json:"title"`
+	Todos []boardTodo `json:"todos"`
 }
 
 type boardView struct {
@@ -38,9 +44,9 @@ func (s *Server) board(*http.Request) (any, error) {
 			return err
 		}
 		for _, group := range views.GroupOpen(rows, today) {
-			shown := boardGroup{Title: group.Title, Todos: []views.Todo{}}
+			shown := boardGroup{Title: group.Title, Todos: []boardTodo{}}
 			for _, row := range group.Rows {
-				shown.Todos = append(shown.Todos, views.NewTodo(row))
+				shown.Todos = append(shown.Todos, boardTodo{views.NewTodo(row), row.LocalDate})
 			}
 			out.Groups = append(out.Groups, shown)
 		}
