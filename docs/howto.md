@@ -36,7 +36,7 @@ Type, save, wait for the IDs, type on. Messages and questions appear above the t
 | Read and search     | `list`, `search`                | Search button             |
 | Edit entry          | `entry edit`                    | edit the section          |
 | Delete entry        | `entry delete`                  | remove the section        |
-| Undo, redo          | `undo`, `redo`                  | -                         |
+| Undo, redo          | `undo`, `redo`                  | Undo, Redo                |
 | Restore entry       | `entry restore`                 | Search, deleted, Restore  |
 | Create todo         | `add "TODO: ..."`               | `TODO: ...` line          |
 | List todos          | `todos`                         | CLI                       |

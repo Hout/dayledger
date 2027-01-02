@@ -187,6 +187,7 @@ func (s *Server) handler() http.Handler {
 	s.boardRoutes(mux)
 	s.planRoutes(mux)
 	s.entryRoutes(mux)
+	s.historyRoutes(mux)
 	mux.Handle("/api/", http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		fail(w, errs.NotFoundf("%s", "No such route"), http.StatusNotFound, "not_found")
 	}))

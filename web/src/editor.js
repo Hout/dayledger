@@ -10,8 +10,9 @@ import { autocompletion } from "@codemirror/autocomplete";
 import { diffChanges } from "./diff.js";
 import { arrange, sameContent } from "./blocks.js";
 import { closing } from "./closing.js";
+import { latest } from "./latest.js";
 
-export { diffChanges, arrange, sameContent };
+export { diffChanges, arrange, sameContent, latest };
 
 // createEditor puts the day document in `parent`.
 //   onChange()   called after every change of the text
