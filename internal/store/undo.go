@@ -229,23 +229,55 @@ func (s *Store) replay(a Action, forward bool) error {
 
 var errDryRun = errors.New("dry run")
 
-// step undoes the newest action still in effect, or redoes the oldest undone one.
-// A dry run does everything and rolls back, so that it finds refusals too.
-func (s *Store) step(redo, dryRun bool) (found Action, err error) {
-	next, none := "WHERE undone = 0 ORDER BY id DESC LIMIT 1", "Nothing to undo"
-	if redo {
-		next, none = "WHERE undone = 1 ORDER BY id LIMIT 1", "Nothing to redo"
+// The action to undo, and the one to redo.
+const (
+	nextUndo = "WHERE undone = 0 ORDER BY id DESC LIMIT 1"
+	nextRedo = "WHERE undone = 1 ORDER BY id LIMIT 1"
+)
+
+// Next is what undo and redo would do now; nil where there is nothing.
+func (s *Store) Next() (undo, redo *Action, err error) {
+	find := func(rest string) (*Action, error) {
+		found, err := s.actions(rest)
+		if err != nil || len(found) == 0 {
+			return nil, err
+		}
+		return &found[0], s.affected(&found[0])
 	}
-	err = s.transaction(true, func() error {
-		actions, err := s.actions(next)
-		if err != nil {
+	err = s.Snapshot(func() error {
+		if undo, err = find(nextUndo); err != nil {
 			return err
 		}
-		if len(actions) == 0 {
-			return errs.Invalid(none)
-		}
-		found = actions[0]
-		if err := s.affected(&found); err != nil {
+		redo, err = find(nextRedo)
+		return err
+	})
+	return undo, redo, err
+}
+
+// pick is the action to undo or redo. With expected set, it is only the one of
+// that ID.
+func (s *Store) pick(redo bool, expected int64) (Action, error) {
+	next, none := nextUndo, "Nothing to undo"
+	if redo {
+		next, none = nextRedo, "Nothing to redo"
+	}
+	found, err := s.actions(next)
+	switch {
+	case err != nil:
+		return Action{}, err
+	case expected != 0 && (len(found) == 0 || found[0].ID != expected):
+		return Action{}, errs.New(errs.Conflict, "%s", "The journal changed since it was shown")
+	case len(found) == 0:
+		return Action{}, errs.Invalid(none)
+	}
+	return found[0], s.affected(&found[0])
+}
+
+// step undoes the newest action still in effect, or redoes the oldest undone one.
+// A dry run does everything and rolls back, so that it finds refusals too.
+func (s *Store) step(redo, dryRun bool, expected int64) (found Action, err error) {
+	err = s.transaction(true, func() error {
+		if found, err = s.pick(redo, expected); err != nil {
 			return err
 		}
 		if err := s.replay(found, redo); err != nil {
@@ -270,7 +302,13 @@ func (s *Store) step(redo, dryRun bool) (found Action, err error) {
 }
 
 // Undo restores the journal to how it was before the last action.
-func (s *Store) Undo(dryRun bool) (Action, error) { return s.step(false, dryRun) }
+func (s *Store) Undo(dryRun bool) (Action, error) { return s.step(false, dryRun, 0) }
 
 // Redo applies the last undone action again.
-func (s *Store) Redo(dryRun bool) (Action, error) { return s.step(true, dryRun) }
+func (s *Store) Redo(dryRun bool) (Action, error) { return s.step(true, dryRun, 0) }
+
+// Step undoes, or with redo redoes, the action of the given ID, refusing if it is
+// no longer the next one.
+func (s *Store) Step(redo bool, expected int64) (Action, error) {
+	return s.step(redo, false, expected)
+}

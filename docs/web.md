@@ -24,6 +24,7 @@ The page is served on `127.0.0.1` only.
 ## Buttons
 
 - **Open todos** (right): ✓ done, ✗ cancel, +1d and +1w move the planned day. ✓ and ✗ write a `DONE[…]: todo text` or `CANCELLED[…]: todo text` entry, like `todo edit --status`.
+- **Undo, Redo** (top): take back the last stored change, from the page or the CLI, and apply it again; hold the pointer over a button to see which change. Same history as `dayledger undo` ([README](../README.md#undo-and-redo)). Text you have not saved stays; where it clashes, the page asks. Ctrl-Z (⌘Z) still undoes typing only.
 - **Search**: text and `#tags`; "deleted" lists deleted entries, each with Restore.
 - **Plan**: shows what `plan` would move, with Apply to write it.
 - **Backup**: writes a backup to the default place and shows its path.

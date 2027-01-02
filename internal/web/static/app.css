@@ -33,6 +33,7 @@ body {
 }
 header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
   padding: 0.5rem 1rem;
@@ -40,6 +41,7 @@ header {
 }
 h1 {
   margin: 0;
+  white-space: nowrap;
   font-size: 1rem;
 }
 #state {
@@ -50,6 +52,11 @@ button {
   font: inherit;
   padding: 0.2rem 0.8rem;
   cursor: pointer;
+}
+/* Own look: dark-mode extensions can hide the browser's. */
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 #banner {
   padding: 0.6rem 1rem;
