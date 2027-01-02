@@ -8,22 +8,34 @@ import {
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { autocompletion } from "@codemirror/autocomplete";
 import { diffChanges } from "./diff.js";
-import { arrange, locate, resolve, sameBlock, sameContent } from "./blocks.js";
+import {
+  arrange,
+  findTodo,
+  locate,
+  resolve,
+  sameBlock,
+  sameContent,
+} from "./blocks.js";
 import { subjectHeadings } from "./subjects.js";
 import { closing } from "./closing.js";
 import { latest } from "./latest.js";
+import { markLine, target } from "./target.js";
 
-export { diffChanges, arrange, sameContent, latest };
+const MARK_TIME = 1500;
+
+export { diffChanges, arrange, findTodo, sameContent, latest };
 
 // createEditor puts the day document in `parent`.
 //   onChange()   called after every change of the text
 //   onSave()     called for Mod-s
-// It returns { view, text(), open(text), begin(), apply(), end() }.
+// It returns { view, text(), focus(), place(), open(), goTo(), begin(), apply(),
+// end() }.
 export function createEditor(
   parent,
   { text, onChange, onSave, todos = () => [] },
 ) {
   let tracker = null;
+  let unmark = 0;
   const fresh = (doc) =>
     EditorState.create({
       doc,
@@ -32,6 +44,7 @@ export function createEditor(
         autocompletion({ override: [closing(todos)], icons: false }),
         drawSelection(),
         subjectHeadings,
+        target,
         highlightSpecialChars(),
         EditorView.lineWrapping,
         EditorView.contentAttributes.of({
@@ -77,11 +90,36 @@ export function createEditor(
   return {
     view,
     text: () => view.state.doc.toString(),
+    focus: () => view.focus(),
+    // place is where the cursor is, for open to come back to.
+    place: () =>
+      locate(view.state.doc.toString(), view.state.selection.main.head),
     // open shows another text as a fresh start, without the undo history of the
     // last one: that would put text of one day into another.
-    open(next) {
+    open(next, place = null) {
       tracker = null;
       view.setState(fresh(next));
+      const at = (place && resolve(next, place)) ?? 0;
+      view.dispatch({
+        selection: { anchor: at },
+        effects: EditorView.scrollIntoView(at, { y: "center" }),
+      });
+    },
+    // goTo puts the cursor at a position, in the middle of the view, and marks
+    // its line for a moment.
+    goTo(at) {
+      view.dispatch({
+        selection: { anchor: at },
+        effects: [
+          EditorView.scrollIntoView(at, { y: "center" }),
+          markLine.of(view.state.doc.lineAt(at).from),
+        ],
+      });
+      clearTimeout(unmark);
+      unmark = setTimeout(
+        () => view.dispatch({ effects: markLine.of(null) }),
+        MARK_TIME,
+      );
     },
     // begin notes the text now; what is typed after that is kept by apply.
     begin() {

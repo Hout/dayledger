@@ -142,6 +142,23 @@ main {
   padding: 0.3rem 0;
   border-bottom: 1px solid var(--line);
 }
+#board .open {
+  display: block;
+  width: 100%;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+#board .open:hover {
+  text-decoration: underline;
+}
+#board .open:focus-visible {
+  outline: 2px solid var(--accent);
+}
 #board .meta {
   display: block;
   font-size: 0.8rem;
@@ -180,6 +197,9 @@ main {
 }
 .cm-specialChar {
   color: #c53030;
+}
+.cm-line.cm-target {
+  background: var(--warn);
 }
 .cm-line.cm-subject {
   font-weight: 600;

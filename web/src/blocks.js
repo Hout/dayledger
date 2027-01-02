@@ -120,6 +120,45 @@ export function resolve(text, where) {
   return block.start + before + Math.min(where.col, lines[line].length);
 }
 
+const BULLET = String.raw`^(?:\s*[-*]\s*)?`;
+const TOKENS = /(?:\s+(?:due|plan|prio|priority):\S+)+\s*$/i;
+
+// findTodo is where to edit a todo in a text, or null. Its entry comes first.
+//   kind "line"    the end of the todo's text, before the due:, plan: and prio:
+//                  tokens: typed after them, they would turn into text
+//   kind "closed"  no TODO line, but a closing line in its entry
+//   kind "entry"   neither: the end of the entry's header
+export function findTodo(text, id, entryID) {
+  const home = ranges(text).find((r) => idOf(r.header) === String(entryID));
+  const todo = new RegExp(BULLET + `TODO\\[${id}\\]:`, "i");
+  const closed = new RegExp(
+    BULLET + `(?:DONE|CLOSE|CANCELLED|CANCEL)\\[${id}\\]\\s*(?::|$)`,
+    "i",
+  );
+  const scan = (range, pattern) => {
+    let start = range.start;
+    for (const line of text.slice(range.start, range.end).split("\n")) {
+      const found = pattern.exec(line);
+      if (found) return { start, line, marker: found[0].length };
+      start += line.length + 1;
+    }
+    return null;
+  };
+  const all = { start: 0, end: text.length };
+  const at = (home && scan(home, todo)) || scan(all, todo);
+  if (at) {
+    const rest = at.line.slice(at.marker);
+    let length = rest.replace(TOKENS, "").length;
+    // Without text, stay behind the space after the marker.
+    if (length === 0 && /^\s/.test(rest)) length = 1;
+    return { kind: "line", at: at.start + at.marker + length };
+  }
+  if (!home) return null;
+  const end = scan(home, closed);
+  if (end) return { kind: "closed", at: end.start + end.line.length };
+  return { kind: "entry", at: home.start + home.header.length };
+}
+
 // sameContent is true when two texts hold the same blocks, in any order.
 export function sameContent(a, b) {
   if (a === b) return true;

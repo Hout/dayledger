@@ -4,6 +4,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/Hout/dayledger/internal/civil"
+	"github.com/Hout/dayledger/internal/parse"
+	"github.com/Hout/dayledger/internal/store"
 	"github.com/Hout/dayledger/internal/web"
 )
 
@@ -38,6 +41,18 @@ func TestBoardGroupsOpenTodos(t *testing.T) {
 	got := groups(t, h)
 	if len(got["later"]) != 1 || len(got["today"]) != 1 || len(got["overdue"]) != 1 || len(got["blocked"]) != 1 {
 		t.Errorf("board = %v", got)
+	}
+}
+
+func TestBoardNamesTheDayOfATodo(t *testing.T) {
+	h := start(t)
+	h.outside(func(s *store.Store) {
+		today, _ := civil.Parse("2027-01-01")
+		_, err := s.AddEntry(h.cfg, parse.Text("TODO: old one"), noon.AddDate(0, 0, -4), today, nil)
+		ok(t, err)
+	})
+	if got := h.get("/api/v1/board"); !strings.Contains(string(got.body), `"local_date":"2026-12-28"`) {
+		t.Errorf("no day of the entry: %s", got.body)
 	}
 }
 

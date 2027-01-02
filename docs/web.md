@@ -24,7 +24,8 @@ The page is served on `127.0.0.1` only.
 
 ## Buttons
 
-- **Open todos** (right): ✓ done, ✗ cancel, +1d and +1w move the planned day. ✓ and ✗ write a `DONE[…]: todo text` or `CANCELLED[…]: todo text` entry, like `todo edit --status`.
+- **Open todos** (right): click a todo's text to edit it. Its day opens with the cursor at the end of that text, before any `due:` or `plan:`. If its line is gone from the text, the cursor goes to its closing line or its entry.
+- **Todo buttons**: ✓ done, ✗ cancel, +1d and +1w move the planned day. ✓ and ✗ write a `DONE[…]: todo text` or `CANCELLED[…]: todo text` entry, like `todo edit --status`.
 - **Undo, Redo** (top): take back the last stored change, from the page or the CLI, and apply it again; hold the pointer over a button to see which change. Same history as `dayledger undo` ([README](../README.md#undo-and-redo)). Text you have not saved stays; where it clashes, the page asks. Ctrl-Z (⌘Z) still undoes typing only.
 - **Search**: text and `#tags`, each result with its subject; "deleted" lists deleted entries, each with Restore.
 - **Plan**: shows what `plan` would move, with Apply to write it.
@@ -32,7 +33,7 @@ The page is served on `127.0.0.1` only.
 
 ## Other days
 
-Pick a day in the date field above the text, or press Today. Unsaved text stays as a draft for its day and returns when you open that day again. The page follows midnight only while it shows today.
+Pick a day in the date field above the text, or press Today. A day you return to opens with the cursor where you left it. Each day has its own ⌘Z. The browser's Back button leaves the page. Unsaved text stays as a draft for its day and returns when you open that day again. The page follows midnight only while it shows today.
 
 ## Not here
 

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   arrange,
   blocksOf,
+  findTodo,
   locate,
   resolve,
   sameBlock,
@@ -251,4 +252,74 @@ test("a cursor does not move to another entry with the same time", () => {
   const where = locate(before, before.indexOf("one") + 1);
   assert.equal(where.id, "1");
   assert.equal(resolve(after, where), null);
+});
+
+// landing is the line findTodo points into, with | at the cursor.
+function landing(text, id, entryID) {
+  const found = findTodo(text, id, entryID);
+  if (!found) return null;
+  const from = text.lastIndexOf("\n", found.at - 1) + 1;
+  const end = text.indexOf("\n", found.at);
+  return [
+    found.kind,
+    text.slice(from, found.at) +
+      "|" +
+      text.slice(found.at, end < 0 ? undefined : end),
+  ];
+}
+
+test("a todo is found by its whole ID, at the end of its text", () => {
+  const body = [
+    "see TODO[270101-1]: in prose",
+    "TODO[270101-10]: ten",
+    "DONE[270101-1]: earlier",
+    "- todo[270101-1]: call #car due:2027-01-05 prio:high",
+    "TODO[270101-2]: ends due: soon",
+    "TODO[270101-3]: due:2027-01-05",
+    "TODO[270101-4]:",
+  ].join("\n");
+  const text = join("# d", entry("09:00", 1, body));
+  assert.deepEqual(landing(text, "270101-1", 1), [
+    "line",
+    "- todo[270101-1]: call #car| due:2027-01-05 prio:high",
+  ]);
+  assert.deepEqual(landing(text, "270101-10", 1), [
+    "line",
+    "TODO[270101-10]: ten|",
+  ]);
+  // "due:" without a value is text.
+  assert.deepEqual(landing(text, "270101-2", 1), [
+    "line",
+    "TODO[270101-2]: ends due: soon|",
+  ]);
+  assert.deepEqual(landing(text, "270101-3", 1), [
+    "line",
+    "TODO[270101-3]: |due:2027-01-05",
+  ]);
+  assert.deepEqual(landing(text, "270101-4", 1), ["line", "TODO[270101-4]:|"]);
+});
+
+test("a todo is found under a subject and in a second day", () => {
+  const text = join(
+    "# 2027-01-01",
+    "## Home",
+    under("09:00", 1, "TODO[270101-1]: one"),
+    "# 2027-01-02",
+    entry("00:10", 2, "TODO[270102-1]: two"),
+  );
+  assert.equal(landing(text, "270101-1", 1)[1], "TODO[270101-1]: one|");
+  assert.equal(landing(text, "270102-1", 2)[1], "TODO[270102-1]: two|");
+});
+
+test("without its line, a todo is at its closing line or its entry", () => {
+  const closed = entry("09:00", 1, "text\n- DONE[270101-1]: paid");
+  const other = entry("10:00", 2, "CANCELLED[270101-2]: no");
+  const text = join("# d", closed, other);
+  assert.deepEqual(landing(text, "270101-1", 1), [
+    "closed",
+    "- DONE[270101-1]: paid|",
+  ]);
+  // A closing line in another entry is not where the todo is.
+  assert.deepEqual(landing(text, "270101-2", 1), ["entry", "## 09:00 #1|"]);
+  assert.equal(landing(text, "270101-1", 9), null);
 });

@@ -1,4 +1,4 @@
-import { createEditor, latest, sameContent } from "/editor.js";
+import { createEditor, findTodo, latest, sameContent } from "/editor.js";
 
 const $ = (id) => document.getElementById(id);
 const DRAFT_DELAY = 800;
@@ -281,8 +281,12 @@ async function showBoard() {
 
 function todoItem(todo) {
   const item = document.createElement("li");
-  const text = document.createElement("span");
-  text.textContent = todo.text;
+  const text = document.createElement("button");
+  text.type = "button";
+  text.className = "open";
+  text.textContent = todo.text || todo.id;
+  text.title = "Edit in " + todo.local_date;
+  text.addEventListener("click", () => openTodo(todo));
   const meta = document.createElement("span");
   meta.className = "meta";
   meta.textContent = [
@@ -464,7 +468,7 @@ async function openDay(view) {
       todos: () => state.todos,
     });
   } else {
-    state.editor.open(draft ? draft.text : view.text);
+    state.editor.open(draft ? draft.text : view.text, places.get(view.date));
   }
   $("title").textContent = view.date;
   showBoard().catch((error) => say(error.message));
@@ -519,11 +523,13 @@ async function turnTo(which) {
       throw new Error("cannot keep the unsaved text; save it first");
   } while (state.editor.text() !== kept);
   clearTimeout(draftTimer);
+  places.set(state.date, state.editor.place());
   clearBanner();
   say("");
   await openDay(view);
 }
 
+const places = new Map(); // where the cursor was, by day
 let turns = 0; // counts requests to go somewhere; the newest one wins
 
 // show opens a day, once a running save or sync is done. It reports whether the
@@ -546,11 +552,45 @@ async function show(which) {
   return which === state.date;
 }
 
-$("day").addEventListener("change", () => show($("day").value));
-$("today").addEventListener("click", () =>
+// focusText is for after a jump: an open question keeps the focus.
+function focusText() {
+  if ($("banner").hidden) state.editor.focus();
+  else $("banner").querySelector("button")?.focus();
+}
+
+async function showToday() {
   // The stamp knows of midnight, also while an older day is shown.
-  show(state.stamp.split(".").pop()),
-);
+  if (await show(state.stamp.split(".").pop())) focusText();
+}
+
+// openTodo puts the cursor in the line of a todo, in the text of its day.
+async function openTodo(todo) {
+  const turn = ++turns;
+  await waitIdle();
+  if (turn !== turns) return;
+  const find = () => findTodo(state.editor.text(), todo.id, todo.entry_id);
+  const messages = [];
+  let found = find();
+  if (found?.kind !== "line" && todo.local_date !== state.date) {
+    if (!(await show(todo.local_date))) return;
+    // What opening the day had to say, such as a restored draft.
+    messages.push($("state").textContent);
+    found = find();
+  }
+  if (found) state.editor.goTo(found.at);
+  focusText();
+  messages.push(
+    !found
+      ? `${todo.id} is not in the text of ${todo.local_date}`
+      : found.kind === "line"
+        ? `${todo.local_date}: ${todo.id}`
+        : `no TODO line for ${todo.id} here; this is its entry`,
+  );
+  say(messages.filter(Boolean).join(" · "));
+}
+
+$("day").addEventListener("change", () => show($("day").value));
+$("today").addEventListener("click", showToday);
 $("find").addEventListener("click", toggleSearch);
 $("searchForm").addEventListener("submit", search);
 $("plan").addEventListener("click", showPlan);
