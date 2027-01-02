@@ -14,9 +14,10 @@ import (
 
 // content is what a section holds, apart from its ID.
 type content struct {
-	day  civil.Date
-	time string
-	body string
+	day     civil.Date
+	time    string
+	subject string
+	body    string
 }
 
 // sectionsByID keeps the order in which IDs first appear.
@@ -34,7 +35,7 @@ func byID(sections []Section) sectionsByID {
 		if _, seen := out.items[s.EntryID]; !seen {
 			out.ids = append(out.ids, s.EntryID)
 		}
-		out.items[s.EntryID] = content{s.Day, s.Time, s.Body}
+		out.items[s.EntryID] = content{s.Day, s.Time, s.Subject, s.Body}
 	}
 	return out
 }
@@ -240,11 +241,12 @@ func mergeBody(base, mine, theirs string) (string, bool) {
 // another date.
 func mergeContent(base, mine, theirs content) (content, bool) {
 	time, timeOK := pick(base.time, mine.time, theirs.time)
+	subject, subjectOK := pick(base.subject, mine.subject, theirs.subject)
 	body, bodyOK := mergeBody(base.body, mine.body, theirs.body)
-	if mine.day != theirs.day || !timeOK || !bodyOK {
+	if mine.day != theirs.day || !timeOK || !subjectOK || !bodyOK {
 		return content{}, false
 	}
-	return content{mine.day, time, body}, true
+	return content{mine.day, time, subject, body}, true
 }
 
 type versions struct{ base, mine, current sectionsByID }
@@ -294,7 +296,11 @@ func Conflicts(base, mine, current string, date civil.Date) ([]Conflict, error) 
 		if !ok {
 			return ""
 		}
-		return renderSection(Section{Time: c.time, EntryID: id, Body: c.body, Day: c.day})
+		section := renderSection(Section{Time: c.time, EntryID: id, Subject: c.subject, Body: c.body, Day: c.day})
+		if c.subject != "" {
+			return subjectHeading(c.subject) + "\n" + section
+		}
+		return section
 	}
 	var conflicts []Conflict
 	for _, id := range v.base.ids {
@@ -326,7 +332,7 @@ func (m merger) section(section Section) []Section {
 	if !section.HasID() || !inOld {
 		return []Section{section}
 	}
-	mine := content{section.Day, section.Time, section.Body}
+	mine := content{section.Day, section.Time, section.Subject, section.Body}
 	if mine == before {
 		return slices.DeleteFunc(slices.Clone(m.stored), func(s Section) bool {
 			return s.EntryID != section.EntryID
@@ -334,7 +340,7 @@ func (m merger) section(section Section) []Section {
 	}
 	if other, ok := m.theirs.items[section.EntryID]; ok && other != before {
 		if both, ok := mergeContent(before, mine, other); ok {
-			section.Time, section.Body = both.time, both.body
+			section.Time, section.Subject, section.Body = both.time, both.subject, both.body
 		}
 	}
 	return []Section{section}

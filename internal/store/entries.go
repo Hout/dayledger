@@ -8,6 +8,7 @@ import (
 	"github.com/Hout/dayledger/internal/clock"
 	"github.com/Hout/dayledger/internal/config"
 	"github.com/Hout/dayledger/internal/errs"
+	"github.com/Hout/dayledger/internal/pytext"
 )
 
 func noEntry(id int64) error {
@@ -98,6 +99,8 @@ type EntryQuery struct {
 	// Half-open UTC bounds of the creation time.
 	After, Before string
 	Match         Match
+	// Subject keeps the entries that have it, whatever its case; "" does not filter.
+	Subject string
 	// Limit 0 means all.
 	Limit int64
 }
@@ -113,6 +116,9 @@ func (q EntryQuery) filter() filter {
 	}
 	if q.Before != "" {
 		f.add("e.created_at < ?", q.Before)
+	}
+	if q.Subject != "" {
+		f.add("casefold(e.subject) = ?", pytext.Casefold(q.Subject))
 	}
 	f.match(q.Match, matchEntry)
 	return f

@@ -180,3 +180,7 @@ main {
 .cm-specialChar {
   color: #c53030;
 }
+.cm-line.cm-subject {
+  font-weight: 600;
+  font-family: system-ui, sans-serif;
+}

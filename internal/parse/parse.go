@@ -5,6 +5,7 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"unicode"
 	"unicode/utf8"
 
 	"github.com/Hout/dayledger/internal/errs"
@@ -86,6 +87,8 @@ type Blocker struct {
 
 // Entry is the parsed text of one entry.
 type Entry struct {
+	// Subject is set by the caller; it is not part of the text. "" for none.
+	Subject  string
 	Body     string
 	Tags     []string
 	Todos    []Todo
@@ -155,6 +158,34 @@ func Tags(text string) []string {
 		}
 	}
 	return tags
+}
+
+// MaxSubject is the longest subject, in characters.
+const MaxSubject = 100
+
+// timeStart is the start of an entry header, which no subject may look like.
+var timeStart = regexp.MustCompile(`^[0-9]{1,2}:[0-9]{2}`)
+
+// NormalizeSubject is a subject as stored: without spaces around it. It refuses
+// one that starts with "#" (a mistyped entry ID or tag) or with a time, a long one and control
+// characters and line separators. "" is no subject.
+func NormalizeSubject(name string) (string, error) {
+	subject := pytext.Strip(name)
+	switch {
+	case strings.HasPrefix(subject, "#"):
+		return "", errs.Inputf("%s", "Invalid subject "+pytext.Repr(name)+": it cannot start with '#'")
+	case timeStart.MatchString(subject):
+		// "## 10:00 x" is an entry header, so it cannot be a subject heading.
+		return "", errs.Inputf("%s", "Invalid subject "+pytext.Repr(name)+": it cannot start with a time")
+	case utf8.RuneCountInString(subject) > MaxSubject:
+		return "", errs.Inputf("Subject is longer than %d characters", MaxSubject)
+	case strings.ContainsFunc(subject, func(r rune) bool {
+		// U+2028 and U+2029 are no control characters, but Python splits lines there.
+		return unicode.IsControl(r) || r == '\u2028' || r == '\u2029'
+	}):
+		return "", errs.Inputf("%s", "Invalid subject "+pytext.Repr(name)+": no control characters")
+	}
+	return subject, nil
 }
 
 // NormalizeTag is a tag name as stored: lowercased, without its optional "#".

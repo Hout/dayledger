@@ -1,6 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { arrange, blocksOf, sameContent } from "./blocks.js";
+import {
+  arrange,
+  blocksOf,
+  locate,
+  resolve,
+  sameBlock,
+  sameContent,
+  subjectOfLine,
+} from "./blocks.js";
 
 const day = "# 2027-01-01\n";
 const entry = (time, id, body) => `## ${time}${id ? " #" + id : ""}\n${body}`;
@@ -60,4 +68,187 @@ test("new entries from elsewhere follow the block before them", () => {
 test("entries gone from the stored text stay as typed", () => {
   const mine = join("# d", entry("09:00", 1, "a"));
   assert.equal(arrange(mine, "# d\n"), join("# d", entry("09:00", 1, "a")));
+});
+
+// An entry under a "## Subject" heading is written with three #.
+const under = (time, id, body) => `### ${time}${id ? " #" + id : ""}\n${body}`;
+
+test("a typed entry under a heading is matched by its time, and takes its ID", () => {
+  const mine = join(
+    "# d",
+    "## Home",
+    under("09:00", 1, "a"),
+    under("10:00", 0, "b"),
+  );
+  const stored = join(
+    "# d",
+    "## Home",
+    under("10:00", 2, "b"),
+    under("09:00", 1, "a"),
+  );
+  assert.equal(
+    arrange(mine, stored),
+    join("# d", "## Home", under("09:00", 1, "a"), under("10:00", 2, "b")),
+  );
+});
+
+test("the server may move a typed entry to the top level", () => {
+  // Typed under no heading, a "###" entry is stored as "##".
+  const typed = join("# d", under("15:10", 0, "new"));
+  const stored = join("# d", entry("15:10", 7, "new"));
+  const where = locate(typed, typed.indexOf("new") + 3);
+  const at = resolve(stored, where);
+  assert.equal(stored.slice(at - 3, at), "new");
+  assert.equal(arrange(typed, stored), stored);
+});
+
+test("subjects of heading lines", () => {
+  assert.equal(subjectOfLine("## Home office"), "Home office");
+  assert.equal(subjectOfLine("##   Home  "), "Home");
+  assert.equal(subjectOfLine("## 09:00 #3"), null);
+  assert.equal(subjectOfLine("## 09:00 Home"), null);
+  assert.equal(subjectOfLine("## #3"), null);
+  assert.equal(subjectOfLine("### Notes"), null);
+  assert.equal(subjectOfLine("# 2027-01-01"), null);
+  assert.equal(subjectOfLine("text"), null);
+});
+
+test("a cursor follows its entry when the entry moves", () => {
+  const before = join(
+    "# d",
+    "## A",
+    under("09:00", 1, "one\ntwo"),
+    entry("10:00", 2, "three\nfour"),
+  );
+  const after = join(
+    "# d",
+    entry("10:00", 2, "three\nfour"),
+    "## A",
+    under("09:00", 1, "one\ntwo"),
+  );
+  const pos = before.indexOf("two") + 2; // inside "two"
+  const where = locate(before, pos);
+  assert.equal(where.id, "1");
+  assert.equal(where.line, 2);
+  const at = resolve(after, where);
+  assert.equal(after.slice(at - 2, at), "tw");
+  assert.ok(sameBlock(where, after, at));
+  assert.ok(!sameBlock(where, after, after.indexOf("three")));
+});
+
+test("a typed entry is found again once it has its ID", () => {
+  const typed = join("# d", "## A", under("15:10", 0, "new"));
+  const where = locate(typed, typed.indexOf("new") + 3);
+  const stored = join("# d", "## A", under("15:10", 7, "new"));
+  const at = resolve(stored, where);
+  assert.equal(stored.slice(at - 3, at), "new");
+  // At the end of the header, the cursor stays at the end of it.
+  const header = locate(typed, typed.indexOf("\nnew"));
+  assert.ok(header.atEnd);
+  assert.equal(resolve(stored, header), stored.indexOf("\nnew"));
+  assert.equal(resolve("# d\n", where), null);
+});
+
+test("a ### line in a body is no block", () => {
+  assert.equal(
+    blocksOf(join("# d", entry("09:00", 1, "### Notes\nx"))).length,
+    2,
+  );
+});
+
+test("moving an entry to another subject is a change", () => {
+  const a = join(
+    "# d",
+    "## A",
+    under("09:00", 1, "x"),
+    "## B",
+    under("10:00", 2, "y"),
+  );
+  const b = join(
+    "# d",
+    "## A",
+    "## B",
+    under("09:00", 1, "x"),
+    under("10:00", 2, "y"),
+  );
+  assert.ok(!sameContent(a, b));
+  assert.ok(sameContent(a, a.replace("\n\n## B", "\n\n## B")));
+  // The same entries in another order under the same headings are the same.
+  const c = join(
+    "# d",
+    "## B",
+    under("10:00", 2, "y"),
+    "## A",
+    under("09:00", 1, "x"),
+  );
+  assert.ok(sameContent(a, c));
+  // Another day is another place.
+  assert.ok(
+    !sameContent(
+      join("# d", entry("09:00", 1, "x")),
+      join("# e", entry("09:00", 1, "x")),
+    ),
+  );
+});
+
+test("arrange keeps the subject the server gave an entry", () => {
+  const mine = join("# d", "## A", under("09:00", 1, "x"), "## B");
+  const stored = join("# d", "## A", "## B", under("09:00", 1, "x"));
+  assert.equal(arrange(mine, stored), stored);
+});
+
+test("a typed entry is matched within its own subject", () => {
+  const mine = join(
+    "# d",
+    "## A",
+    under("09:00", 0, "in a"),
+    "## B",
+    under("09:00", 0, "in b"),
+  );
+  const stored = join(
+    "# d",
+    "## A",
+    under("09:00", 5, "in a"),
+    "## B",
+    under("09:00", 6, "in b"),
+  );
+  assert.equal(arrange(mine, stored), stored);
+  // Only B's entry is new in the stored text; it must not take A's.
+  const stored2 = join(
+    "# d",
+    "## A",
+    under("09:00", 5, "in a"),
+    "## B",
+    under("09:00", 6, "in b"),
+  );
+  const typed = join(
+    "# d",
+    "## B",
+    under("09:00", 0, "in b"),
+    "## A",
+    under("09:00", 5, "in a"),
+  );
+  const out = arrange(typed, stored2);
+  assert.equal(
+    out,
+    join(
+      "# d",
+      "## B",
+      under("09:00", 6, "in b"),
+      "## A",
+      under("09:00", 5, "in a"),
+    ),
+  );
+});
+
+test("a cursor does not move to another entry with the same time", () => {
+  const before = join(
+    "# d",
+    entry("09:00", 1, "one"),
+    entry("09:00", 2, "two"),
+  );
+  const after = join("# d", entry("09:00", 2, "two"));
+  const where = locate(before, before.indexOf("one") + 1);
+  assert.equal(where.id, "1");
+  assert.equal(resolve(after, where), null);
 });

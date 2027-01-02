@@ -1,7 +1,9 @@
 package store
 
+import "slices"
+
 // SchemaVersion is the user_version this program reads and writes.
-const SchemaVersion = 6
+const SchemaVersion = 7
 
 // ChangeLogKeep is how many change_log rows the triggers keep.
 const ChangeLogKeep = 5000
@@ -13,7 +15,8 @@ var schemaStatements = append([]string{
         tz TEXT NOT NULL,
         local_date TEXT NOT NULL,
         body TEXT NOT NULL CHECK (length(trim(body)) > 0),
-        deleted_at TEXT
+        deleted_at TEXT,
+        subject TEXT CHECK (subject IS NULL OR (length(trim(subject)) > 0 AND instr(subject, char(10)) = 0))
     )`,
 	`CREATE TABLE entry_tags (
         entry_id INTEGER NOT NULL REFERENCES entries(id) ON DELETE CASCADE,
@@ -78,10 +81,7 @@ var schemaStatements = append([]string{
 	`CREATE TRIGGER change_log_entries_insert AFTER INSERT ON entries BEGIN
                 INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('entry', new.id, 'insert', '', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'));
             END`,
-	`CREATE TRIGGER change_log_entries_update AFTER UPDATE ON entries
-                WHEN old.created_at IS NOT new.created_at OR old.local_date IS NOT new.local_date OR old.body IS NOT new.body OR old.deleted_at IS NOT new.deleted_at BEGIN
-                INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('entry', new.id, 'update', rtrim(iif(old.created_at IS NOT new.created_at, 'created_at,', '') || iif(old.local_date IS NOT new.local_date, 'local_date,', '') || iif(old.body IS NOT new.body, 'body,', '') || iif(old.deleted_at IS NOT new.deleted_at, 'deleted_at,', ''), ','), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'));
-            END`,
+	changeLogEntriesUpdate,
 	`CREATE TRIGGER change_log_todos_insert AFTER INSERT ON todos BEGIN
                 INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('todo', new.id, 'insert', '', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'));
             END`,
@@ -89,7 +89,7 @@ var schemaStatements = append([]string{
                 WHEN old.text IS NOT new.text OR old.status IS NOT new.status OR old.due IS NOT new.due OR old.scheduled IS NOT new.scheduled OR old.priority IS NOT new.priority OR old.blocked IS NOT new.blocked BEGIN
                 INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('todo', new.id, 'update', rtrim(iif(old.text IS NOT new.text, 'text,', '') || iif(old.status IS NOT new.status, 'status,', '') || iif(old.due IS NOT new.due, 'due,', '') || iif(old.scheduled IS NOT new.scheduled, 'scheduled,', '') || iif(old.priority IS NOT new.priority, 'priority,', '') || iif(old.blocked IS NOT new.blocked, 'blocked,', ''), ','), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'));
             END`,
-}, undoStatements()...)
+}, undoStatements(undoTables)...)
 
 // Statements that take a database from the version in the key to the next.
 var migrations = map[int][]string{
@@ -169,5 +169,20 @@ var migrations = map[int][]string{
                 INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('todo', new.id, 'update', rtrim(iif(old.text IS NOT new.text, 'text,', '') || iif(old.status IS NOT new.status, 'status,', '') || iif(old.due IS NOT new.due, 'due,', '') || iif(old.scheduled IS NOT new.scheduled, 'scheduled,', '') || iif(old.priority IS NOT new.priority, 'priority,', '') || iif(old.blocked IS NOT new.blocked, 'blocked,', ''), ','), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'));
             END`,
 	},
-	5: undoStatements(),
+	5: undoStatements(undoTablesV6),
+	6: slices.Concat([]string{
+		`ALTER TABLE entries ADD COLUMN subject TEXT CHECK (subject IS NULL OR (length(trim(subject)) > 0 AND instr(subject, char(10)) = 0))`,
+		`DROP TRIGGER change_log_entries_update`,
+		changeLogEntriesUpdate,
+		`DROP TRIGGER undo_entries_insert`,
+		`DROP TRIGGER undo_entries_update`,
+		`DROP TRIGGER undo_entries_delete`,
+	}, undoTriggers(undoTables[0])),
 }
+
+// changeLogEntriesUpdate logs changes to the columns of an entry that views show
+// (schema v7: with the subject).
+const changeLogEntriesUpdate = `CREATE TRIGGER change_log_entries_update AFTER UPDATE ON entries
+                WHEN old.created_at IS NOT new.created_at OR old.local_date IS NOT new.local_date OR old.body IS NOT new.body OR old.deleted_at IS NOT new.deleted_at OR old.subject IS NOT new.subject BEGIN
+                INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('entry', new.id, 'update', rtrim(iif(old.created_at IS NOT new.created_at, 'created_at,', '') || iif(old.local_date IS NOT new.local_date, 'local_date,', '') || iif(old.body IS NOT new.body, 'body,', '') || iif(old.deleted_at IS NOT new.deleted_at, 'deleted_at,', '') || iif(old.subject IS NOT new.subject, 'subject,', ''), ','), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'));
+            END`

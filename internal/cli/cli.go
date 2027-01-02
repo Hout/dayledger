@@ -224,7 +224,7 @@ func (a *app) root() *cobra.Command {
 	}
 	root.AddCommand(a.addCommand(), a.listCommand("list", "List entries"),
 		a.listCommand("search", "Full-text search in entries and todos"), a.dayCommand(),
-		a.tagsCommand(), a.tagCommand(), a.todosCommand(), a.todoCommand(), a.planCommand(),
+		a.tagsCommand(), a.tagCommand(), a.subjectsCommand(), a.todosCommand(), a.todoCommand(), a.planCommand(),
 		a.entryCommand(), a.exportCommand(), a.backupCommand(), a.trustCommand(), a.serveCommand(),
 		a.undoCommand(), a.redoCommand())
 	return root

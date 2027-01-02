@@ -229,12 +229,25 @@ type adding struct {
 	notes *[]string
 }
 
-func (s *Store) insertBody(createdAt, zone, localDate, body string) (int64, error) {
+func (s *Store) insertBody(createdAt, zone, localDate, body, subject string) (int64, error) {
 	// The next ID, also past those of entries that undo removed.
-	return s.insert("INSERT INTO entries (id, created_at, tz, local_date, body) VALUES (1 + max("+
+	return s.insert("INSERT INTO entries (id, created_at, tz, local_date, body, subject) VALUES (1 + max("+
 		"coalesce((SELECT max(id) FROM entries), 0), "+
-		"coalesce((SELECT max(CAST(id AS INTEGER)) FROM reserved_ids WHERE kind = 'entry'), 0)), ?, ?, ?, ?)",
-		createdAt, zone, localDate, body)
+		"coalesce((SELECT max(CAST(id AS INTEGER)) FROM reserved_ids WHERE kind = 'entry'), 0)), ?, ?, ?, ?, ?)",
+		createdAt, zone, localDate, body, null(subject))
+}
+
+// insertRow inserts the entry itself, with its subject and tags.
+func (s *Store) insertRow(parsed parse.Entry, a adding, local civil.Date, body string) (int64, error) {
+	subject, err := s.subjectFor(parsed.Subject)
+	if err != nil {
+		return 0, err
+	}
+	id, err := s.insertBody(config.UTCISO(a.now), a.cfg.TZName, local.String(), body, subject)
+	if err != nil {
+		return 0, err
+	}
+	return id, s.setTags("entry_tags", "entry_id", id, parsed.Tags)
 }
 
 // insertEntry is AddEntry inside a transaction the caller has opened.
@@ -256,12 +269,8 @@ func (s *Store) insertEntry(parsed parse.Entry, a adding) (Added, error) {
 		return Added{}, err
 	}
 	var added Added
-	added.EntryID, err = s.insertBody(createdAt, a.cfg.TZName, local.String(),
-		parse.Annotate(parsed.Body, assigned, stripped))
+	added.EntryID, err = s.insertRow(parsed, a, local, parse.Annotate(parsed.Body, assigned, stripped))
 	if err != nil {
-		return Added{}, err
-	}
-	if err := s.setTags("entry_tags", "entry_id", added.EntryID, parsed.Tags); err != nil {
 		return Added{}, err
 	}
 	for i, todo := range parsed.Todos {

@@ -1,7 +1,9 @@
 package cli
 
 import (
+	"cmp"
 	"math"
+	"slices"
 	"strconv"
 	"strings"
 	"unicode"
@@ -10,6 +12,7 @@ import (
 
 	"github.com/Hout/dayledger/internal/civil"
 	"github.com/Hout/dayledger/internal/errs"
+	"github.com/Hout/dayledger/internal/parse"
 	"github.com/Hout/dayledger/internal/pytext"
 	"github.com/Hout/dayledger/internal/store"
 	"github.com/Hout/dayledger/internal/views"
@@ -97,7 +100,60 @@ func (j journal) entryView(entry store.Entry) (views.Entry, error) {
 	return views.NewEntry(entry, rows), err
 }
 
+// subjectGroup is the entries of one subject; "" is those without one.
+type subjectGroup struct {
+	subject string
+	entries []store.Entry
+}
+
+// bySubject groups entries given newest first: subjects in alphabetical order,
+// those without one last, and each group oldest first.
+func bySubject(entries []store.Entry) []subjectGroup {
+	var groups []subjectGroup
+	for i := len(entries) - 1; i >= 0; i-- {
+		entry := entries[i]
+		at := slices.IndexFunc(groups, func(g subjectGroup) bool {
+			return pytext.Casefold(g.subject) == pytext.Casefold(entry.Subject)
+		})
+		if at < 0 {
+			groups = append(groups, subjectGroup{subject: entry.Subject})
+			at = len(groups) - 1
+		}
+		groups[at].entries = append(groups[at].entries, entry)
+	}
+	slices.SortStableFunc(groups, func(a, b subjectGroup) int {
+		switch {
+		case a.subject == "" || b.subject == "":
+			return cmp.Compare(b.subject, a.subject)
+		}
+		return cmp.Compare(pytext.Casefold(a.subject), pytext.Casefold(b.subject))
+	})
+	return groups
+}
+
+func (j journal) printEntry(cmd *cobra.Command, entry store.Entry, grouped bool) {
+	head := "#" + strconv.FormatInt(entry.ID, 10) + " " + j.datetime(entry.CreatedAt)
+	if entry.Subject != "" && !grouped {
+		head += " [" + entry.Subject + "]"
+	}
+	if entry.DeletedAt != "" {
+		head += " (deleted " + j.datetime(entry.DeletedAt) + ")"
+	}
+	if isOneline(cmd) {
+		first := ""
+		if lines := pytext.SplitLines(entry.Body); len(lines) > 0 {
+			first = lines[0]
+		}
+		j.echo(strings.TrimRightFunc(head+" "+first, unicode.IsSpace))
+		return
+	}
+	j.echo(head)
+	j.echo(entry.Body)
+	j.echo("")
+}
+
 func (j journal) printEntries(cmd *cobra.Command, entries []store.Entry) error {
+	grouped := flagSet(cmd, "by-subject")
 	if flagSet(cmd, "json") {
 		out := []views.Entry{}
 		for _, entry := range entries {
@@ -109,21 +165,23 @@ func (j journal) printEntries(cmd *cobra.Command, entries []store.Entry) error {
 		}
 		return j.emitJSON(out)
 	}
-	for _, entry := range entries {
-		head := "#" + strconv.FormatInt(entry.ID, 10) + " " + j.datetime(entry.CreatedAt)
-		if entry.DeletedAt != "" {
-			head += " (deleted " + j.datetime(entry.DeletedAt) + ")"
+	if !grouped {
+		for _, entry := range entries {
+			j.printEntry(cmd, entry, false)
 		}
-		if isOneline(cmd) {
-			first := ""
-			if lines := pytext.SplitLines(entry.Body); len(lines) > 0 {
-				first = lines[0]
-			}
-			j.echo(strings.TrimRightFunc(head+" "+first, unicode.IsSpace))
-		} else {
-			j.echo(head)
-			j.echo(entry.Body)
+		return nil
+	}
+	for i, group := range bySubject(entries) {
+		if i > 0 && isOneline(cmd) {
 			j.echo("")
+		}
+		title := group.subject
+		if title == "" {
+			title = "(no subject)"
+		}
+		j.echo(title)
+		for _, entry := range group.entries {
+			j.printEntry(cmd, entry, true)
 		}
 	}
 	return nil
@@ -152,8 +210,14 @@ func (j journal) listEntries(cmd *cobra.Command, args []string) error {
 	if err != nil {
 		return err
 	}
+	subject, err := parse.NormalizeSubject(option(cmd, "subject"))
+	if err != nil {
+		return err
+	}
 	entries, err := j.newest(cmd, func(limit int64) ([]store.Entry, error) {
-		return j.store.ListEntries(store.EntryQuery{On: on, After: after, Before: before, Match: filter, Limit: limit})
+		return j.store.ListEntries(store.EntryQuery{
+			On: on, After: after, Before: before, Match: filter, Subject: subject, Limit: limit,
+		})
 	})
 	if err != nil {
 		return err
@@ -172,6 +236,8 @@ func (a *app) listCommand(name, help string) *cobra.Command {
 	cmd.Flags().String("from", "", "First local date (or YYYY-MM-DD)")
 	cmd.Flags().String("to", "", "Last local date (or YYYY-MM-DD)")
 	tagFilters(cmd)
+	cmd.Flags().String("subject", "", "Has this subject (ignores case)")
+	cmd.Flags().Bool("by-subject", false, "Group the entries under their subject")
 	limitFlag(cmd)
 	cmd.Flags().Bool("json", false, "Output JSON")
 	oneline(cmd, "One line per entry")

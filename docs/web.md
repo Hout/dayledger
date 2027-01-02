@@ -17,6 +17,7 @@ The page is served on `127.0.0.1` only.
 
 - **Save** with ⌘S (Ctrl-S) or the button. New entries get their `#ID` in the text.
 - **Questions** appear in a banner above the text: removing an entry asks for confirmation, and a change made here and elsewhere shows both versions. Nothing is stored until you answer.
+- **Subjects**: entries of a subject are under a `## Subject` heading, with `### HH:MM` headers; type one of each to add an entry to a subject. A new entry moves into its group when you save, and the cursor stays in it. Entries without a subject come first.
 - **Closing lines**: typing `DONE[` or `CANCELLED[` (also `CLOSE[`, `CANCEL[`) offers the open todos; Enter fills in the ID.
 - **Other changes** (from the CLI, or the buttons on the right) arrive within a second, merged beside what you typed and have not saved.
 - **Drafts**: unsaved text is kept and comes back after a closed tab or a restart.
@@ -25,7 +26,7 @@ The page is served on `127.0.0.1` only.
 
 - **Open todos** (right): ✓ done, ✗ cancel, +1d and +1w move the planned day. ✓ and ✗ write a `DONE[…]: todo text` or `CANCELLED[…]: todo text` entry, like `todo edit --status`.
 - **Undo, Redo** (top): take back the last stored change, from the page or the CLI, and apply it again; hold the pointer over a button to see which change. Same history as `dayledger undo` ([README](../README.md#undo-and-redo)). Text you have not saved stays; where it clashes, the page asks. Ctrl-Z (⌘Z) still undoes typing only.
-- **Search**: text and `#tags`; "deleted" lists deleted entries, each with Restore.
+- **Search**: text and `#tags`, each result with its subject; "deleted" lists deleted entries, each with Restore.
 - **Plan**: shows what `plan` would move, with Apply to write it.
 - **Backup**: writes a backup to the default place and shows its path.
 

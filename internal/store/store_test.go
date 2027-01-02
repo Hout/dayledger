@@ -614,7 +614,7 @@ func TestMigrations(t *testing.T) {
 		j := journal{s, fresh.cfg, t}
 		ok(t, j.edit("261228-1", store.TodoEdit{Block: text("x")}))
 		j.undo()
-		backups := must(filepath.Glob(filepath.Join(dir, "backups", "dayledger-pre-v6-*.db")))(t)
+		backups := must(filepath.Glob(filepath.Join(dir, "backups", "dayledger-pre-v7-*.db")))(t)
 		if len(backups) != 1 {
 			t.Error(backups)
 		}

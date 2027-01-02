@@ -395,7 +395,14 @@ function resultItem(entry) {
   const item = document.createElement("li");
   const meta = document.createElement("span");
   meta.className = "meta";
-  meta.textContent = `#${entry.id} · ${entry.local_date} · ${entry.created_at}`;
+  meta.textContent = [
+    `#${entry.id}`,
+    entry.subject,
+    entry.local_date,
+    entry.created_at,
+  ]
+    .filter(Boolean)
+    .join(" · ");
   const body = document.createElement("pre");
   body.textContent = entry.body;
   item.append(meta, body);
