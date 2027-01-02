@@ -152,10 +152,31 @@ func (s *Store) restore(a Action, table, from, to string) error {
 		if err := s.reserve(table, from); err != nil {
 			return err
 		}
+		// ON DELETE CASCADE would take rows with it that the log does not know.
+		if kept, err := s.dependents(table, from); err != nil {
+			return err
+		} else if kept {
+			return outside(a)
+		}
 		return s.one(a, "DELETE FROM "+t.name+" WHERE "+t.list("COL IS "+extract, " AND "), from)
 	}
 	return s.one(a, "UPDATE "+t.name+" SET "+t.list("COL = "+extract, ", ")+
 		" WHERE "+t.list("COL IS json_extract(?2, '$.COL')", " AND "), to, from)
+}
+
+// dependents reports whether rows still refer to the row image about to be removed.
+func (s *Store) dependents(table, image string) (bool, error) {
+	var statement string
+	switch table {
+	case "entries":
+		statement = "SELECT 1 FROM entry_tags WHERE entry_id = json_extract(?1, '$.id') " +
+			"UNION ALL SELECT 1 FROM todos WHERE entry_id = json_extract(?1, '$.id') LIMIT 1"
+	case "todos":
+		statement = "SELECT 1 FROM todo_tags WHERE todo_id = json_extract(?1, '$.id') LIMIT 1"
+	default:
+		return false, nil
+	}
+	return s.exists(statement, image)
 }
 
 // reserve keeps the ID of an entry or todo that is about to be removed.
@@ -196,7 +217,7 @@ func (s *Store) replay(a Action, forward bool) error {
 			return err
 		}
 	}
-	broken, err := s.exists("PRAGMA foreign_key_check")
+	broken, err := s.exists("SELECT 1 FROM pragma_foreign_key_check LIMIT 1")
 	if err != nil {
 		return err
 	}

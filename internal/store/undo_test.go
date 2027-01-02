@@ -198,3 +198,29 @@ func TestUndoLimit(t *testing.T) {
 		t.Errorf("kept %d actions", got)
 	}
 }
+
+// A row added by hand below an entry would vanish with it through ON DELETE CASCADE.
+func TestUndoRefusesUnloggedDependents(t *testing.T) {
+	j := open(t)
+	j.add("first")
+	must(j.raw().Exec("INSERT INTO entry_tags VALUES (1, 'byhand')"))(t)
+	before := j.dump()
+	_, err := j.Undo(false)
+	fails(t, err, errs.Conflict, "changed outside dayledger")
+	if got := j.dump(); got != before {
+		t.Errorf("partial undo:\n%s", got)
+	}
+}
+
+// A reference broken by hand is a conflict, not a database error.
+func TestRedoRefusesBrokenReference(t *testing.T) {
+	j := open(t)
+	j.add("TODO: first")
+	j.undo()
+	db := j.raw()
+	must(db.Exec("PRAGMA foreign_keys = OFF"))(t)
+	// Redo restores todo rows for an entry that hand-made data leaves dangling.
+	must(db.Exec("INSERT INTO entry_tags VALUES (99, 'orphan')"))(t)
+	_, err := j.Redo(false)
+	fails(t, err, errs.Conflict, "changed outside dayledger")
+}
