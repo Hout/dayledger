@@ -19,11 +19,12 @@ import {
 import { subjectHeadings } from "./subjects.js";
 import { closing } from "./closing.js";
 import { latest } from "./latest.js";
+import { parseFilter } from "./filter.js";
 import { markLine, target } from "./target.js";
 
 const MARK_TIME = 1500;
 
-export { diffChanges, arrange, findTodo, sameContent, latest };
+export { diffChanges, arrange, findTodo, sameContent, latest, parseFilter };
 
 // createEditor puts the day document in `parent`.
 //   onChange()   called after every change of the text

@@ -1,7 +1,14 @@
-import { createEditor, findTodo, latest, sameContent } from "/editor.js";
+import {
+  createEditor,
+  findTodo,
+  latest,
+  parseFilter,
+  sameContent,
+} from "/editor.js";
 
 const $ = (id) => document.getElementById(id);
 const DRAFT_DELAY = 800;
+const FILTER_DELAY = 250;
 
 // The token arrives in the address fragment; keep it for this tab only.
 if (location.hash.startsWith("#token=")) {
@@ -369,34 +376,56 @@ async function makeBackup() {
   }
 }
 
-function toggleSearch() {
-  const open = $("search").hidden;
-  $("search").hidden = !open;
-  $("board").hidden = open;
-  $("find").setAttribute("aria-pressed", String(open));
-  if (open) $("searchText").focus();
+// The filter field decides what the side pane shows: the open todos while it
+// is empty, else the entries it finds. Matching is done by the server.
+let filterTimer = 0;
+let filterRun = 0;
+
+function showResults(shown) {
+  $("search").hidden = !shown;
+  $("board").hidden = shown;
 }
 
-async function search(event) {
-  event.preventDefault();
-  const params = new URLSearchParams();
-  if ($("searchText").value) params.set("q", $("searchText").value);
-  if ($("searchDeleted").checked) {
-    params.set("deleted", "1");
-  } else {
-    for (const tag of $("searchTags").value.split(/\s+/).filter(Boolean))
-      params.append("tag", tag);
+function filterChanged() {
+  clearTimeout(filterTimer);
+  filterTimer = setTimeout(runFilter, FILTER_DELAY);
+}
+
+async function runFilter() {
+  clearTimeout(filterTimer);
+  const run = ++filterRun;
+  const filter = parseFilter($("filter").value);
+  showResults(!filter.empty);
+  if (filter.empty) return;
+  const list = $("results");
+  const count = $("count");
+  if (filter.error) {
+    list.replaceChildren();
+    count.textContent = filter.error;
+    return;
   }
   try {
-    const found = await api("GET", "/entries?" + params);
-    const list = $("results");
+    const found = await api("GET", "/entries?" + filter.params);
+    if (run !== filterRun) return; // a newer filter is on its way
     list.replaceChildren();
     for (const entry of found.entries) list.append(resultItem(entry));
-    if (found.entries.length === 0) list.textContent = "Nothing found.";
-    if (found.more) say("showing the newest " + found.entries.length);
+    const n = found.entries.length;
+    count.textContent =
+      n === 0
+        ? "Nothing found."
+        : found.more
+          ? `newest ${n}`
+          : `${n} ${n === 1 ? "entry" : "entries"}`;
   } catch (error) {
-    say(error.message);
+    if (run !== filterRun) return;
+    list.replaceChildren();
+    count.textContent = error.message;
   }
+}
+
+function clearFilter() {
+  $("filter").value = "";
+  runFilter();
 }
 
 function resultItem(entry) {
@@ -414,6 +443,13 @@ function resultItem(entry) {
   const body = document.createElement("pre");
   body.textContent = entry.body;
   item.append(meta, body);
+  if (!entry.deleted_at) {
+    const open = document.createElement("button");
+    open.type = "button";
+    open.textContent = "Open day";
+    open.addEventListener("click", () => show(entry.local_date));
+    item.append(open);
+  }
   if (entry.deleted_at) {
     const button = document.createElement("button");
     button.type = "button";
@@ -493,6 +529,7 @@ async function follow() {
         const newDay = today !== state.today && state.date === state.today;
         state.stamp = stamp;
         showBoard().catch(() => {});
+        if (!parseFilter($("filter").value).empty) runFilter();
         if (newDay && !dirty()) {
           await exclusive(() => turnTo("today"));
         } else {
@@ -592,8 +629,40 @@ async function openTodo(todo) {
 
 $("day").addEventListener("change", () => show($("day").value));
 $("today").addEventListener("click", showToday);
-$("find").addEventListener("click", toggleSearch);
-$("searchForm").addEventListener("submit", search);
+$("filter").addEventListener("input", filterChanged);
+$("filter").addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    runFilter();
+  } else if (event.key === "Escape") {
+    event.preventDefault();
+    clearFilter();
+    state.editor?.focus();
+  }
+});
+addEventListener("keydown", (event) => {
+  const field = $("filter");
+  // Find, as in the browser: ⌘F on a Mac, Ctrl+F elsewhere (Ctrl+F moves the
+  // cursor right in text on a Mac, so it stays alone there).
+  const mac = /mac|iphone|ipad/i.test(navigator.platform);
+  const find = mac ? event.metaKey && !event.ctrlKey : event.ctrlKey;
+  if (find && !event.altKey && event.key.toLowerCase() === "f") {
+    event.preventDefault();
+    field.focus();
+    field.select();
+    return;
+  }
+  const target = event.target;
+  const typing =
+    target instanceof HTMLInputElement ||
+    target instanceof HTMLTextAreaElement ||
+    target.isContentEditable;
+  if (event.key === "/" && !typing && !event.metaKey && !event.ctrlKey) {
+    event.preventDefault();
+    field.focus();
+    field.select();
+  }
+});
 $("plan").addEventListener("click", showPlan);
 $("backup").addEventListener("click", makeBackup);
 $("undo").addEventListener("click", () => exclusive(() => step("undo")));
