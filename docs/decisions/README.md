@@ -33,3 +33,4 @@ Do not edit an accepted ADR's decision. Write a new ADR that supersedes it, and 
 | [025](025-browser-page.md)                          | Edit the day in a browser page served on this machine         |
 | [026](026-generate-changelog-from-git.md)           | One generated CHANGELOG.md from tags and commit subjects      |
 | [027](027-single-trunk-and-history-archive.md)      | One trunk; pre-squash history kept in a separate archive      |
+| [028](028-undo-and-redo.md)                         | Undo and redo restore the exact earlier journal               |

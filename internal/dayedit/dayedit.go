@@ -180,7 +180,11 @@ func (e *Editor) merge(base, mine, current string) (string, error) {
 	if !e.mayReplace(conflicts, err) {
 		return "", err
 	}
-	return day.Merge(base, mine, current, e.Day, true)
+	merged, err = day.Merge(base, mine, current, e.Day, true)
+	if err != nil {
+		return "", err
+	}
+	return day.AsNew(merged, base, current, e.Day)
 }
 
 func (e *Editor) mayDelete(deletions *errs.DeletionsNeeded) bool {

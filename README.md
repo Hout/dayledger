@@ -93,7 +93,7 @@ holidays = []                  # e.g. ["01-01", "12-25", 2027-03-29]; MM-DD: eve
 - `working_days` must be a non-empty list of `mon`..`sun`; other days are non-working.
 - `holidays` (default empty) are also non-working. Movable days such as Easter Monday need a full date for each year. Default planned and due dates, `dayledger plan` and the workload limit skip them. Dates you give yourself (`due:`, `plan:`, `tomorrow`, `fri`) are kept, and stored dates do not change when you edit the list.
 
-**Canonical storage vs display**: timestamps are stored as UTC ISO `Z` plus the entry's IANA zone; calendar dates (`local_date`, `due`) are stored as `YYYY-MM-DD`. Dates you type and most output use the configured formats and timezone. These stay ISO: the old and new values in `todo history`, the `# YYYY-MM-DD` headings in day text and Markdown export, and `--json` output. Changing config never requires migrating old entries. Schema version 2 added `entries.deleted_at` for soft deletion, version 3 `todos.scheduled`, version 4 `todos.blocked` and version 5 a log of changes to entries and todos. Older databases migrate automatically, after a backup to `backups/dayledger-pre-v5-*.db` next to the database. Older versions of dayledger cannot open a migrated database.
+**Canonical storage vs display**: timestamps are stored as UTC ISO `Z` plus the entry's IANA zone; calendar dates (`local_date`, `due`) are stored as `YYYY-MM-DD`. Dates you type and most output use the configured formats and timezone. These stay ISO: the old and new values in `todo history`, the `# YYYY-MM-DD` headings in day text and Markdown export, and `--json` output. Changing config never requires migrating old entries. Schema version 2 added `entries.deleted_at` for soft deletion, version 3 `todos.scheduled`, version 4 `todos.blocked`, version 5 a log of changes to entries and todos, and version 6 the undo log. Older databases migrate automatically, after a backup to `backups/dayledger-pre-v6-*.db` next to the database. Older versions of dayledger cannot open a migrated database.
 
 ## Manual
 
@@ -230,6 +230,21 @@ dayledger entry restore 1                # bring back the entry and its todos
 - `--at` is interpreted in the entry's zone (or `--tz` if given). The local date cannot change while the entry has todos, because todo IDs encode that date.
 - `entry delete` is a soft delete: the entry and its todos disappear from views, exports, and ID lookups, while SQLite rows and append-only todo history remain intact. IDs are never reused.
 - `entry deleted` lists soft-deleted entries, most recently deleted first; it takes `--limit` (default 20, 0 = all), `--json`, and `--oneline`. `entry restore` undoes a delete.
+
+### Undo and redo
+
+```sh
+dayledger undo               # put the journal back as before the last change
+dayledger redo               # apply it again
+dayledger undo --list        # what can be undone and redone, newest first
+dayledger undo --dry-run     # show the change, write nothing
+```
+
+- One command or save is one step: a whole `day` save, `plan --apply`, `tag rename`, or completing a todo with its `DONE` entry. The last 100 steps are kept; `--json` is available.
+- The journal returns exactly to its earlier state, todo history included. IDs of removed entries and todos are not used again.
+- A new change ends what can be redone.
+- A step is refused if its data was changed outside dayledger.
+- Config, trust, backups, exports and unsaved text in an editor are left alone. The database and its backups keep the earlier text of those 100 steps.
 
 ### Todos
 

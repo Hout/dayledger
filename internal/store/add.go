@@ -29,7 +29,8 @@ func (s *Store) assignTodoIDs(parsed []parse.Todo, prefix string) (map[int]strin
 		n, _ := strconv.Atoi(ordinal)
 		highest = max(highest, n)
 	}
-	stored, err := values[string](s, "SELECT id FROM todos WHERE id LIKE ?", prefix+"-%")
+	stored, err := values[string](s, "SELECT id FROM todos WHERE id LIKE ?1 "+
+		"UNION ALL SELECT id FROM reserved_ids WHERE kind = 'todo' AND id LIKE ?1", prefix+"-%")
 	if err != nil {
 		return nil, err
 	}
@@ -58,7 +59,8 @@ func (s *Store) checkExplicitID(id, prefix string, seen map[string]bool) error {
 		return errs.Invalid("Duplicate todo ID in entry: " + id)
 	}
 	seen[id] = true
-	used, err := s.exists("SELECT 1 FROM todos WHERE id = ?", id)
+	used, err := s.exists("SELECT 1 FROM todos WHERE id = ?1 "+
+		"UNION ALL SELECT 1 FROM reserved_ids WHERE kind = 'todo' AND id = ?1", id)
 	if err == nil && used {
 		return errs.Invalid("Todo ID already exists: " + id)
 	}
@@ -228,7 +230,10 @@ type adding struct {
 }
 
 func (s *Store) insertBody(createdAt, zone, localDate, body string) (int64, error) {
-	return s.insert("INSERT INTO entries (created_at, tz, local_date, body) VALUES (?, ?, ?, ?)",
+	// The next ID, also past those of entries that undo removed.
+	return s.insert("INSERT INTO entries (id, created_at, tz, local_date, body) VALUES (1 + max("+
+		"coalesce((SELECT max(id) FROM entries), 0), "+
+		"coalesce((SELECT max(CAST(id AS INTEGER)) FROM reserved_ids WHERE kind = 'entry'), 0)), ?, ?, ?, ?)",
 		createdAt, zone, localDate, body)
 }
 
@@ -293,7 +298,7 @@ func (s *Store) AddEntry(
 		notes = new([]string)
 	}
 	var added Added
-	err := s.transaction(true, func() error {
+	err := s.write("add", func() error {
 		var err error
 		added, err = s.insertEntry(parsed, adding{cfg, now, today, Dated{}, notes})
 		return err

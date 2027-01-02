@@ -424,7 +424,7 @@ func (s *Store) SaveDay(cfg config.Config, d DaySave) (DayResult, error) {
 	for key, value := range d.Dated {
 		save.dated[key] = value
 	}
-	if err := s.transaction(true, func() error { return s.applyDay(save, sections) }); err != nil {
+	if err := s.write("day "+d.Day.String(), func() error { return s.applyDay(save, sections) }); err != nil {
 		return DayResult{}, err
 	}
 	if d.Dated != nil {

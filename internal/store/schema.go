@@ -1,12 +1,12 @@
 package store
 
 // SchemaVersion is the user_version this program reads and writes.
-const SchemaVersion = 5
+const SchemaVersion = 6
 
 // ChangeLogKeep is how many change_log rows the triggers keep.
 const ChangeLogKeep = 5000
 
-var schemaStatements = []string{
+var schemaStatements = append([]string{
 	`CREATE TABLE entries (
         id INTEGER PRIMARY KEY,
         created_at TEXT NOT NULL,
@@ -89,7 +89,7 @@ var schemaStatements = []string{
                 WHEN old.text IS NOT new.text OR old.status IS NOT new.status OR old.due IS NOT new.due OR old.scheduled IS NOT new.scheduled OR old.priority IS NOT new.priority OR old.blocked IS NOT new.blocked BEGIN
                 INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('todo', new.id, 'update', rtrim(iif(old.text IS NOT new.text, 'text,', '') || iif(old.status IS NOT new.status, 'status,', '') || iif(old.due IS NOT new.due, 'due,', '') || iif(old.scheduled IS NOT new.scheduled, 'scheduled,', '') || iif(old.priority IS NOT new.priority, 'priority,', '') || iif(old.blocked IS NOT new.blocked, 'blocked,', ''), ','), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'));
             END`,
-}
+}, undoStatements()...)
 
 // Statements that take a database from the version in the key to the next.
 var migrations = map[int][]string{
@@ -169,4 +169,5 @@ var migrations = map[int][]string{
                 INSERT INTO change_log (kind, entity_id, op, fields, at) VALUES ('todo', new.id, 'update', rtrim(iif(old.text IS NOT new.text, 'text,', '') || iif(old.status IS NOT new.status, 'status,', '') || iif(old.due IS NOT new.due, 'due,', '') || iif(old.scheduled IS NOT new.scheduled, 'scheduled,', '') || iif(old.priority IS NOT new.priority, 'priority,', '') || iif(old.blocked IS NOT new.blocked, 'blocked,', ''), ','), strftime('%Y-%m-%dT%H:%M:%SZ', 'now'));
             END`,
 	},
+	5: undoStatements(),
 }
