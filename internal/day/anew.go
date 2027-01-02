@@ -30,12 +30,15 @@ func AsNew(text, base, current string, date civil.Date) (string, error) {
 	return Render(sections, date), nil
 }
 
-// newTodos turns the TODO[id] lines of a text into lines for new todos.
+// newTodos turns the TODO[id] lines of a text into lines for new todos, and drops
+// the IDs from closing and blocker lines, which name todos that are gone.
 func newTodos(body string) string {
 	lines := pytext.SplitLines(body)
 	for i, line := range lines {
 		if found, ok := parse.MatchTodo(line); ok && found.ID != "" {
 			lines[i] = found.Bullet + "TODO: " + found.Text
+		} else {
+			lines[i] = parse.DropStatusID(line)
 		}
 	}
 	return strings.Join(lines, "\n")

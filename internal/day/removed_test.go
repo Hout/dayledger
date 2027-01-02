@@ -24,3 +24,15 @@ func TestMergeKeepsRemovedAsNew(t *testing.T) {
 		t.Errorf("AsNew = %q, %v; want %q", got, err, want)
 	}
 }
+
+// Status lines name todos that are gone too: kept as text, they must not act.
+func TestAsNewDropsStatusIDs(t *testing.T) {
+	date, _ := civil.Parse("2026-12-28")
+	base := "# 2026-12-28\n\n## 09:00 #1\nTODO[261228-1]: Book\nDONE[261228-1]: booked\n- BLOCKED[261228-2]: wait\nunblocked[261228-2]\n"
+	gone := "# 2026-12-28\n"
+	got, err := day.AsNew(base, base, gone, date)
+	want := "# 2026-12-28\n\n## 09:00\nTODO: Book\nDONE: booked\n- BLOCKED: wait\nunblocked\n"
+	if err != nil || got != want {
+		t.Errorf("AsNew = %q, %v; want %q", got, err, want)
+	}
+}
