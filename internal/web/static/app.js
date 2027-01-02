@@ -124,7 +124,8 @@ function typed() {
 async function keepDraft() {
   try {
     await api("PUT", `/days/${state.date}/draft`, {
-      text: state.editor.text(),
+      // With nothing unsaved this drops a draft from before the last save.
+      text: dirty() ? state.editor.text() : state.base,
       base: state.base,
     });
     return true;
@@ -141,6 +142,7 @@ function conflictParts(details) {
   ]);
 }
 
+// sync reports whether the text is up to date with what is stored.
 async function sync(extra = {}, recovered = false) {
   const mark = state.editor.begin();
   try {
@@ -152,6 +154,7 @@ async function sync(extra = {}, recovered = false) {
     });
     state.editor.apply(mark, answer.text);
     state.base = answer.base;
+    return true;
   } catch (error) {
     state.editor.end(mark);
     if (error.code === "conflict") {
@@ -160,9 +163,10 @@ async function sync(extra = {}, recovered = false) {
         ["Keep mine", () => exclusive(() => sync({ mine: true }))],
         ["Take theirs", () => exclusive(() => sync({ take: ids }))],
       ]);
-      return;
+      return false;
     }
     say(error.message);
+    return false;
   }
 }
 
@@ -441,8 +445,11 @@ async function changeTodo(id, change) {
   showBoard().catch(() => {});
 }
 
-async function load(which = "today") {
-  const view = await api("GET", "/days/" + which);
+async function load() {
+  await openDay(await api("GET", "/days/today"));
+}
+
+async function openDay(view) {
   state.date = view.date;
   state.today = view.stamp.split(".").pop();
   $("day").value = view.date;
@@ -464,8 +471,7 @@ async function load(which = "today") {
   if (draft) {
     // The draft started from an older version: bring it up to date.
     state.base = draft.base;
-    await sync({}, true);
-    say("draft restored");
+    if (await sync({}, true)) say("draft restored");
   }
   refresh();
 }
@@ -484,7 +490,7 @@ async function follow() {
         state.stamp = stamp;
         showBoard().catch(() => {});
         if (newDay && !dirty()) {
-          await exclusive(() => load());
+          await exclusive(() => turnTo("today"));
         } else {
           await waitIdle();
           await exclusive(() => sync());
@@ -500,27 +506,51 @@ async function waitIdle() {
   while (state.busy) await new Promise((resolve) => setTimeout(resolve, 50));
 }
 
-// show opens another day; what is typed stays as a draft on the server.
-async function show(which) {
-  if (!which || which === state.date) return;
-  if (state.busy) return void ($("day").value = state.date);
+// turnTo leaves the day for another; what is typed stays as a draft on the server.
+async function turnTo(which) {
+  const view = await api("GET", "/days/" + which);
+  // The draft goes last, and again if more was typed meanwhile, so that nothing
+  // typed while the other day was on its way is lost.
+  let kept;
+  do {
+    clearTimeout(draftTimer);
+    kept = state.editor.text();
+    if (!(await keepDraft()) && dirty())
+      throw new Error("cannot keep the unsaved text; save it first");
+  } while (state.editor.text() !== kept);
   clearTimeout(draftTimer);
-  if (dirty() && !(await keepDraft())) {
-    say("cannot keep the unsaved text; save it first");
-    $("day").value = state.date;
-    return;
-  }
   clearBanner();
+  say("");
+  await openDay(view);
+}
+
+let turns = 0; // counts requests to go somewhere; the newest one wins
+
+// show opens a day, once a running save or sync is done. It reports whether the
+// day is shown, and not replaced by a newer request.
+async function show(which) {
+  const turn = ++turns;
+  if (!which || !state.editor) return false;
   try {
-    await exclusive(() => load(which));
+    for (;;) {
+      await waitIdle();
+      if (turn !== turns) return false;
+      if (which === state.date) break;
+      if (await exclusive(() => turnTo(which))) break;
+    }
   } catch (error) {
     say(error.message);
-    $("day").value = state.date;
   }
+  if (turn !== turns) return false;
+  $("day").value = state.date;
+  return which === state.date;
 }
 
 $("day").addEventListener("change", () => show($("day").value));
-$("today").addEventListener("click", () => show(state.today));
+$("today").addEventListener("click", () =>
+  // The stamp knows of midnight, also while an older day is shown.
+  show(state.stamp.split(".").pop()),
+);
 $("find").addEventListener("click", toggleSearch);
 $("searchForm").addEventListener("submit", search);
 $("plan").addEventListener("click", showPlan);
