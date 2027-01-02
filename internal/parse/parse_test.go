@@ -87,3 +87,15 @@ func TestIDsTakeASCIIDigitsOnly(t *testing.T) {
 		t.Errorf("Text(%q) = %#v, want plain text", text, entry)
 	}
 }
+
+func TestSubjectsRefuseLineSeparators(t *testing.T) {
+	// Python splits lines at these too, so a heading would break in two.
+	for _, name := range []string{"Home\u2028office", "Home\u2029office", "Home\noffice", "Home\u0085office"} {
+		if _, err := parse.NormalizeSubject(name); err == nil {
+			t.Errorf("NormalizeSubject(%q) accepted a line break", name)
+		}
+	}
+	if got, err := parse.NormalizeSubject(" Home office "); err != nil || got != "Home office" {
+		t.Errorf("NormalizeSubject = %q, %v", got, err)
+	}
+}

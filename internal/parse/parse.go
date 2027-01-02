@@ -168,7 +168,7 @@ var timeStart = regexp.MustCompile(`^[0-9]{1,2}:[0-9]{2}`)
 
 // NormalizeSubject is a subject as stored: without spaces around it. It refuses
 // one that starts with "#" (a mistyped entry ID or tag) or with a time, a long one and control
-// characters, which include line breaks. "" is no subject.
+// characters and line separators. "" is no subject.
 func NormalizeSubject(name string) (string, error) {
 	subject := pytext.Strip(name)
 	switch {
@@ -179,7 +179,10 @@ func NormalizeSubject(name string) (string, error) {
 		return "", errs.Inputf("%s", "Invalid subject "+pytext.Repr(name)+": it cannot start with a time")
 	case utf8.RuneCountInString(subject) > MaxSubject:
 		return "", errs.Inputf("Subject is longer than %d characters", MaxSubject)
-	case strings.ContainsFunc(subject, unicode.IsControl):
+	case strings.ContainsFunc(subject, func(r rune) bool {
+		// U+2028 and U+2029 are no control characters, but Python splits lines there.
+		return unicode.IsControl(r) || r == '\u2028' || r == '\u2029'
+	}):
 		return "", errs.Inputf("%s", "Invalid subject "+pytext.Repr(name)+": no control characters")
 	}
 	return subject, nil

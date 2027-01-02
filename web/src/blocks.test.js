@@ -155,3 +155,100 @@ test("a ### line in a body is no block", () => {
     2,
   );
 });
+
+test("moving an entry to another subject is a change", () => {
+  const a = join(
+    "# d",
+    "## A",
+    under("09:00", 1, "x"),
+    "## B",
+    under("10:00", 2, "y"),
+  );
+  const b = join(
+    "# d",
+    "## A",
+    "## B",
+    under("09:00", 1, "x"),
+    under("10:00", 2, "y"),
+  );
+  assert.ok(!sameContent(a, b));
+  assert.ok(sameContent(a, a.replace("\n\n## B", "\n\n## B")));
+  // The same entries in another order under the same headings are the same.
+  const c = join(
+    "# d",
+    "## B",
+    under("10:00", 2, "y"),
+    "## A",
+    under("09:00", 1, "x"),
+  );
+  assert.ok(sameContent(a, c));
+  // Another day is another place.
+  assert.ok(
+    !sameContent(
+      join("# d", entry("09:00", 1, "x")),
+      join("# e", entry("09:00", 1, "x")),
+    ),
+  );
+});
+
+test("arrange keeps the subject the server gave an entry", () => {
+  const mine = join("# d", "## A", under("09:00", 1, "x"), "## B");
+  const stored = join("# d", "## A", "## B", under("09:00", 1, "x"));
+  assert.equal(arrange(mine, stored), stored);
+});
+
+test("a typed entry is matched within its own subject", () => {
+  const mine = join(
+    "# d",
+    "## A",
+    under("09:00", 0, "in a"),
+    "## B",
+    under("09:00", 0, "in b"),
+  );
+  const stored = join(
+    "# d",
+    "## A",
+    under("09:00", 5, "in a"),
+    "## B",
+    under("09:00", 6, "in b"),
+  );
+  assert.equal(arrange(mine, stored), stored);
+  // Only B's entry is new in the stored text; it must not take A's.
+  const stored2 = join(
+    "# d",
+    "## A",
+    under("09:00", 5, "in a"),
+    "## B",
+    under("09:00", 6, "in b"),
+  );
+  const typed = join(
+    "# d",
+    "## B",
+    under("09:00", 0, "in b"),
+    "## A",
+    under("09:00", 5, "in a"),
+  );
+  const out = arrange(typed, stored2);
+  assert.equal(
+    out,
+    join(
+      "# d",
+      "## B",
+      under("09:00", 6, "in b"),
+      "## A",
+      under("09:00", 5, "in a"),
+    ),
+  );
+});
+
+test("a cursor does not move to another entry with the same time", () => {
+  const before = join(
+    "# d",
+    entry("09:00", 1, "one"),
+    entry("09:00", 2, "two"),
+  );
+  const after = join("# d", entry("09:00", 2, "two"));
+  const where = locate(before, before.indexOf("one") + 1);
+  assert.equal(where.id, "1");
+  assert.equal(resolve(after, where), null);
+});

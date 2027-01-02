@@ -18,6 +18,30 @@ export function blocksOf(text) {
   });
 }
 
+// contextsOf is, for each block of blocksOf, where it stands: its day and, for
+// a "###" entry, the subject heading above it. The same block in another place
+// is another change.
+export function contextsOf(text) {
+  const contexts = [];
+  let day = "";
+  let subject = "";
+  let first = true;
+  for (const line of text.replace(/\n$/, "").split("\n")) {
+    if (!first && !isHeader(line)) continue;
+    first = false;
+    if (/^# /.test(line)) {
+      day = line;
+      subject = "";
+    } else if (subjectOfLine(line) !== null) {
+      subject = line;
+    } else if (/^## /.test(line)) {
+      subject = "";
+    }
+    contexts.push(/^### /.test(line) ? `${day}\n${subject}` : `${day}\n`);
+  }
+  return contexts;
+}
+
 const ENTRY = /^#{2,3} (\d{1,2}:\d{2})(?: #(\d+))?[ \t]*$/;
 const firstLine = (block) => block.split("\n")[0];
 
@@ -80,10 +104,14 @@ export function sameBlock(where, text, pos) {
 // an entry typed without one gets its ID when it is saved.
 export function resolve(text, where) {
   const all = ranges(text);
+  // A place that had an ID is found by it alone: another entry at the same
+  // time is not the same entry.
   const block =
-    (where.id !== null && all.find((r) => idOf(r.header) === where.id)) ||
-    all.find((r) => idOf(r.header) === null && keyOf(r.header) === where.key) ||
-    all.find((r) => keyOf(r.header) === where.key);
+    where.id !== null
+      ? all.find((r) => idOf(r.header) === where.id)
+      : all.find(
+          (r) => idOf(r.header) === null && keyOf(r.header) === where.key,
+        ) || all.find((r) => keyOf(r.header) === where.key);
   if (!block) return null;
   if (where.atEnd) return block.start + block.header.length;
   const lines = text.slice(block.start, block.end).split("\n");
@@ -95,8 +123,14 @@ export function resolve(text, where) {
 // sameContent is true when two texts hold the same blocks, in any order.
 export function sameContent(a, b) {
   if (a === b) return true;
-  const x = blocksOf(a).sort();
-  const y = blocksOf(b).sort();
+  const keys = (text) => {
+    const contexts = contextsOf(text);
+    return blocksOf(text)
+      .map((block, i) => block + "\u0000" + contexts[i])
+      .sort();
+  };
+  const x = keys(a);
+  const y = keys(b);
   return x.length === y.length && x.every((block, i) => block === y[i]);
 }
 
@@ -107,8 +141,10 @@ export function sameContent(a, b) {
 export function arrange(mine, stored) {
   const wanted = blocksOf(mine);
   const have = blocksOf(stored);
+  const placed = contextsOf(mine);
+  const kept = contextsOf(stored);
   const taken = new Array(have.length).fill(false);
-  const match = wanted.map((block) => {
+  const match = wanted.map((block, w) => {
     const id = idOf(block);
     let at =
       id === null
@@ -116,11 +152,15 @@ export function arrange(mine, stored) {
         : have.findIndex((other, i) => !taken[i] && idOf(other) === id);
     if (at < 0 && id === null)
       at = have.findIndex(
-        (other, i) => !taken[i] && keyOf(other) === keyOf(block),
+        (other, i) =>
+          !taken[i] && keyOf(other) === keyOf(block) && kept[i] === placed[w],
       );
     if (at >= 0) taken[at] = true;
     return at;
   });
+  // The server decides which subject an entry is under; where it differs from
+  // mine, its text is the one to show.
+  if (match.some((at, w) => at >= 0 && kept[at] !== placed[w])) return stored;
   const order = match.filter((at) => at >= 0);
   if (
     order.every((at, i) => i === 0 || order[i - 1] < at) &&
